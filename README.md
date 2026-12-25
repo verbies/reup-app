@@ -1,40 +1,19 @@
-# Reup - Depop Restock Tracker
+# Reup
 
-A personal iOS app for tracking your Depop reselling inventory, sales, and offers.
+Personal restock and repost tracker for Depop, for iPhone (made for iPhone Duo).
 
-## How to build the IPA and sideload
+## Changing the app
+- **Look, layout, wording, email rules:** edit `index.html` or `core.js`, raise the number in `<meta name="reup-build">`, push to `main`. The app downloads the new version from GitHub Pages the next time it opens. No new IPA.
+- **Anything native** (`Reup/`, `ReupLive/`, `Shared/`, icons): needs a new IPA. Bump `B` in `tools/make_project.py`, run it, push. GitHub Actions builds it to the `ipa` branch; Codemagic builds it with the newest Xcode.
 
-### What you need
-- A Mac with **Xcode 15+** installed (free from App Store)
-- An **Apple ID** (free, no paid developer account needed for sideloading)
-- **AltStore** or **SideStore** on your iPhone for sideloading
+## Parts
+| Path | What |
+|---|---|
+| `index.html` | The whole interface |
+| `core.js` | Reads Depop emails, writes notification and Live Activity text |
+| `Reup/` | App: web view, notifications, read-only IMAP, icon switching |
+| `ReupLive/` | Lock Screen and Dynamic Island cards |
+| `icons/`, `tools/icons.mjs` | 4 icon styles x 12 colors |
+| `tests/` | Email tests and a fake mailbox for the simulator test |
 
-### Steps
-
-1. **Open the project**: Double-click `Reup.xcodeproj` on your Mac
-2. **Sign the app**: In Xcode, select the "Reup" target → Signing & Capabilities → check "Automatically manage signing" → select your Apple ID team
-3. **Build the IPA**:
-   - Select your iPhone as the destination (or "Any iOS Device" for an IPA)
-   - Product → Archive
-   - In the Organizer, click "Distribute App" → "Custom" → "Development" → Next → Export
-   - This creates a folder with `Reup.ipa`
-4. **Sideload**: 
-   - **AltStore**: Open AltStore on your iPhone → My Apps → tap + → select the IPA
-   - **SideStore**: Same process through SideStore
-   - **Direct from Xcode**: Plug in your iPhone, select it in Xcode, hit ▶ Run
-
-### Updating the app
-To change themes, layout, or features — edit `Reup/index.html` and rebuild. All the app logic lives in that one file.
-
-### Bundle ID
-Default: `com.reup.app` — change this in Xcode if needed.
-
-## Features
-- 16 theme colorways (Ember, Midnight, Emerald, Sunset, Luna, Chrome, Acid, Bone, Venom, Dusk, Ocean, Rust, Violet, Neon, Moss, Slate)
-- 4 logo variants (Plum, Glow, White, Theme-matched)
-- Live Activity-style notification cards with app icon badge
-- Repost tracking with quantity management
-- Offer and sale monitoring
-- Low stock reminders
-- Lock Screen preview with grid intensity slider
-- iPhone Duo compatible layout
+Mail access uses only `LOGIN`, `EXAMINE`, `UID SEARCH` and `UID FETCH BODY.PEEK`, so it can't change the mailbox. The password is kept in the iPhone's Keychain.
