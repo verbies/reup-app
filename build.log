@@ -1,0 +1,709 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Reup.xcodeproj -scheme Reup -sdk iphoneos -destination generic/platform=iOS -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphoneos26.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Reup' in project 'Reup'
+        ➜ Explicit dependency on target 'ReupLive' in project 'Reup'
+    Target 'ReupLive' in project 'Reup' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9759b05e5339112116b1da9c0cd6101d
+Build description path: /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/XCBuildData/9759b05e5339112116b1da9c0cd6101d.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Products
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup-e612814ed64aa53f41e6804d5787b07e-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup-e612814ed64aa53f41e6804d5787b07e-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyStaticMetadataFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyMetadataFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-project-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-own-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-generated-files.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-non-framework-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyStaticMetadataFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyMetadataFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-project-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-own-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-generated-files.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-non-framework-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.LinkFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/unthinned (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/thinned (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.reup.app.live --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist_thinned --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stddef-3IQRMPME3KX1M4J69T2XYTJRT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrauth-D6L82VCWEQ0DPHMRLYJW24UOX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DeveloperToolsSupport-20V2QXY0KKDDF6IB4AT7SWMPW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_float-F5657XIHX2EMW3ZDMXIRFI6GD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftShims-6TFSDTAIC38O7W2A9VX9T33IR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ActivityKit-1MWMH1HDNYJEELYFJDCB448ET.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_SwiftConcurrencyShims-2QQ92T6COHZFZHZ5HEP1H71BM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_AvailabilityInternal-E0VDJNWPARKVCMM0YYHR3CO2E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdbool-EL82TRT59R4DR8FWWZZRSK9YC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdarg-EDSTHDKL3DY2EE79IWCFDU9D5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrcheck-H1A2MBFVKZXOZSJ1BBRI3SRJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation1-8U5A7ITDQEUPF7WF02XFIUPSD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation2-1FULTLJF153QN1J09F083R93D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_limits-ESZ8ZXK800WFX6FMD3JTN5BY9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ExtensionFoundation-C5T33TZWQTIG9DSBGCS13D4YL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdint-7VBF030D22TIP1O77X45EYFUK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/sys_types-7NT7H4V4WFVR3MW5RLBRO7V67.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_tgmath-CKMUGYU9BVHR73OXUOYZVEXQT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_intrinsics-48K95CIOFNR23DS4FBTF38LEO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation3-8DTE7MD1N54NZT6S5UYYRYO70.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdatomic-8WA808XICLOPZVAV0KTW6HUVD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_inttypes-AG682V9Q6QXL895Y6IEGQBUCI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Darwin-AJS3NJWCJSI9DPJNTEFWI8QQU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/simd-EDG7TFAWOG547R9S3LOTFCRS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/MachO-3W77NIN6QMKWLD5KPWMYZBA2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ObjectiveC-DRI9CO24XFIO2NIC6LZ85RJ5T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Spatial-GJJZ9KRCS5YM1TC935866DSP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_object-6BVR6UB7YPX8AHVN0K4B23AB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_workgroup-4QBX7KLBTLW9L7552BQH3FCQV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Dispatch-A72SXEHCAS2JYYV9K4L4N7UXN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreFoundation-3V17ZRTI6LXCR0LVMQKBWCQL9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/XPC-6RJTXDFD294AOP2OT8PXW4S13.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/dnssd-CO7IHTOZKQZG2WIIS12P11AJX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os-1DYFC2OIM2MCJ253ATQ9SY4FY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CFNetwork-DZ27C0M2EEW3DNA0P4RVD2421.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreGraphics-4HNC1KBJX70UY8UW1HSP8JEM5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Security-BIE3IPEU1OA2V2JOP8DLDYVLV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Foundation-CN5O8QJYP99V0YQQ9EOS4KG9P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreText-AK7B605ND54T4RWVSP0W729QH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ImageIO-D2MOEHEIMESSDGMREKQM9IOEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/IOSurface-12MPY27HVU86YXH22ZBRFUCNE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OSLog-26BPKI6OHBVPD6T8HJBTD35JV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Accessibility-BQMYI57WMZI42JX3HTXO5GZXV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/WidgetKit-CE4CFPJJ3OGWX8T3LLPOXQ94E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OpenGLES-7VC964TRBVDTJ3DM12H7D3WD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Network-1XQ6H63EYHHTD4WPR6NOS0SXE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Metal-C3P5GBOFBM6V4N3B8L0TULZO0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DataDetection-DNEPYXIE0LBFI9P2A7D74GPG8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/FileProvider-B1Z9OGU36OCWD1SBSH569Z3PD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Symbols-33YZ5YK26Z30XKAS72VLK6VV6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_LocationEssentials-D5WB2F1PLRAXMONMTGW4Z87UZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreTransferable-6LK6TW9KW4QIOU2WD071TS0CX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreVideo-EIVC1IRN30E8KIGAZZDM7B761.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreLocation-8WNCSQ8Q2XLSU5U6ZC9DZCAP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIUtilities-EOBBRZ257IXJ5V8A06TZ5RNHS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreImage-E0NPMX0MPSU5R7ZTI96OO2FJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/QuartzCore-55L93R06TE4EIL429AVYFCA3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UserNotifications-D58B3Y0PD1SFVD4U6EAZ244RN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UniformTypeIdentifiers-B33B8ZE8EHCVWXLH9PGTT2M0S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreData-9B6O2H2T258GZZ4CL3I0XYJ17.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIKit-EQONXKQOSWAE6LB3IO9HLJ9MX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreSpotlight-BV4X5BJGNBUV9WVOPQJV74TU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Intents-DXZMDL8W8JTSE37SV1GFXSTDL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/AppIntents-BVZ54Q4ITGXZ2UKUSCH2YUH7A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUICore-2PFSBJ2TDIJ0YAT3DXGBSCZS8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/RelevanceKit-SAADWGDLRE69HEGPF23W9NPR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUI-5KCE59O64SPJ72RQ336K8FJNG.pcm
+
+SwiftCompile normal arm64 Compiling\ ReupLive.swift,\ ReupActivity.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/reup-app/reup-app/ReupLive/ReupLive.swift /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/RelevanceKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreSpotlight.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ActivityKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WidgetKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Intents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AppIntents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ExtensionFoundation-C5T33TZWQTIG9DSBGCS13D4YL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_tgmath-CKMUGYU9BVHR73OXUOYZVEXQT.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreGraphics-4HNC1KBJX70UY8UW1HSP8JEM5.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_object-6BVR6UB7YPX8AHVN0K4B23AB.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdint-7VBF030D22TIP1O77X45EYFUK.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/dnssd-CO7IHTOZKQZG2WIIS12P11AJX.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftShims-6TFSDTAIC38O7W2A9VX9T33IR.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Spatial-GJJZ9KRCS5YM1TC935866DSP.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Intents-DXZMDL8W8JTSE37SV1GFXSTDL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ObjectiveC-DRI9CO24XFIO2NIC6LZ85RJ5T.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/MachO-3W77NIN6QMKWLD5KPWMYZBA2S.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreSpotlight-BV4X5BJGNBUV9WVOPQJV74TU3.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdbool-EL82TRT59R4DR8FWWZZRSK9YC.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OSLog-26BPKI6OHBVPD6T8HJBTD35JV.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/sys_types-7NT7H4V4WFVR3MW5RLBRO7V67.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrauth-D6L82VCWEQ0DPHMRLYJW24UOX.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation3-8DTE7MD1N54NZT6S5UYYRYO70.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/simd-EDG7TFAWOG547R9S3LOTFCRS4.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdatomic-8WA808XICLOPZVAV0KTW6HUVD.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUICore-2PFSBJ2TDIJ0YAT3DXGBSCZS8.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation2-1FULTLJF153QN1J09F083R93D.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stddef-3IQRMPME3KX1M4J69T2XYTJRT.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_intrinsics-48K95CIOFNR23DS4FBTF38LEO.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/FileProvider-B1Z9OGU36OCWD1SBSH569Z3PD.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os-1DYFC2OIM2MCJ253ATQ9SY4FY.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Symbols-33YZ5YK26Z30XKAS72VLK6VV6.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/RelevanceKit-SAADWGDLRE69HEGPF23W9NPR.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIUtilities-EOBBRZ257IXJ5V8A06TZ5RNHS.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdarg-EDSTHDKL3DY2EE79IWCFDU9D5.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIKit-EQONXKQOSWAE6LB3IO9HLJ9MX.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Foundation-CN5O8QJYP99V0YQQ9EOS4KG9P.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Accessibility-BQMYI57WMZI42JX3HTXO5GZXV.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CFNetwork-DZ27C0M2EEW3DNA0P4RVD2421.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UserNotifications-D58B3Y0PD1SFVD4U6EAZ244RN.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_float-F5657XIHX2EMW3ZDMXIRFI6GD.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreText-AK7B605ND54T4RWVSP0W729QH.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DeveloperToolsSupport-20V2QXY0KKDDF6IB4AT7SWMPW.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreImage-E0NPMX0MPSU5R7ZTI96OO2FJ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreLocation-8WNCSQ8Q2XLSU5U6ZC9DZCAP.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/AppIntents-BVZ54Q4ITGXZ2UKUSCH2YUH7A.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OpenGLES-7VC964TRBVDTJ3DM12H7D3WD2.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/WidgetKit-CE4CFPJJ3OGWX8T3LLPOXQ94E.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreVideo-EIVC1IRN30E8KIGAZZDM7B761.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreData-9B6O2H2T258GZZ4CL3I0XYJ17.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_limits-ESZ8ZXK800WFX6FMD3JTN5BY9.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/XPC-6RJTXDFD294AOP2OT8PXW4S13.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Network-1XQ6H63EYHHTD4WPR6NOS0SXE.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreTransferable-6LK6TW9KW4QIOU2WD071TS0CX.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Dispatch-A72SXEHCAS2JYYV9K4L4N7UXN.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUI-5KCE59O64SPJ72RQ336K8FJNG.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UniformTypeIdentifiers-B33B8ZE8EHCVWXLH9PGTT2M0S.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ActivityKit-1MWMH1HDNYJEELYFJDCB448ET.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_SwiftConcurrencyShims-2QQ92T6COHZFZHZ5HEP1H71BM.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Darwin-AJS3NJWCJSI9DPJNTEFWI8QQU.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_LocationEssentials-D5WB2F1PLRAXMONMTGW4Z87UZ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_inttypes-AG682V9Q6QXL895Y6IEGQBUCI.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrcheck-H1A2MBFVKZXOZSJ1BBRI3SRJ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_workgroup-4QBX7KLBTLW9L7552BQH3FCQV.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation1-8U5A7ITDQEUPF7WF02XFIUPSD.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Security-BIE3IPEU1OA2V2JOP8DLDYVLV.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Metal-C3P5GBOFBM6V4N3B8L0TULZO0.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DataDetection-DNEPYXIE0LBFI9P2A7D74GPG8.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_AvailabilityInternal-E0VDJNWPARKVCMM0YYHR3CO2E.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/QuartzCore-55L93R06TE4EIL429AVYFCA3Q.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/IOSurface-12MPY27HVU86YXH22ZBRFUCNE.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreFoundation-3V17ZRTI6LXCR0LVMQKBWCQL9.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ImageIO-D2MOEHEIMESSDGMREKQM9IOEQ.pcm /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-dependencies-1.json (in target 'ReupLive' from project 'Reup')
+CompileSwift normal arm64 (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+LinkAssetCatalog /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-linkAssetCatalog --thinned /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex --plist-output /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Assets.car (in target 'ReupLive' from project 'Reup')
+
+ProcessInfoPlistFile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Info.plist /Users/runner/work/reup-app/reup-app/ReupLive/Info.plist (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-infoPlistUtility /Users/runner/work/reup-app/reup-app/ReupLive/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupLive.swift, ReupActivity.swift, GeneratedAssetSymbols.swift (in target 'ReupLive' from project 'Reup')
+
+SwiftDriver\ Compilation\ Requirements ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/ReupLive-Swift.h /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -o /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/DerivedSources/ReupLive-Swift.h
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftdoc (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftdoc /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.abi.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.abi.json /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftsourceinfo (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftsourceinfo /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive normal (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_dependency_info.dat -e _NSExtensionMain -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive-linker-args.resp -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/unthinned (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.reup.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftShims-3HSERGOS267V3V8JN4HDPE1TH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrcheck-9NRHFXR2OI5BMBRZ3T6LV6KOU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stddef-BWN36BLWNLYB99WBMMP65HPYB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_AvailabilityInternal-3AENECLIDSCZAC3TZLATS8IB1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ActivityKit-2XHOSPU7Z3RRBJE3X94W61BYM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrauth-4XMYP9EIYEYR8RDUBIGHQTAV4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation1-9GD98BCKEY5PTRS13NXJNKJJK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_float-7BNK6F3NA97U2QR3KBPXN03GU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdarg-969LOIN056O7ZCQ2R9ALUYYN1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_limits-5W68BPQAM0E77DXQUUOWJS9GH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ExtensionFoundation-8EV233H1BLXTHU3P3I7KNQ3NA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation2-8NXOZA1CV9J7QPKP8LGK0F598.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdbool-708822KKCO8TW6KNGALQT1QZI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_SwiftConcurrencyShims-20WTKOOKAOAK1MUM3SFGVGDL9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DeveloperToolsSupport-DKX4FUQAVGKVCD9083PHXAZOL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/sys_types-6ZM9OPK74JTW0M4DY94CVC8R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_tgmath-BU9XX8NTA6F42ZSTH3X4EM2EE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdint-BHYAFW4ZERK8TW4OOQDVGYWIL.pcm
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex.dSYM /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex.dSYM
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_intrinsics-RPVEASMHKK1ZANP17J7DINFL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation3-5QDAXJQYHO9SB1V9154ZFZ05S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/simd-6Y8YGCZBXZCL80HTPDO88070H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdatomic-DWCEHSMN49PN87243DFPM9WWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_inttypes-35UCCUO3XCGD0CG2WGUDV4KS1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Darwin-438RN1TTGA1POCHA3Q460NVRI.pcm
+
+ExtractAppIntentsMetadata (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --module-name ReupLive --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.reup.app.live --output /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive --dependency-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive_dependency_info.dat --stringsdata-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList --metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 15:51:56.638 appintentsmetadataprocessor[2241:9993] Starting appintentsmetadataprocessor export
+2026-12-25 15:51:56.709 appintentsmetadataprocessor[2241:9993] Writing Metadata.appintents
+2026-12-25 15:51:56.709 appintentsmetadataprocessor[2241:9993] Metadata root: /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Metadata.appintents
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Spatial-5DT2USESRBZ5VPH3DYU742KN3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/MachO-72LKL4GUUJPAJI06GWHAISS3B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ObjectiveC-4GLGBMW4OUBJOAWWV3FH7EUXR.pcm
+
+AppIntentsSSUTraining (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Info.plist --temp-dir-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ssu --bundle-id com.reup.app.live --product-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex --extracted-metadata-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Metadata.appintents --metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/ReupLive.build/ReupLive.DependencyMetadataFileList --source-file /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/Info.plist --archive-ssu-assets
+2026-12-25 15:51:56.959 appintentsnltrainingprocessor[2261:10043] Parsing options for appintentsnltrainingprocessor
+2026-12-25 15:51:56.959 appintentsnltrainingprocessor[2261:10043] Starting AppIntents SSU YAML Generation
+2026-12-25 15:51:56.982 appintentsnltrainingprocessor[2261:10043] No AppShortcuts found - Skipping.
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_object-79UM1AM2O923DGZFMQ2SFLOGK.pcm
+
+RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex
+
+Touch /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/touch -c /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_workgroup-A0XZT6P544JDBYO5GSJ3GZ3RX.pcm
+
+CpResource /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/index.html /Users/runner/work/reup-app/reup-app/index.html (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/index.html /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+CpResource /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/icons /Users/runner/work/reup-app/reup-app/icons (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/icons /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+CpResource /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/core.js /Users/runner/work/reup-app/reup-app/core.js (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/core.js /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Dispatch-7B7RHDYY11CVDDOW5E2ZLCS0M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/dnssd-I6PMQNCLQKI3MPGGOPWYNJNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/XPC-3LPUREIY2HV70TSX3P70KFUOK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreFoundation-5LEXZDHFTYWRXQ4L7IWRIMIBD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os-5RNKAJR48FS53LVMRHR9UDUZU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreGraphics-DHRIDFYNA5QQDYNH4VO3OZVXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CFNetwork-7C2ZVJZTC1EKMSF5CY13GJSEW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Security-DB2SLGPQDX5ASFKWB8FYUVI6L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ImageIO-80H5AP6EECT6K5IETOLHXKB1X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreText-1EY6RN0OWD93SUXX7VJ9AZD5M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Foundation-2F63P2TWRY7EVY6USJ28F6WI3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIUtilities-6XSND56LD5L6QX0NJO23RWROA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UserNotifications-LH84KMBMAT8CNAOY2COYDHP0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/FileProvider-D6ROT8M4CI7SSWNWMMZK4H154.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UniformTypeIdentifiers-95J6CCXRHCEOXABX9GLGVKB6G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/IOSurface-BBUOQQQ5699T2JUIBDISUHC7K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreSpotlight-BZOG1L12LT1WIJO2HGTZFM4IS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_LocationEssentials-8A405WUZS82K9AHICODPFBSGN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Metal-A2QZYWNNZRCIPJ3Q13V3J69SY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Accessibility-4WM136Q7OWLFXY9ADGXX7B1DP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OSLog-6S3ZSDE1Y3YSE1ZNN7N7ZZ95I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreLocation-48FUK7BKTKXKLK0SSYY2M38RQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/JavaScriptCore-4MU465A0FH72CU8FQAIUM2S7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreTransferable-6U5ODAS4D0WN8DWP5P0CEJL4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/RelevanceKit-2ZU1RKPIEWWYWJALRFHCSE90U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/AppIntents-847BX3KVQ4RCF57KVCJDOUUB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreData-7PB1C1JTPJQCQYGNH515EQHPA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DataDetection-D66DBJHPW7AIG73GTOOV1HTGB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/BackgroundTasks-419T5G7TY27Y00IEVB81HUXQS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OpenGLES-7LCJZHOMVF32RKPCQL510WTU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Symbols-E82S9XP6UQD8JNJWY272LBGRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreVideo-1KGAELFWC27AY2BANVJXF75KY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Network-E6GIHRKL4B5TJ9P9SLJILLVET.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/QuartzCore-7OCNJI340Q4ZM0B89U65IQC0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreImage-6SI91J1UWH14UJLJT74NAL9JN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUICore-9WFGGYLJQHRBCG1TGMA47UVIJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIKit-6FVJ4FK37LNVAPTNPYSXAKHD9.pcm
+
+LinkAssetCatalog /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-linkAssetCatalog --thinned /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app --plist-output /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Assets.car (in target 'Reup' from project 'Reup')
+note: Emplaced /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/AppIcon76x76@2x~ipad.png (in target 'Reup' from project 'Reup')
+note: Emplaced /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/AppIcon60x60@2x.png (in target 'Reup' from project 'Reup')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/WebKit-EDXAF837X6JHAATWXS9N1ZXRZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUI-AE37J0E999U9AX230T74S63SL.pcm
+
+SwiftCompile normal arm64 Compiling\ ReupApp.swift,\ WebScreen.swift,\ Engine.swift,\ Mail.swift,\ ReupActivity.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/reup-app/reup-app/Reup/ReupApp.swift /Users/runner/work/reup-app/reup-app/Reup/WebScreen.swift /Users/runner/work/reup-app/reup-app/Reup/Engine.swift /Users/runner/work/reup-app/reup-app/Reup/Mail.swift /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AppIntents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/RelevanceKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ActivityKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreSpotlight.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ObjectiveC-4GLGBMW4OUBJOAWWV3FH7EUXR.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdint-BHYAFW4ZERK8TW4OOQDVGYWIL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DeveloperToolsSupport-DKX4FUQAVGKVCD9083PHXAZOL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_intrinsics-RPVEASMHKK1ZANP17J7DINFL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdarg-969LOIN056O7ZCQ2R9ALUYYN1.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIKit-6FVJ4FK37LNVAPTNPYSXAKHD9.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_tgmath-BU9XX8NTA6F42ZSTH3X4EM2EE.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreImage-6SI91J1UWH14UJLJT74NAL9JN.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/simd-6Y8YGCZBXZCL80HTPDO88070H.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stddef-BWN36BLWNLYB99WBMMP65HPYB.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os-5RNKAJR48FS53LVMRHR9UDUZU.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftShims-3HSERGOS267V3V8JN4HDPE1TH.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/JavaScriptCore-4MU465A0FH72CU8FQAIUM2S7X.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Accessibility-4WM136Q7OWLFXY9ADGXX7B1DP.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UniformTypeIdentifiers-95J6CCXRHCEOXABX9GLGVKB6G.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreVideo-1KGAELFWC27AY2BANVJXF75KY.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_AvailabilityInternal-3AENECLIDSCZAC3TZLATS8IB1.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Dispatch-7B7RHDYY11CVDDOW5E2ZLCS0M.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/XPC-3LPUREIY2HV70TSX3P70KFUOK.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OpenGLES-7LCJZHOMVF32RKPCQL510WTU3.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Symbols-E82S9XP6UQD8JNJWY272LBGRC.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_LocationEssentials-8A405WUZS82K9AHICODPFBSGN.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_inttypes-35UCCUO3XCGD0CG2WGUDV4KS1.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ImageIO-80H5AP6EECT6K5IETOLHXKB1X.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreGraphics-DHRIDFYNA5QQDYNH4VO3OZVXL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/WebKit-EDXAF837X6JHAATWXS9N1ZXRZ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_object-79UM1AM2O923DGZFMQ2SFLOGK.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation1-9GD98BCKEY5PTRS13NXJNKJJK.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreSpotlight-BZOG1L12LT1WIJO2HGTZFM4IS.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ActivityKit-2XHOSPU7Z3RRBJE3X94W61BYM.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UIUtilities-6XSND56LD5L6QX0NJO23RWROA.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Security-DB2SLGPQDX5ASFKWB8FYUVI6L.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/DataDetection-D66DBJHPW7AIG73GTOOV1HTGB.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/RelevanceKit-2ZU1RKPIEWWYWJALRFHCSE90U.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation3-5QDAXJQYHO9SB1V9154ZFZ05S.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Spatial-5DT2USESRBZ5VPH3DYU742KN3.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/FileProvider-D6ROT8M4CI7SSWNWMMZK4H154.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ExtensionFoundation-8EV233H1BLXTHU3P3I7KNQ3NA.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Network-E6GIHRKL4B5TJ9P9SLJILLVET.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreData-7PB1C1JTPJQCQYGNH515EQHPA.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/os_workgroup-A0XZT6P544JDBYO5GSJ3GZ3RX.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUI-AE37J0E999U9AX230T74S63SL.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreFoundation-5LEXZDHFTYWRXQ4L7IWRIMIBD.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CFNetwork-7C2ZVJZTC1EKMSF5CY13GJSEW.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrauth-4XMYP9EIYEYR8RDUBIGHQTAV4.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdbool-708822KKCO8TW6KNGALQT1QZI.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/IOSurface-BBUOQQQ5699T2JUIBDISUHC7K.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Foundation-2F63P2TWRY7EVY6USJ28F6WI3.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/MachO-72LKL4GUUJPAJI06GWHAISS3B.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/OSLog-6S3ZSDE1Y3YSE1ZNN7N7ZZ95I.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_DarwinFoundation2-8NXOZA1CV9J7QPKP8LGK0F598.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/UserNotifications-LH84KMBMAT8CNAOY2COYDHP0.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreLocation-48FUK7BKTKXKLK0SSYY2M38RQ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_limits-5W68BPQAM0E77DXQUUOWJS9GH.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/ptrcheck-9NRHFXR2OI5BMBRZ3T6LV6KOU.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_float-7BNK6F3NA97U2QR3KBPXN03GU.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Metal-A2QZYWNNZRCIPJ3Q13V3J69SY.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/SwiftUICore-9WFGGYLJQHRBCG1TGMA47UVIJ.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Darwin-438RN1TTGA1POCHA3Q460NVRI.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_SwiftConcurrencyShims-20WTKOOKAOAK1MUM3SFGVGDL9.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/QuartzCore-7OCNJI340Q4ZM0B89U65IQC0.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/BackgroundTasks-419T5G7TY27Y00IEVB81HUXQS.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/dnssd-I6PMQNCLQKI3MPGGOPWYNJNA.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/sys_types-6ZM9OPK74JTW0M4DY94CVC8R2.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreTransferable-6U5ODAS4D0WN8DWP5P0CEJL4E.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/CoreText-1EY6RN0OWD93SUXX7VJ9AZD5M.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/AppIntents-847BX3KVQ4RCF57KVCJDOUUB3.pcm /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/_Builtin_stdatomic-DWCEHSMN49PN87243DFPM9WWB.pcm /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-dependencies-1.json (in target 'Reup' from project 'Reup')
+
+CompileSwift normal arm64 (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupApp.swift, WebScreen.swift, Engine.swift, Mail.swift, ReupActivity.swift, GeneratedAssetSymbols.swift (in target 'Reup' from project 'Reup')
+
+SwiftDriver\ Compilation\ Requirements Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -O -whole-module-optimization @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/Reup-Swift.h /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-Swift.h (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-Swift.h -o /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/DerivedSources/Reup-Swift.h
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftdoc (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftdoc /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.abi.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.abi.json /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftsourceinfo (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftsourceinfo /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup normal (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -F/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.swiftmodule @/Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup-linker-args.resp -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup
+
+Copy /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns/ReupLive.appex /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -remove-static-executable /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -D -S -no_atom_info /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/ReupLive.appex/ReupLive -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns/ReupLive.appex/ReupLive
+ProcessInfoPlistFile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Info.plist /Users/runner/work/reup-app/reup-app/Reup/Info.plist (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-infoPlistUtility /Users/runner/work/reup-app/reup-app/Reup/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns/ReupLive.appex -requiredArchitecture arm64 -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --module-name Reup --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.reup.app --output /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup --dependency-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup_dependency_info.dat --stringsdata-file /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftFileList --metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 15:52:11.047 appintentsmetadataprocessor[2465:10615] Starting appintentsmetadataprocessor export
+2026-12-25 15:52:11.096 appintentsmetadataprocessor[2465:10615] Writing Metadata.appintents
+2026-12-25 15:52:11.096 appintentsmetadataprocessor[2465:10615] Metadata root: /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Metadata.appintents
+
+CopySwiftLibs /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup --scan-folder /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Frameworks --scan-folder /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns --scan-folder /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/SystemExtensions --scan-folder /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns/ReupLive.appex (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/PlugIns/ReupLive.appex -info-plist-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app.dSYM /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Reup -o /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app.dSYM
+
+AppIntentsSSUTraining (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Info.plist --temp-dir-path /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/ssu --bundle-id com.reup.app --product-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app --extracted-metadata-path /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Metadata.appintents --metadata-file-list /Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/Reup.DependencyMetadataFileList --source-file /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Info.plist --archive-ssu-assets
+2026-12-25 15:52:11.269 appintentsnltrainingprocessor[2473:10632] Parsing options for appintentsnltrainingprocessor
+2026-12-25 15:52:11.270 appintentsnltrainingprocessor[2473:10632] Starting AppIntents SSU YAML Generation
+2026-12-25 15:52:11.285 appintentsnltrainingprocessor[2473:10632] Training 'Check Depop email with ${+applicationName}' for en
+2026-12-25 15:52:11.285 appintentsnltrainingprocessor[2473:10632] Training Negative Phrases '' for en
+2026-12-25 15:52:11.285 appintentsnltrainingprocessor[2473:10632] Application name 'Reup' for en
+2026-12-25 15:52:11.312 appintentsnltrainingprocessor[2473:10632] Generated AppIntents SSU YAML files in file:///Users/runner/work/reup-app/reup-app/build/Build/Intermediates.noindex/Reup.build/Release-iphoneos/Reup.build/ssu/
+2026-12-25 15:52:11.315 appintentsnltrainingprocessor[2473:10632] Copied AppIntents SSU YAML files to file:///Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 1 locales/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Metadata.appintents/nlu
+/Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app/Metadata.appintents/nlu/fad5e4367113a2c6c662e6097cca2737.version
+
+
+RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+Validate /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-validationUtility /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'Reup' from project 'Reup')
+
+Touch /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/touch -c /Users/runner/work/reup-app/reup-app/build/Build/Products/Release-iphoneos/Reup.app
+
+** BUILD SUCCEEDED **
+

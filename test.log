@@ -1,0 +1,1237 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project Reup.xcodeproj -scheme Reup -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -derivedDataPath simbuild -resultBundlePath out/t.xcresult CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+
+Writing result bundle at path:
+	/Users/runner/work/reup-app/reup-app/out/t.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'ReupUITests' in project 'Reup'
+        ➜ Explicit dependency on target 'Reup' in project 'Reup'
+    Target 'Reup' in project 'Reup'
+        ➜ Explicit dependency on target 'ReupLive' in project 'Reup'
+    Target 'ReupLive' in project 'Reup' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b0b1eeb6c8c36cfbc2c3840578855bca
+Build description path: /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/XCBuildData/b0b1eeb6c8c36cfbc2c3840578855bca.xcbuilddata
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Products
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Products
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup-e612814ed64aa53f41e6804d5787b07e-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup-e612814ed64aa53f41e6804d5787b07e-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/reup-app/reup-app/Reup.xcodeproj
+    builtin-create-build-directory /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/empty-ReupUITests.plist (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/empty-ReupUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyStaticMetadataFileList (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyMetadataFileList (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-project-headers.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-own-target-headers.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-generated-files.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-target-headers.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-non-framework-target-headers.hmap (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_const_extract_protocols.json (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftConstValuesFileList (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.LinkFileList (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-OutputFileMap.json (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/Entitlements-Simulated.plist (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyStaticMetadataFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyMetadataFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-project-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-own-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-generated-files.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-non-framework-target-headers.hmap (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugEntryPoint-normal-arm64.txt (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugEntryPoint-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibPath-normal-arm64.txt (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibInstallName-normal-arm64.txt (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/Entitlements-Simulated.plist (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-non-framework-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyStaticMetadataFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyMetadataFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-project-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-own-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-generated-files.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-target-headers.hmap (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibPath-normal-arm64.txt (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibInstallName-normal-arm64.txt (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.LinkFileList (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/Entitlements-Simulated.plist (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    write-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+ProcessProductPackaging "" /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.reup.app.live";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent.der (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/derq query -f xml -i /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent.der --raw
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/__preview.dylib normal (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -install_name @rpath/ReupLive.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/__preview.dylib
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/unthinned (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/thinned (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.reup.app.live --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist_thinned --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --filter-for-thinning-device-configuration iPhone18,1 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ptrcheck-5KRN63NRKNP2TNBUX3H42SBNS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_float-3YTJ413ZODD5LMH4ZX51CN6FU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdarg-7STS2PXQBIW9V8WQ8O6Z6EU7Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/DeveloperToolsSupport-AYFWX1F8I9SDWL2DF0DPFU4AK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_SwiftConcurrencyShims-B7FSZ7MZVFOOT6IV0X9V4T27W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ptrauth-43ECFBX207IX51M327W3KCEQU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdbool-4R4XCQUMYLKTJDEN3V5L8UQXD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stddef-EBA6F0DKE18NHUXXHW7AS6SB8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_AvailabilityInternal-5XBQCUUR9B464ZGZ1H5CV2XG3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ActivityKit-2BSU0H0MVBE3FOF4JWDTHJWFY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftShims-546EAT4HJGFEGFA9091EMWNUD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation1-4GWH4ZQW3Y3VL9UDKEPJ45SEC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ExtensionFoundation-75AEHIKH7MTF84JXG85MHCCAZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_limits-1M2R9LUCL68MF8X597KOMJN5J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation2-5IEAXKMWAJFZYJPFQ6S2N57N7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_tgmath-E9UEUQPCWJVI5Z4CTOPHJUI1S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/sys_types-8MPU4V2YNUV9SNMO24D62LQYD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdint-3QTGTFQPVBMWWA3E4NETZQMLJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdatomic-D9NGLXQ9HGDIDKDN2GFUE9P7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_intrinsics-10PWOU8UNDCJJ4WKI1LADKJYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation3-BR7LTM5SHMP60M7YVB8ADU9PE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_inttypes-2PU4AZC82HVJYZZQO22VTMXBW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Darwin-31BLFPE7AY328KRG3V25G3AJ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/simd-8DXZLZWMEHVT638EQO2PXF8HA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/MachO-463WTHUXNKPR4MOZPUMIPFAR7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ObjectiveC-1WRUVX7FI8ABT5T38YSCFP0YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os_object-EZ1595HMXVZIAGG4W61WZWK3B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os_workgroup-DH2OUY23CKGF3UTDILJ6RRHPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Dispatch-ERRPYRX0PR03ZOF10D2J8OKPJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/XPC-8CSIORBUR49XSBZE4PADBMKDY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreFoundation-1TK0D1F47D81G4ZR08OXOFBBG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/dnssd-306OP3O81YFF5MZU181CNKQUW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Spatial-AI41Y1I7896PHBIS0NEC1U090.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os-1KJN386LFANQE4V7GQF6U2P49.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreGraphics-1S4SNTZZGSKK0ZCL6JAPNTQH4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CFNetwork-2ATB2JA5STQDZZ6SXMDVFFSKV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreText-98F05E68GGQEUA9WSRAR9HQ25.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ImageIO-BLNBYPY2V75U8AHYYR2RNRLMU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Security-39Y0J5LO8E8G8GUH98TDBPTDB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Foundation-4I7TKRDNAFYCX5T2M2PXWHNQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/RelevanceKit-B9VN6GM9VAARIXQZQFRULUDX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/WidgetKit-5VG7A8XBC9J5V2VCOTWAAKO3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UserNotifications-BQIMCMM93LF7GS46X7WTVGME4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/OpenGLES-30HBYFLQR3U4UI3SX435DBD5G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreTransferable-4EK0NIUIEXTSI35S77I7K5C4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/OSLog-B57N57DM3Q3QWKLHLC6UJRJ68.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/AppIntents-AEUNULOGSWX5K9FZBIH42AC1X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Symbols-5ZABOVSTW2M9TKOYOEUT2ZYYB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UIUtilities-41QPZHG9LB47IQVEYAXP6JXCX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/IOSurface-6S7A3ZR3F0HW1BXYXH1J77JO5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Network-8T9L6ZTJFYM11O9QFJ0CRZIEY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/FileProvider-3G2S2PGBMR8ODMA845X5ESL1Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_LocationEssentials-8NK2B2GJVW7IBX3F6VNJVJORN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Metal-6ZAD6ONJLXRTMJZ2MHU2LDWNY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UniformTypeIdentifiers-CXF3F1JE1LWQ5X4D3ACZ1JZAQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreData-6014A9N3Z3WWJM9BEVWBPA3QD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreLocation-8RBK06L7XFLZYKK03ZASI5SIY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Accessibility-4LZM6ULQIXXPRSURDIOX32HEM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/DataDetection-CKR5E8I9RJPASRQMTR2M2IAMR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Intents-4QB8SRE6HHFBNTYYIFA2XTX9K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreVideo-12423967OEFWG88JPM6N32WHK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreSpotlight-2F2AP5GFSO6R1DBX7GVSYYDAR.pcm
+
+LinkAssetCatalog /Users/runner/work/reup-app/reup-app/ReupLive/Assets.xcassets (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-linkAssetCatalog --thinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex --plist-output /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Assets.car (in target 'ReupLive' from project 'Reup')
+
+ProcessInfoPlistFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Info.plist /Users/runner/work/reup-app/reup-app/ReupLive/Info.plist (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-infoPlistUtility /Users/runner/work/reup-app/reup-app/ReupLive/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/assetcatalog_generated_info.plist -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/QuartzCore-73VSM44OQSQOMHIK922L30Z9X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreImage-6SVWL3DQ9IMKM7M9A3QU8RLLQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftUICore-8Z6NH7ZJLR4EAOAO02LM04277.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UIKit-5BJ9ZOWPYSHYJFJBP318MR1X3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftUI-DS8JMXD7L67A0N8M7BR208K2D.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ReupLive (in target 'ReupLive' from project 'Reup')
+
+EmitSwiftModule normal arm64 (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ ReupActivity.swift /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift (in target 'ReupLive' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ ReupLive.swift /Users/runner/work/reup-app/reup-app/ReupLive/ReupLive.swift (in target 'ReupLive' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/ReupLive/ReupLive.swift (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ReupLive' from project 'Reup')
+
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ReupLive (in target 'ReupLive' from project 'Reup')
+
+SwiftDriver\ Compilation\ Requirements ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'ReupLive' from project 'Reup')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/ReupLive-Swift.h /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/ReupLive-Swift.h
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftdoc (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.abi.json (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftsourceinfo (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ProcessProductPackaging "" /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.reup.app";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent.der (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/derq query -f xml -i /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent.der --raw
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/unthinned (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.reup.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets --compile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,1 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupActivity.swift (in target 'ReupLive' from project 'Reup')
+
+SwiftDriver Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupLive.swift (in target 'ReupLive' from project 'Reup')
+
+SwiftDriver\ Compilation ReupLive normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupLive -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib normal (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.LinkFileList -install_name @rpath/ReupLive.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_dependency_info.dat -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.swiftmodule @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive-linker-args.resp -Xlinker -alias -Xlinker _NSExtensionMain -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_AvailabilityInternal-9UJF9UYPPI3LIL0F94IVA4S0K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftShims-15AYUPXG5W6YYBHH1RYJH08P2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ptrauth-8FST3FHSXD6QRBDW23ZMFIN30.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ActivityKit-8HFPTWBB7XOZK606QLO52S5XX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdarg-2MNEUB7I0LOFRGPNZ6RT59MRN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_SwiftConcurrencyShims-3ZKM8D1N0A7ZQZ88RLS6G9W1C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/DeveloperToolsSupport-7ZNPF5PU4AI3YNPSHFFAOGL08.pcm
+
+ConstructStubExecutorLinkFileList /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-ExecutorLinkFileList-normal-arm64.txt (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    construct-stub-executor-link-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'ReupLive' from project 'Reup')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdbool-APE5MZQVDBB50M9HSHRLXOJPU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stddef-2061FQO9OUE20WKXDYMWTWAJB.pcm
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive normal (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_entry -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugEntryPoint-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.appex-Simulated.xcent.der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_float-4ORYVJIL34169LC5IKWHKFGUF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ptrcheck-EIHL7HLD9UNNYGPD0UQ70UPIV.pcm
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex.dSYM /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex.dSYM
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation1-C2Y2PLDY1CWKJU4A1B24RMCYC.pcm
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex.dSYM /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil -q /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex.dSYM
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ExtensionFoundation-6DLYEKTV5U6HQAFVI82I1Z0EZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation2-BFQ96MLHMKZ6Y1IYUIEFLCRMH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_limits-X0LUDD6K4N9GTM9G1Q6THCCU.pcm
+
+ExtractAppIntentsMetadata (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --module-name ReupLive --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.reup.app.live --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive --dependency-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive_dependency_info.dat --stringsdata-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftFileList --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/Objects-normal/arm64/ReupLive.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 16:02:19.310 appintentsmetadataprocessor[19995:57441] Starting appintentsmetadataprocessor export
+2026-12-25 16:02:19.499 appintentsmetadataprocessor[19995:57441] Writing Metadata.appintents
+2026-12-25 16:02:19.499 appintentsmetadataprocessor[19995:57441] Metadata root: /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Metadata.appintents
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_tgmath-E4D9TY8QVQ0EKJ0WFMVZ05041.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdint-57R74DW6IEE4RFDELNRELNYFW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/sys_types-DMDKLSOO8WILOYMINMCSRJPOE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_intrinsics-2UZDUY6RBPCNMXGXA531I507Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_stdatomic-BKPS2K0F1KZJEIGNH4LD3MTW4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_DarwinFoundation3-8VV9JEVGCM8GQ61TU5XCAZZCD.pcm
+
+AppIntentsSSUTraining (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Info.plist --temp-dir-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ssu --bundle-id com.reup.app.live --product-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex --extracted-metadata-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Metadata.appintents --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupLive.build/ReupLive.DependencyMetadataFileList --source-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/Info.plist --archive-ssu-assets
+2026-12-25 16:02:20.156 appintentsnltrainingprocessor[20127:57718] Parsing options for appintentsnltrainingprocessor
+2026-12-25 16:02:20.157 appintentsnltrainingprocessor[20127:57718] Starting AppIntents SSU YAML Generation
+2026-12-25 16:02:20.216 appintentsnltrainingprocessor[20127:57718] No AppShortcuts found - Skipping.
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_Builtin_inttypes-9XFK0LUT7S1ZYFDF6XPDB53D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/simd-99OR0MJ3NVNBX0TUGUSWUBKI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Darwin-DAZUQWZQ9K1Y6076F8SD0N04I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ObjectiveC-2NP9TMBGUB45RA7W005LSPD7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/MachO-69UTOJKJBAZBTXMH7D3LM62OM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Spatial-7IZKOV0S28IB9OFNNQURUFN4X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os_object-EB9G9BESRF4EGC6STUCUE6PXC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os_workgroup-C8QYZ71J6XTEDFLISKNE42QO2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Dispatch-2CVQR7H6BOR52YK4RX4I0KI0K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/XPC-69CLG8B7GTWCBGWIRS4T929Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreFoundation-DSS34U3CL7VPW1QTCVPUYJI69.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/dnssd-2N842Q475FX9PMGCVON2IRE6L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/os-D5XAZ44Z5ZCYSIV1R5F5V9UES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreGraphics-75RE98O68D0A8V9GLGL49DN01.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Security-4EW4W9YFYDW113759S81YNACT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CFNetwork-5D8PPEN67UYZHOEWUA4IGST6K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/ImageIO-41O2328VRMFCILEA4RXIXC0QA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreText-1BBMV7AYJ5GLXOP05DS3GOJMM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Foundation-64ODLZJTS0WRZXUWGEPUY2W8S.pcm
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylib
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/__preview.dylib (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/__preview.dylib
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex
+
+RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex
+
+Touch /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex (in target 'ReupLive' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/touch -c /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex
+
+CpResource /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/index.html /Users/runner/work/reup-app/reup-app/index.html (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/index.html /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/__preview.dylib normal (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -install_name @rpath/Reup.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/__preview.dylib
+
+CpResource /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/icons /Users/runner/work/reup-app/reup-app/icons (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/icons /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+CpResource /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/core.js /Users/runner/work/reup-app/reup-app/core.js (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/reup-app/reup-app/core.js /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/AppIntents-54XT44DRQQ4BI80CIPMJD3M0F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Symbols-7YD3F1OWRLDOHVPQD01E1L7V9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Network-5TKDPBVZ4R09631NOXWZSQ1Y6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UserNotifications-10S5YJJNI008LL8LP59HNWPQ9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/JavaScriptCore-44689XQD4685N4IQ9WL5QFELX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/DataDetection-3XCJEQNQO440A017SNBGJN2AW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/OSLog-7OX7LB2MSRQ7A413ZNQRVTNXD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/FileProvider-8ZMDK8D80XX4IZKP5P3J6QU51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreTransferable-554PCUHQVS4WBNAM4AAC1WFJ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/_LocationEssentials-6H6V3WB703GKNB7TLFH4USQUW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Accessibility-3C3I838K4PRPGQEMV20CUSJOV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/RelevanceKit-7CLRKNQ19LV7QJFIHWJVSL1GK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreLocation-COTEGMWRQYSZL0DKMH3JWE4N1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/BackgroundTasks-85BKWE1CQLZMOG8YMIF4GK3U5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/OpenGLES-6BP10HMLB37HUWFR6V13UTEC1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/IOSurface-2D9RGRB9PD6HGFUSVY5L4OOU0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UniformTypeIdentifiers-D39SC0X2EEIPHBGLW8FXICXT7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreData-66J6AB7FNTOTE1YO7JUK0FAO6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UIUtilities-LY2IVIEJZNZVKG0MWNIZPDZ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreSpotlight-3DQGSMJ11UG0WJEK5AP6WQH0I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Metal-EM4ZL0T8NY9DEG04DZJ1SCM5R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreVideo-3GMEUQ6LAMA9CUICCCRPTU9YN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/QuartzCore-DNRF0Q20C9EPREIE3GRVDX1FD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/CoreImage-E6CD16Z0DTB5BI1EW9EONYAOB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftUICore-EC15RJVX0LCDZ5U7FOOREUPTW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/UIKit-5TTPI8F4BQU8FRI2OXVKG8YSJ.pcm
+
+LinkAssetCatalog /Users/runner/work/reup-app/reup-app/Reup/Assets.xcassets (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-linkAssetCatalog --thinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app --plist-output /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Assets.car (in target 'Reup' from project 'Reup')
+note: Emplaced /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/AppIcon60x60@2x.png (in target 'Reup' from project 'Reup')
+note: Emplaced /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/AppIcon76x76@2x~ipad.png (in target 'Reup' from project 'Reup')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/SwiftUI-3TGX7B5Y8O9X80KMDISVZAIS5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/WebKit-9D4C9MTOO4A9MQTYKVK81CA5R.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Reup (in target 'Reup' from project 'Reup')
+
+EmitSwiftModule normal arm64 (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ ReupActivity.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Reup' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Shared/ReupActivity.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ Engine.swift,\ Mail.swift /Users/runner/work/reup-app/reup-app/Reup/Engine.swift /Users/runner/work/reup-app/reup-app/Reup/Mail.swift (in target 'Reup' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Reup/Engine.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Reup/Mail.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ ReupApp.swift,\ WebScreen.swift /Users/runner/work/reup-app/reup-app/Reup/ReupApp.swift /Users/runner/work/reup-app/reup-app/Reup/WebScreen.swift (in target 'Reup' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Reup/ReupApp.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/Reup/WebScreen.swift (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Reup (in target 'Reup' from project 'Reup')
+
+SwiftDriver\ Compilation\ Requirements Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupActivity.swift, GeneratedAssetSymbols.swift (in target 'Reup' from project 'Reup')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/Reup-Swift.h /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-Swift.h (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-Swift.h -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/Reup-Swift.h
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftdoc (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.abi.json (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftsourceinfo (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ProcessProductPackaging "" /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.reup.app.uitests.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.com.reup.app.uitests.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent.der (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/derq query -f xml -i /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent.der --raw
+
+SwiftDriver ReupUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupUITests -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-182WR32JLIG8AD6P1TONM949P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-EXNHNFT0LUYQLDMNWWUIXUB2C.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-308VCDWDNVAM4.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling Engine.swift, Mail.swift (in target 'Reup' from project 'Reup')
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-26G1TF8G3QK9V.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupApp.swift, WebScreen.swift (in target 'Reup' from project 'Reup')
+
+SwiftDriver\ Compilation Reup normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Reup -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib normal (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.LinkFileList -install_name @rpath/Reup.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.swiftmodule @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ReupUITests (in target 'ReupUITests' from project 'Reup')
+
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/ReupUITests/ReupUITests.swift (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftCompile normal arm64 Compiling\ ReupUITests.swift /Users/runner/work/reup-app/reup-app/ReupUITests/ReupUITests.swift (in target 'ReupUITests' from project 'Reup')
+SwiftCompile normal arm64 /Users/runner/work/reup-app/reup-app/ReupUITests/ReupUITests.swift (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ReupUITests (in target 'ReupUITests' from project 'Reup')
+
+SwiftDriver\ Compilation\ Requirements ReupUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupUITests -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/ReupUITests-Swift.h /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-Swift.h (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-Swift.h -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/ReupUITests-Swift.h
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftdoc (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftdoc /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.abi.json (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.abi.json /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftsourceinfo (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftsourceinfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ConstructStubExecutorLinkFileList /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-ExecutorLinkFileList-normal-arm64.txt (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    construct-stub-executor-link-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Reup' from project 'Reup')
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup normal (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.app-Simulated.xcent.der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app.dSYM /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil -q /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app.dSYM
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns/ReupLive.appex /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -remove-static-executable /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns
+warning: not stripping binary because it is signed: /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLive.debug.dylibwarning: not stripping binary because it is signed: /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/ReupLivewarning: not stripping binary because it is signed: /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupLive.appex/__preview.dylib (in target 'Reup' from project 'Reup')
+
+ProcessInfoPlistFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Info.plist /Users/runner/work/reup-app/reup-app/Reup/Info.plist (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-infoPlistUtility /Users/runner/work/reup-app/reup-app/Reup/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns/ReupLive.appex -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --module-name Reup --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.reup.app --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup --dependency-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup_dependency_info.dat --stringsdata-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftFileList --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Objects-normal/arm64/Reup.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 16:02:43.095 appintentsmetadataprocessor[21171:60170] Starting appintentsmetadataprocessor export
+2026-12-25 16:02:43.156 appintentsmetadataprocessor[21171:60170] Writing Metadata.appintents
+2026-12-25 16:02:43.156 appintentsmetadataprocessor[21171:60170] Metadata root: /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Metadata.appintents
+
+CopySwiftLibs /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Frameworks --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/SystemExtensions --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app.dSYM /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app.dSYM
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReupUITests.swift (in target 'ReupUITests' from project 'Reup')
+
+SwiftDriver\ Compilation ReupUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ReupUITests -Onone @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/reup-app/reup-app/simbuild/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/reup-app/reup-app/simbuild/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/reup-app/reup-app/simbuild/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-generated-files.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests-project-headers.hmap -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-Swift.h -working-directory /Users/runner/work/reup-app/reup-app -experimental-emit-module-separately -disable-cmo
+
+AppIntentsSSUTraining (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Info.plist --temp-dir-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/ssu --bundle-id com.reup.app --product-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app --extracted-metadata-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Metadata.appintents --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/Reup.DependencyMetadataFileList --source-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Info.plist --archive-ssu-assets
+2026-12-25 16:02:43.225 appintentsnltrainingprocessor[21212:60258] Parsing options for appintentsnltrainingprocessor
+2026-12-25 16:02:43.227 appintentsnltrainingprocessor[21212:60258] Starting AppIntents SSU YAML Generation
+2026-12-25 16:02:43.262 appintentsnltrainingprocessor[21212:60258] Training 'Check Depop email with ${+applicationName}' for en
+2026-12-25 16:02:43.263 appintentsnltrainingprocessor[21212:60258] Training Negative Phrases '' for en
+2026-12-25 16:02:43.263 appintentsnltrainingprocessor[21212:60258] Application name 'Reup' for en
+2026-12-25 16:02:43.314 appintentsnltrainingprocessor[21212:60258] Generated AppIntents SSU YAML files in file:///Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/Reup.build/ssu/
+2026-12-25 16:02:43.314 appintentsnltrainingprocessor[21212:60258] Copied AppIntents SSU YAML files to file:///Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 1 locales/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Metadata.appintents/nlu
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Metadata.appintents/nlu/fad5e4367113a2c6c662e6097cca2737.version
+
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Reup.debug.dylib
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/__preview.dylib (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/__preview.dylib
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+ValidateEmbeddedBinary /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns/ReupLive.appex (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/PlugIns/ReupLive.appex -signing-cert - -info-plist-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+Validate /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-validationUtility /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app (in target 'Reup' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/touch -c /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/Reup.app
+
+ProcessInfoPlistFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Info.plist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/empty-ReupUITests.plist (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-infoPlistUtility /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/empty-ReupUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Info.plist
+
+Ld /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests normal (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.swiftmodule @/Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests
+
+GenerateDSYMFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest.dSYM /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests -o /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest.dSYM
+
+ExtractAppIntentsMetadata (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --module-name ReupUITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.reup.app.uitests --output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests --dependency-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests_dependency_info.dat --stringsdata-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftFileList --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/Objects-normal/arm64/ReupUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 16:03:51.763 appintentsmetadataprocessor[22079:63453] Starting appintentsmetadataprocessor export
+2026-12-25 16:03:51.779 appintentsmetadataprocessor[22079:63453] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/ReupUITests --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Frameworks --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/PlugIns --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FxEy9j/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ssu --bundle-id com.reup.app.uitests --product-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest --extracted-metadata-path /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/reup-app/reup-app/simbuild/Build/Intermediates.noindex/Reup.build/Debug-iphonesimulator/ReupUITests.build/ReupUITests.DependencyMetadataFileList --source-file /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 16:03:51.866 appintentsnltrainingprocessor[22112:63528] Parsing options for appintentsnltrainingprocessor
+2026-12-25 16:03:51.869 appintentsnltrainingprocessor[22112:63528] Starting AppIntents SSU YAML Generation
+2026-12-25 16:03:51.876 appintentsnltrainingprocessor[22112:63528] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /bin/mkdir -p /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME ReupUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.reup.app.uitests.xctrunner --macro-expansion TESTPRODUCTNAME ReupUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.reup.app.uitests --copy-value UIDeviceFamily /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest/Info.plist --outdir /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/ReupUITests-Runner (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/ReupUITests-Runner -extract arm64
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'ReupUITests' from project 'Reup')
+
+Copy /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'ReupUITests' from project 'Reup')
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest
+
+CodeSign /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app
+/Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    builtin-RegisterExecutionPolicyException /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest
+
+Touch /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest (in target 'ReupUITests' from project 'Reup')
+    cd /Users/runner/work/reup-app/reup-app
+    /usr/bin/touch -c /Users/runner/work/reup-app/reup-app/simbuild/Build/Products/Debug-iphonesimulator/ReupUITests-Runner.app/PlugIns/ReupUITests.xctest
+
+2026-12-25 16:04:32.746993+0000 ReupUITests-Runner[23153:66463] [Default] Running tests...
+objc[23153]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10adac310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a550398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-25 16:04:41.209.
+Test Suite 'ReupUITests.xctest' started at 2026-12-25 16:04:41.211.
+Test Suite 'ReupUITests' started at 2026-12-25 16:04:41.211.
+Test Case '-[ReupUITests.ReupUITests testReup]' started.
+    t =     0.00s Start Test at 2026-12-25 16:04:41.214
+    t =     1.40s Set Up
+2026-12-25 16:04:44.078 xcodebuild[16387:48557] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 16:04:44.078 xcodebuild[16387:48557] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.41s Open com.reup.app
+    t =     1.42s     Launch com.reup.app
+    t =    10.80s         Setting up automation session
+    t =    13.26s         Wait for com.reup.app to idle
+    t =    15.72s Waiting 30.0s for "Allow" Button to exist
+    t =    16.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    16.79s         Checking existence of `"Allow" Button`
+    t =    17.55s Added attachment named '1-permission'
+    t =    17.55s Tap "Allow" Button
+    t =    17.55s     Wait for com.apple.springboard to idle
+    t =    17.58s     Find the "Allow" Button
+    t =    17.64s     Check for interrupting elements affecting "Allow" Button
+    t =    17.74s     Synthesize event
+    t =    18.30s     Wait for com.apple.springboard to idle
+    t =    18.71s Waiting 30.0s for "Reup" StaticText to exist
+    t =    19.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Reup" StaticText`
+    t =    19.74s         Checking existence of `"Reup" StaticText`
+    t =    26.70s Added attachment named '2-home'
+    t =    26.70s Tap "Settings" Button
+    t =    26.70s     Wait for com.reup.app to idle
+    t =    26.71s     Find the "Settings" Button
+    t =    26.84s     Check for interrupting elements affecting "Settings" Button
+    t =    26.93s     Synthesize event
+    t =    27.25s     Wait for com.reup.app to idle
+    t =    30.07s Added attachment named '3-settings'
+    t =    30.07s Tap "Look" Button
+    t =    30.07s     Wait for com.reup.app to idle
+    t =    30.07s     Find the "Look" Button
+    t =    31.13s     Check for interrupting elements affecting "Look" Button
+    t =    31.48s     Synthesize event
+    t =    31.89s     Wait for com.reup.app to idle
+    t =    32.91s Tap "Ocean" Button
+    t =    32.91s     Wait for com.reup.app to idle
+    t =    32.92s     Find the "Ocean" Button
+    t =    35.25s         Find the "Ocean" Button (retry 1)
+    t =    36.51s         Find the "Ocean" Button (retry 2)
+    t =    36.72s Requesting snapshot of accessibility hierarchy for app with pid 23837
+/Users/runner/work/reup-app/reup-app/ReupUITests/ReupUITests.swift:28: error: -[ReupUITests.ReupUITests testReup] : Failed to tap "Ocean" Button: No matches found for first query match sequence: `Descendants matching type WebView` -> `Descendants matching type Button` -> `Elements matching predicate '"Ocean" IN identifiers'`, given input App element pid: 23837
+Possibly caused by runtime issues:
+Automation type mismatch: computed Other from legacy attributes vs WebView from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 58;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = WKWebView;
+    "XC_kAXXCAttributeTraits" = 146028888064;
+}
+Automation type mismatch: computed Other from legacy attributes vs WebView from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 58;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = WKContentView;
+    "XC_kAXXCAttributeTraits" = 146028888064;
+}
+See test report attachments for more detail.
+    t =    38.25s Tear Down
+Test Case '-[ReupUITests.ReupUITests testReup]' failed (38.606 seconds).
+Test Suite 'ReupUITests' failed at 2026-12-25 16:05:19.819.
+	 Executed 1 test, with 1 failure (0 unexpected) in 38.606 (38.609) seconds
+Test Suite 'ReupUITests.xctest' failed at 2026-12-25 16:05:19.821.
+	 Executed 1 test, with 1 failure (0 unexpected) in 38.606 (38.610) seconds
+Test Suite 'All tests' failed at 2026-12-25 16:05:19.822.
+	 Executed 1 test, with 1 failure (0 unexpected) in 38.606 (38.613) seconds
+2026-12-25 16:06:15.755 xcodebuild[16387:48557] [MT] IDETestOperationsObserverDebug: 142.955 elapsed -- Testing started completed.
+2026-12-25 16:06:15.758 xcodebuild[16387:48557] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 16:06:15.758 xcodebuild[16387:48557] [MT] IDETestOperationsObserverDebug: 142.955 sec, +142.955 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/reup-app/reup-app/out/t.xcresult
+
+Failing tests:
+	ReupUITests.testReup()
+
+** TEST FAILED **
+
+Testing started

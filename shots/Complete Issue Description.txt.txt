@@ -1,0 +1,15 @@
+Failed to tap "Ocean" Button: No matches found for first query match sequence: `Descendants matching type WebView` -> `Descendants matching type Button` -> `Elements matching predicate '"Ocean" IN identifiers'`, given input App element pid: 23837
+Possibly caused by runtime issues:
+Automation type mismatch: computed Other from legacy attributes vs WebView from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 58;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = WKWebView;
+    "XC_kAXXCAttributeTraits" = 146028888064;
+}
+Automation type mismatch: computed Other from legacy attributes vs WebView from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 58;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = WKContentView;
+    "XC_kAXXCAttributeTraits" = 146028888064;
+}
+See test report attachments for more detail.

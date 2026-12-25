@@ -1,0 +1,97 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "4B3CA775-BB92-4A74-8B78-CEBF8A9019D7",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 04.05.13 PM",
+        "timestamp" : 1798214713.094
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "E5F39774-1E3C-49E3-968F-E53F0FE27241.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-settings_0_1F9D27E0-0A35-43E6-8A9E-583FF433E55A.png",
+        "timestamp" : 1798214711.277
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "6C87C05E-45C8-4DF4-9C79-A50FA088FC8D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 04.05.08 PM",
+        "timestamp" : 1798214708.464
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "4ACE8109-F179-45E0-8ABF-C998AAD81CFB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-home_0_0E0A8BFD-8084-4CD4-9C3C-43B6EED53400.png",
+        "timestamp" : 1798214707.907
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "C4B7F28A-7F9E-4364-A16C-65A09D6D538D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 04.04.59 PM",
+        "timestamp" : 1798214699.512
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "5F748450-E583-4677-A3C5-BFD9E4A9F07E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-permission_0_E9BE1CEC-5AF0-45F4-B4E2-9399A6D81163.png",
+        "timestamp" : 1798214698.759
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "A0DF6ACC-94F6-4A2F-9C6D-4A24150C498A.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-25 at 04.04.42 PM.mp4",
+        "timestamp" : 1798214682.609
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "F7FAA855-F439-4964-BDE3-030EAEB046F8.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "87DB3F95-5146-4651-BB15-8943ABFC024A.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.reup_0_3E37362D-9FDD-4D64-A438-2E994065A475.app",
+        "timestamp" : 1798214718.111
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "67ACAAE9-A761-43FF-AD6D-D077A80519EC",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-25 at 04.05.18 PM",
+        "timestamp" : 1798214718.111
+      }
+    ],
+    "testIdentifier" : "ReupUITests/testReup()",
+    "testIdentifierURL" : "test://com.apple.xcode/Reup/ReupUITests/ReupUITests/testReup"
+  }
+]

@@ -1,0 +1,119 @@
+Application, 0x117f3d540, pid: 23837, label: 'Reup' <App element pid: 23837>
+  Window (Main), 0x117f3d680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4369139712.4>
+    Other, 0x117f3d7c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4417818112.5>
+      Other, 0x117f3d900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4417453056.6>
+        Other, 0x117f3da40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4369138688.7>
+          Other, 0x117f3db80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4416687616.8>
+            WebView, 0x117f3dcc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4359897360.9>
+              WebView, 0x117f3de00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4368695296.10>
+                WebView, 0x117f3df40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4369514496.11>
+                  Other, 0x117f3e080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4209367436470572661.9999>
+                    Other, 0x117f3e1c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23856, elementOrHash.elementID: 4323331696.3>
+                      Other, 0x117f3e300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23856, elementOrHash.elementID: 4380044640.4>
+                        Other, 0x117f3e440, {{0.0, 0.0}, {402.0, 874.0}}, label: 'Reup stock tracker', Focused <AX element pid: 23856, elementOrHash.elementID: 4380043872.5>
+                          Other, 0x117f3e580, {{0.0, 0.0}, {402.0, 766.0}}, label: 'main', Focused <AX element pid: 23856, elementOrHash.elementID: 4380048224.6>
+                            Other, 0x117f3e6c0, {{18.0, 82.0}, {366.0, 37.0}}, label: 'Look', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380030432.164>
+                              StaticText, 0x117f3e800, {{18.0, 82.0}, {69.0, 37.0}}, label: 'Look', value: Look, Focused <AX element pid: 23856, elementOrHash.elementID: 5365099744.229>
+                            Other, 0x117f3e940, {{18.0, 140.0}, {366.0, 17.0}}, label: 'App icon', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005952.165>
+                              StaticText, 0x117f3ea80, {{18.0, 140.0}, {65.0, 17.0}}, label: 'App icon', value: App icon, Focused <AX element pid: 23856, elementOrHash.elementID: 5365093632.230>
+                            Switch, 0x117f3ebc0, {{18.0, 167.0}, {80.0, 106.0}}, label: 'Gradient', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004608.166>
+                            Switch, 0x117f3ed00, {{112.0, 167.0}, {80.0, 106.0}}, label: 'Glow', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004256.167>
+                            Switch, 0x117f3ee40, {{206.0, 167.0}, {80.0, 106.0}}, label: 'White', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004768.168>
+                            Switch, 0x117f3ef80, {{300.0, 167.0}, {80.0, 106.0}}, label: 'Halo', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005376.169>
+                            Other, 0x117f3f0c0, {{18.0, 300.0}, {366.0, 17.0}}, label: 'Icon color Purple', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005216.170>
+                              StaticText, 0x117f3f200, {{18.0, 300.0}, {81.0, 17.0}}, label: 'Icon color', value: Icon color, Focused <AX element pid: 23856, elementOrHash.elementID: 5365092480.231>
+                              StaticText, 0x117f3f340, {{335.0, 300.0}, {49.0, 17.0}}, label: 'Purple', value: Purple, Focused <AX element pid: 23856, elementOrHash.elementID: 5365101056.232>
+                            Switch, 0x117f3f480, {{18.0, 327.0}, {56.0, 56.0}}, label: 'Purple', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005248.171>
+                            Switch, 0x117f3f5c0, {{80.0, 327.0}, {56.0, 56.0}}, label: 'Midnight', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003328.172>
+                            Switch, 0x117f3f700, {{142.0, 327.0}, {56.0, 56.0}}, label: 'Emerald', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003424.173>
+                            Switch, 0x117f3f840, {{204.0, 327.0}, {56.0, 56.0}}, label: 'Luna', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004288.174>
+                            Switch, 0x117f3f980, {{266.0, 327.0}, {56.0, 56.0}}, label: 'Chrome', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005024.175>
+                            Switch, 0x117f3fac0, {{328.0, 327.0}, {56.0, 56.0}}, label: 'Bone', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005984.176>
+                            Switch, 0x117f3fc00, {{18.0, 389.0}, {56.0, 56.0}}, label: 'Dusk', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006112.177>
+                            Switch, 0x117f3fd40, {{80.0, 389.0}, {56.0, 56.0}}, label: 'Ocean', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004960.178>
+                            Switch, 0x117f3fe80, {{142.0, 389.0}, {56.0, 56.0}}, label: 'Violet', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006240.179>
+                            Switch, 0x117f08b40, {{204.0, 389.0}, {56.0, 56.0}}, label: 'Neon', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005504.180>
+                            Switch, 0x117f08140, {{266.0, 389.0}, {56.0, 56.0}}, label: 'Moss', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006304.181>
+                            Switch, 0x117f08a00, {{328.0, 389.0}, {56.0, 56.0}}, label: 'Slate', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380002976.182>
+                            Other, 0x117f088c0, {{18.0, 468.0}, {366.0, 17.0}}, label: 'App theme', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006336.183>
+                              StaticText, 0x117f08780, {{18.0, 468.0}, {73.0, 17.0}}, label: 'App theme', value: App theme, Focused <AX element pid: 23856, elementOrHash.elementID: 5365102336.233>
+                            Switch, 0x117f08640, {{21.0, 498.0}, {83.0, 86.0}}, label: 'Midnight', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005824.184>
+                            Switch, 0x117f08500, {{113.0, 498.0}, {84.0, 86.0}}, label: 'Emerald', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380002880.185>
+                            Switch, 0x117f083c0, {{206.0, 498.0}, {83.0, 86.0}}, label: 'Luna', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003040.186>
+                            Switch, 0x117f08280, {{298.0, 498.0}, {84.0, 86.0}}, label: 'Chrome', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006496.187>
+                            Switch, 0x117f08000, {{21.0, 596.0}, {83.0, 86.0}}, label: 'Bone', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006048.188>
+                            Switch, 0x117eb4000, {{113.0, 596.0}, {84.0, 86.0}}, label: 'Dusk', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003616.189>
+                            Switch, 0x117eb5180, {{206.0, 596.0}, {83.0, 86.0}}, label: 'Ocean', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006176.190>
+                            Switch, 0x117eb52c0, {{298.0, 596.0}, {84.0, 86.0}}, label: 'Violet', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003520.191>
+                            Switch, 0x117eb5400, {{21.0, 694.0}, {83.0, 86.0}}, label: 'Neon', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003872.192>
+                            Switch, 0x117eb5540, {{113.0, 694.0}, {84.0, 86.0}}, label: 'Moss', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004736.193>
+                            Switch, 0x117eb66c0, {{206.0, 694.0}, {83.0, 86.0}}, label: 'Slate', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003264.194>
+                            Other, 0x117eb70c0, {{18.0, 806.0}, {366.0, 17.0}}, label: 'Notification theme', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004224.195>
+                              StaticText, 0x117eb6f80, {{18.0, 806.0}, {145.0, 17.0}}, label: 'Notification theme', value: Notification theme, Focused <AX element pid: 23856, elementOrHash.elementID: 5365094048.234>
+                            Switch, 0x117eb7200, {{18.0, 833.0}, {145.0, 44.0}}, label: 'Match the app', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004448.196>
+                            Switch, 0x117eb7340, {{21.0, 892.0}, {83.0, 86.0}}, label: 'Midnight', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004576.197>
+                            Switch, 0x117eb75c0, {{113.0, 892.0}, {84.0, 86.0}}, label: 'Emerald', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380002944.198>
+                            Switch, 0x117eb6bc0, {{206.0, 892.0}, {83.0, 86.0}}, label: 'Luna', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003648.199>
+                            Switch, 0x117eb7480, {{298.0, 892.0}, {84.0, 86.0}}, label: 'Chrome', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003968.200>
+                            Switch, 0x117eb7700, {{21.0, 990.0}, {83.0, 86.0}}, label: 'Bone', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003232.201>
+                            Switch, 0x117eb6080, {{113.0, 990.0}, {84.0, 86.0}}, label: 'Dusk', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004800.202>
+                            Switch, 0x117eb7ac0, {{206.0, 990.0}, {83.0, 86.0}}, label: 'Ocean', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005280.203>
+                            Switch, 0x117eb7980, {{298.0, 990.0}, {84.0, 86.0}}, label: 'Violet', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004352.204>
+                            Switch, 0x117eb7840, {{21.0, 1088.0}, {83.0, 86.0}}, label: 'Neon', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004928.205>
+                            Switch, 0x117eb7c00, {{113.0, 1088.0}, {84.0, 86.0}}, label: 'Moss', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005312.206>
+                            Switch, 0x117eb7e80, {{206.0, 1088.0}, {83.0, 86.0}}, label: 'Slate', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005152.207>
+                            Other, 0x117eb7d40, {{18.0, 1200.0}, {366.0, 17.0}}, label: 'Notification finish', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003904.208>
+                              StaticText, 0x117eb61c0, {{18.0, 1200.0}, {153.0, 17.0}}, label: 'Notification finish', value: Notification finish, Focused <AX element pid: 23856, elementOrHash.elementID: 5365106976.235>
+                            Switch, 0x117eb5e00, {{18.0, 1227.0}, {76.0, 44.0}}, label: 'Solid', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006592.209>
+                            Switch, 0x117eb5cc0, {{101.0, 1227.0}, {76.0, 44.0}}, label: 'Glass', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380005344.210>
+                            Other, 0x117eb5f40, {{18.0, 1294.0}, {366.0, 17.0}}, label: 'Notification grid strength 24%', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380027072.211>
+                              Other, 0x117eb5a40, {{18.0, 1294.0}, {209.0, 17.0}}, label: 'Notification grid strength', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380030176.236>
+                                StaticText, 0x117eb5900, {{18.0, 1294.0}, {209.0, 17.0}}, label: 'Notification grid strength', value: Notification grid ..., Focused <AX element pid: 23856, elementOrHash.elementID: 5365107968.250>
+                              StaticText, 0x117eb6e40, {{359.0, 1294.0}, {25.0, 17.0}}, label: '24%', value: 24%, Focused <AX element pid: 23856, elementOrHash.elementID: 5365107840.237>
+                            Slider, 0x117eb57c0, {{18.0, 1321.0}, {366.0, 44.0}}, label: 'Notification grid strength', value: 24.00, Focused <AX element pid: 23856, elementOrHash.elementID: 4380031424.212>
+                            Other, 0x117eb5680, {{18.0, 1393.0}, {366.0, 17.0}}, label: 'Lock Screen preview', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380006016.213>
+                              StaticText, 0x117eb6d00, {{18.0, 1393.0}, {153.0, 17.0}}, label: 'Lock Screen preview', value: Lock Screen preview, Focused <AX element pid: 23856, elementOrHash.elementID: 5365108448.238>
+                            StaticText, 0x117eb6940, {{159.0, 1447.0}, {84.0, 20.0}}, label: 'Fri, Dec 25', value: Fri, Dec 25, Focused <AX element pid: 23856, elementOrHash.elementID: 4380004032.214>
+                            StaticText, 0x117eb6800, {{124.0, 1459.0}, {154.0, 89.0}}, label: '4:05', value: 4:05, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003552.215>
+                            Other, 0x117eb6a80, {{33.0, 1667.0}, {336.0, 110.0}}, label: 'article', Focused <AX element pid: 23856, elementOrHash.elementID: 4380005056.216>
+                              StaticText, 0x117eb6300, {{110.0, 1682.0}, {107.0, 40.0}}, label: 'Skull pendant necklace', value: Skull pendant neck..., Focused <AX element pid: 23856, elementOrHash.elementID: 5365109536.239>
+                              StaticText, 0x117eb6580, {{318.0, 1693.0}, {35.0, 18.0}}, label: 'Sold', value: Sold, Focused <AX element pid: 23856, elementOrHash.elementID: 5365109664.240>
+                              StaticText, 0x117eb5b80, {{110.0, 1744.0}, {153.0, 17.0}}, label: 'Step 2/3: repost it', value: Step 2/3: repost it, Focused <AX element pid: 23856, elementOrHash.elementID: 5365109888.241>
+                              Other, 0x117eb6440, {{304.0, 1744.0}, {50.0, 18.0}}, Focused <AX element pid: 23856, elementOrHash.elementID: 5365109920.242>
+                                StaticText, 0x107217340, {{304.0, 1744.0}, {49.0, 17.0}}, label: '6 left', value: 6 left, Focused <AX element pid: 23856, elementOrHash.elementID: 5365117664.251>
+                            Other, 0x1072175c0, {{33.0, 1786.0}, {336.0, 129.0}}, label: 'article', Focused <AX element pid: 23856, elementOrHash.elementID: 4380003200.217>
+                              StaticText, 0x107217480, {{110.0, 1801.0}, {175.0, 20.0}}, label: 'Circuit board necklace', value: Circuit board neck..., Focused <AX element pid: 23856, elementOrHash.elementID: 5365110752.243>
+                              StaticText, 0x107217700, {{133.0, 1823.0}, {78.0, 18.0}}, label: 'Offer $15', value: Offer $15, Focused <AX element pid: 23856, elementOrHash.elementID: 5365110880.244>
+                              StaticText, 0x107217840, {{110.0, 1864.0}, {153.0, 35.0}}, label: 'From @sample_buyer, listed at $20', value: From @sample_buyer..., Focused <AX element pid: 23856, elementOrHash.elementID: 5365111040.245>
+                              Other, 0x107217980, {{296.0, 1864.0}, {58.0, 36.0}}, Focused <AX element pid: 23856, elementOrHash.elementID: 5365111072.246>
+                                StaticText, 0x107217c00, {{296.0, 1864.0}, {57.0, 17.0}}, label: '25% off', value: 25% off, Focused <AX element pid: 23856, elementOrHash.elementID: 5365118496.252>
+                            Other, 0x107217ac0, {{18.0, 1953.0}, {366.0, 17.0}}, label: 'App background', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003104.218>
+                              StaticText, 0x107217d40, {{18.0, 1953.0}, {113.0, 17.0}}, label: 'App background', value: App background, Focused <AX element pid: 23856, elementOrHash.elementID: 5365111552.247>
+                            Switch, 0x107217e80, {{18.0, 1980.0}, {67.0, 44.0}}, label: 'Grid', value: 1, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003136.219>
+                            Switch, 0x117f6a080, {{92.0, 1980.0}, {68.0, 44.0}}, label: 'Dots', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380003584.220>
+                            Switch, 0x117f20000, {{167.0, 1980.0}, {76.0, 44.0}}, label: 'Plain', value: 0, Focused <AX element pid: 23856, elementOrHash.elementID: 4380001216.221>
+                            Other, 0x117f20140, {{18.0, 2047.0}, {366.0, 17.0}}, label: 'Background strength 24%', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380032032.222>
+                              Other, 0x117f20280, {{18.0, 2047.0}, {153.0, 17.0}}, label: 'Background strength', value: 2, Focused <AX element pid: 23856, elementOrHash.elementID: 4380031168.248>
+                                StaticText, 0x117f203c0, {{18.0, 2047.0}, {153.0, 17.0}}, label: 'Background strength', value: Background strength, Focused <AX element pid: 23856, elementOrHash.elementID: 5365112736.253>
+                              StaticText, 0x117f20500, {{359.0, 2047.0}, {25.0, 17.0}}, label: '24%', value: 24%, Focused <AX element pid: 23856, elementOrHash.elementID: 5365112608.249>
+                            Slider, 0x117f20640, {{18.0, 2074.0}, {366.0, 44.0}}, label: 'Background strength', value: 24.00, Focused <AX element pid: 23856, elementOrHash.elementID: 4380030400.223>
+                          Other, 0x117f20780, {{0.0, 766.0}, {402.0, 108.0}}, label: 'Main, navigation', Focused <AX element pid: 23856, elementOrHash.elementID: 4380048256.7>
+                            Button, 0x117f208c0, {{306.0, 78.0}, {78.0, 40.0}}, label: '6 live, open activity', Focused <AX element pid: 23856, elementOrHash.elementID: 4380027936.30>
+                            Button, 0x117f20a00, {{25.0, 776.0}, {51.0, 50.0}}, label: 'Add an item', Focused <AX element pid: 23856, elementOrHash.elementID: 4380028064.31>
+                            Button, 0x117f20b40, {{91.0, 778.0}, {57.0, 46.0}}, label: 'Home', Focused <AX element pid: 23856, elementOrHash.elementID: 5365100800.224>
+                            Button, 0x117f20c80, {{147.0, 778.0}, {57.0, 46.0}}, label: 'Items', Focused <AX element pid: 23856, elementOrHash.elementID: 5365102880.225>
+                            Button, 0x117f20dc0, {{203.0, 778.0}, {58.0, 46.0}}, label: 'Activity', Focused <AX element pid: 23856, elementOrHash.elementID: 5365091520.226>
+                            Button, 0x117f20f00, {{260.0, 778.0}, {57.0, 46.0}}, label: 'Look', Focused <AX element pid: 23856, elementOrHash.elementID: 5365099200.227>
+                            Button, 0x117f21040, {{316.0, 778.0}, {57.0, 46.0}}, label: 'Settings', Focused <AX element pid: 23856, elementOrHash.elementID: 5365101312.228>
+                          Other, 0x117f21180, {{0.0, 0.0}, {402.0, 10.0}}, Focused <AX element pid: 23856, elementOrHash.elementID: 4380048288.8>
+                Other, 0x117f212c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 23837, elementOrHash.elementID: 4417829888.12>
+                  Other, 0x117f21400, {{396.0, 808.0}, {3.0, 7.0}} <AX element pid: 23837, elementOrHash.elementID: 4417812928.14>
+                Other, 0x117f21540, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 23837, elementOrHash.elementID: 4417829376.13>
+                  Other, 0x117f21680, {{336.0, 868.0}, {7.0, 3.0}} <AX element pid: 23837, elementOrHash.elementID: 4417812480.15>
+                Other, 0x117f217c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 23837, elementOrHash.elementID: 4417829888.12>
+                  Other, 0x117f21900, {{396.0, 808.0}, {3.0, 7.0}} <AX element pid: 23837, elementOrHash.elementID: 4417812928.14>
+                Other, 0x117f21a40, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 23837, elementOrHash.elementID: 4417829376.13>
+                  Other, 0x117f21b80, {{336.0, 868.0}, {7.0, 3.0}} <AX element pid: 23837, elementOrHash.elementID: 4417812480.15>
+  Window, 0x117f21cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4368922368.16>
+    Other, 0x117f21e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4417221760.17>
+      Other, 0x117f21f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 23837, elementOrHash.elementID: 4417223552.18>

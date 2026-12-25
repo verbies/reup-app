@@ -1,0 +1,5 @@
+LOGIN "test@example.com" "pa\"ss"
+EXAMINE INBOX
+UID SEARCH FROM "depop"
+UID FETCH 1 (BODY.PEEK[]<0.400000>)
+UID FETCH 2 (BODY.PEEK[]<0.400000>)
