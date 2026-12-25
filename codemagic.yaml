@@ -26,6 +26,5 @@ workflows:
           cp -r build/Build/Products/Release-iphoneos/Reup.app Payload/
           zip -r Reup.ipa Payload
           ls -lh Reup.ipa
-          cp Reup.ipa $CM_BUILD_DIR/Reup.ipa
     artifacts:
       - Reup.ipa
