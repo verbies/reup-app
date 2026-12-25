@@ -1,0 +1,31 @@
+workflows:
+  ios-build:
+    name: Build Reup IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned IPA
+        script: |
+          set -e
+          xcodebuild -project Reup.xcodeproj \
+            -scheme Reup \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            build
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/Reup.app Payload/
+          zip -r Reup.ipa Payload
+          ls -lh Reup.ipa
+          cp Reup.ipa $CM_BUILD_DIR/Reup.ipa
+    artifacts:
+      - Reup.ipa
