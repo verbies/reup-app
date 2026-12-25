@@ -5,98 +5,324 @@
 	};
 	objectVersion = 56;
 	objects = {
-
-/* Begin PBXBuildFile section */
-		AA000001 /* ReupApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000010; };
-		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000011; };
-		AA000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000012; };
-		AA000004 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = AA000013; };
-/* End PBXBuildFile section */
-
-/* Begin PBXFileReference section */
-		AA000010 /* ReupApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReupApp.swift; sourceTree = "<group>"; };
-		AA000011 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AA000013 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
-		AA000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AA000020 /* Reup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Reup.app; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		AA000030 /* Frameworks */ = {
+		4311EAEAD1CA11CEC23632EB = {
+			isa = PBXBuildFile;
+			fileRef = 9C96E8D6D85CE3C9F64DBE7D;
+		};
+		AEA52D883F79076FAAB58A95 = {
+			isa = PBXBuildFile;
+			fileRef = 127D7E7F3C9AB76F357F44B3;
+		};
+		9636514AC72411A51B3CD2E2 = {
+			isa = PBXBuildFile;
+			fileRef = 1DE7ED72EF86EC20F7E263E2;
+		};
+		EB08F30B8BB7B955F61A1343 = {
+			isa = PBXBuildFile;
+			fileRef = B89F68C4B5403F79ADCF12F3;
+		};
+		27A0B055017914C0940BD1C9 = {
+			isa = PBXBuildFile;
+			fileRef = 50F17B1AEE16B9B1A9FAA9CF;
+		};
+		454A97D9287B8C39DB0988C3 = {
+			isa = PBXBuildFile;
+			fileRef = 8CFC80ABB03D20A30D3D6CF0;
+		};
+		EE9421B16E89A57C4F7884E3 = {
+			isa = PBXBuildFile;
+			fileRef = 5077EAFE552017C15E89D287;
+		};
+		C1ACBF4ADE52DA7D63E12125 = {
+			isa = PBXBuildFile;
+			fileRef = 868E3C164EF30E689DB9D4BD;
+		};
+		520844830586BCDFB78FE35A = {
+			isa = PBXBuildFile;
+			fileRef = 8DB0ECF580ED2D6E648BC4EF;
+		};
+		269605D45C104F12CBCDC8FB = {
+			isa = PBXBuildFile;
+			fileRef = 347B68A98C6430AE26B6FC3A;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		C9390B67476C81664073AB26 = {
+			isa = PBXBuildFile;
+			fileRef = 38E96052797C66BF5AD7E38C;
+		};
+		3E879B0D5C9E5488329F1E89 = {
+			isa = PBXBuildFile;
+			fileRef = 50F17B1AEE16B9B1A9FAA9CF;
+		};
+		2D0E2920739383D047079AAB = {
+			isa = PBXBuildFile;
+			fileRef = 9AC18CE0FA2764B490BDD336;
+		};
+		5123A900F6D049D4C29F9E06 = {
+			isa = PBXBuildFile;
+			fileRef = F8125DF582E4EBB1B6B212C3;
+		};
+		49BB00707F699217486FCF09 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 55F2566BFC1781ED514BE0CE;
+			remoteInfo = ReupLive;
+		};
+		8B1DD521BB677FB2A127919B = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = B1E570638989D524546861B3;
+			remoteInfo = Reup;
+		};
+		BD15764F9C0C09202E9DD8AC = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				269605D45C104F12CBCDC8FB,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		882E3C7CF1177CE27C6849D1 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Reup.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9C96E8D6D85CE3C9F64DBE7D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Reup/ReupApp.swift;
+			name = ReupApp.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		127D7E7F3C9AB76F357F44B3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Reup/WebScreen.swift;
+			name = WebScreen.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1DE7ED72EF86EC20F7E263E2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Reup/Engine.swift;
+			name = Engine.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		B89F68C4B5403F79ADCF12F3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Reup/Mail.swift;
+			name = Mail.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		50F17B1AEE16B9B1A9FAA9CF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Shared/ReupActivity.swift;
+			name = ReupActivity.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		8CFC80ABB03D20A30D3D6CF0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Reup/Assets.xcassets;
+			name = Assets.xcassets;
+			sourceTree = SOURCE_ROOT;
+		};
+		5077EAFE552017C15E89D287 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.html;
+			path = index.html;
+			name = index.html;
+			sourceTree = SOURCE_ROOT;
+		};
+		868E3C164EF30E689DB9D4BD = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = core.js;
+			name = core.js;
+			sourceTree = SOURCE_ROOT;
+		};
+		8DB0ECF580ED2D6E648BC4EF = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = icons;
+			name = icons;
+			sourceTree = SOURCE_ROOT;
+		};
+		347B68A98C6430AE26B6FC3A = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = ReupLive.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		38E96052797C66BF5AD7E38C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupLive/ReupLive.swift;
+			name = ReupLive.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		9AC18CE0FA2764B490BDD336 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = ReupLive/Assets.xcassets;
+			name = Assets.xcassets;
+			sourceTree = SOURCE_ROOT;
+		};
+		FDDD5A0055DFEB7D30B03AE9 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ReupUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F8125DF582E4EBB1B6B212C3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupUITests/ReupUITests.swift;
+			name = ReupUITests.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1034C7CAB3DE9C566F73F1D7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Reup/Info.plist;
+			name = Info.plist;
+			sourceTree = SOURCE_ROOT;
+		};
+		9511BF0C4F7F9DA4D93C2F7B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = ReupLive/Info.plist;
+			name = Info.plist;
+			sourceTree = SOURCE_ROOT;
+		};
+		E588A6EB596614E5D056C0FD = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXGroup section */
-		AA000040 = {
-			isa = PBXGroup;
-			children = (
-				AA000041 /* Reup */,
-				AA000042 /* Products */,
+		3EF923CDA2F6510659B642E9 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
-			sourceTree = "<group>";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AA000041 /* Reup */ = {
-			isa = PBXGroup;
-			children = (
-				AA000010 /* ReupApp.swift */,
-				AA000011 /* ContentView.swift */,
-				AA000013 /* index.html */,
-				AA000012 /* Assets.xcassets */,
-				AA000014 /* Info.plist */,
+		67D03E252EA7C0257DD22BBF = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
-			path = Reup;
-			sourceTree = "<group>";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AA000042 /* Products */ = {
+		F82C06BF29B68F0EB5A72E1D = {
 			isa = PBXGroup;
 			children = (
-				AA000020 /* Reup.app */,
+				882E3C7CF1177CE27C6849D1,
+				347B68A98C6430AE26B6FC3A,
+				FDDD5A0055DFEB7D30B03AE9,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-/* End PBXGroup section */
-
-/* Begin PBXNativeTarget section */
-		AA000050 /* Reup */ = {
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				8CFC80ABB03D20A30D3D6CF0,
+				1DE7ED72EF86EC20F7E263E2,
+				1034C7CAB3DE9C566F73F1D7,
+				B89F68C4B5403F79ADCF12F3,
+				9C96E8D6D85CE3C9F64DBE7D,
+				127D7E7F3C9AB76F357F44B3,
+				9AC18CE0FA2764B490BDD336,
+				9511BF0C4F7F9DA4D93C2F7B,
+				38E96052797C66BF5AD7E38C,
+				F8125DF582E4EBB1B6B212C3,
+				50F17B1AEE16B9B1A9FAA9CF,
+				868E3C164EF30E689DB9D4BD,
+				8DB0ECF580ED2D6E648BC4EF,
+				5077EAFE552017C15E89D287,
+				F82C06BF29B68F0EB5A72E1D,
+			);
+			sourceTree = "<group>";
+		};
+		B1E570638989D524546861B3 = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA000070;
+			buildConfigurationList = FAE2536D37012C09DF408E07;
 			buildPhases = (
-				AA000060 /* Sources */,
-				AA000030 /* Frameworks */,
-				AA000061 /* Resources */,
+				AB67C27A8CECBFFB8F3CFC2F,
+				E588A6EB596614E5D056C0FD,
+				4476AAB49B51B927A21E76D5,
+				BD15764F9C0C09202E9DD8AC,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				329733B3C166862D9FB1E66C,
+			);
+			name = Reup;
+			productName = Reup;
+			productReference = 882E3C7CF1177CE27C6849D1;
+			productType = "com.apple.product-type.application";
+		};
+		55F2566BFC1781ED514BE0CE = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6527FA5CBE05A6E2DEB985B4;
+			buildPhases = (
+				3DB86C511FB997D1621B6358,
+				3EF923CDA2F6510659B642E9,
+				7ADD6379206F55B6C7D85F49,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = Reup;
-			productName = Reup;
-			productReference = AA000020 /* Reup.app */;
-			productType = "com.apple.product-type.application";
+			name = ReupLive;
+			productName = ReupLive;
+			productReference = 347B68A98C6430AE26B6FC3A;
+			productType = "com.apple.product-type.app-extension";
 		};
-/* End PBXNativeTarget section */
-
-/* Begin PBXProject section */
-		AA000080 /* Project object */ = {
+		1F285CC4634E91954D7E4C04 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D644FC8BA94A0C5B2F482D56;
+			buildPhases = (
+				6DD778B50DCF6CCE2F606825,
+				67D03E252EA7C0257DD22BBF,
+				0B52CFD5DDB7AE32262E9872,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BD70829B9B977FDAA76B59B4,
+			);
+			name = ReupUITests;
+			productName = ReupUITests;
+			productReference = FDDD5A0055DFEB7D30B03AE9;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		46F86FAA6BBF9AC94A7E4595 = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-					AA000050 = {
-						CreatedOnToolsVersion = 15.0;
-					};
-				};
+				LastUpgradeCheck = 2600;
 			};
-			buildConfigurationList = AA000090;
+			buildConfigurationList = 2D6CADEF21B99EA5E890ABE8;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -104,237 +330,251 @@
 				en,
 				Base,
 			);
-			mainGroup = AA000040;
-			productRefGroup = AA000042 /* Products */;
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			productRefGroup = F82C06BF29B68F0EB5A72E1D;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AA000050 /* Reup */,
+				B1E570638989D524546861B3,
+				55F2566BFC1781ED514BE0CE,
+				1F285CC4634E91954D7E4C04,
 			);
 		};
-/* End PBXProject section */
-
-/* Begin PBXResourcesBuildPhase section */
-		AA000061 /* Resources */ = {
+		4476AAB49B51B927A21E76D5 = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA000003 /* Assets.xcassets in Resources */,
-				AA000004 /* index.html in Resources */,
+				454A97D9287B8C39DB0988C3,
+				EE9421B16E89A57C4F7884E3,
+				C1ACBF4ADE52DA7D63E12125,
+				520844830586BCDFB78FE35A,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		AA000060 /* Sources */ = {
+		7ADD6379206F55B6C7D85F49 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D0E2920739383D047079AAB,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B52CFD5DDB7AE32262E9872 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB67C27A8CECBFFB8F3CFC2F = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA000001 /* ReupApp.swift in Sources */,
-				AA000002 /* ContentView.swift in Sources */,
+				4311EAEAD1CA11CEC23632EB,
+				AEA52D883F79076FAAB58A95,
+				9636514AC72411A51B3CD2E2,
+				EB08F30B8BB7B955F61A1343,
+				27A0B055017914C0940BD1C9,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin XCBuildConfiguration section */
-		AA000071 /* Debug */ = {
+		3DB86C511FB997D1621B6358 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9390B67476C81664073AB26,
+				3E879B0D5C9E5488329F1E89,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6DD778B50DCF6CCE2F606825 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5123A900F6D049D4C29F9E06,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		329733B3C166862D9FB1E66C = {
+			isa = PBXTargetDependency;
+			target = 55F2566BFC1781ED514BE0CE;
+			targetProxy = 49BB00707F699217486FCF09;
+		};
+		BD70829B9B977FDAA76B59B4 = {
+			isa = PBXTargetDependency;
+			target = B1E570638989D524546861B3;
+			targetProxy = 8B1DD521BB677FB2A127919B;
+		};
+		A63DBDB8D0F90DCF89D2BF62 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				INFOPLIST_FILE = Reup/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 			};
 			name = Debug;
 		};
-		AA000072 /* Release */ = {
+		6C324280D6B791519CC4E9FF = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				INFOPLIST_FILE = Reup/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 			};
 			name = Release;
 		};
-		AA000091 /* Debug */ = {
+		DF61E1690FB94990B2C7D6F4 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = ReupLive/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.live;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
 				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
-		AA000092 /* Release */ = {
+		10BFD4A06FD326854E69C13B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = ReupLive/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.live;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		3252D0E4E217AD1FFDE03077 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.uitests;
+				TEST_TARGET_NAME = Reup;
+			};
+			name = Debug;
+		};
+		57B2F07E586BCD60BB90182F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.uitests;
+				TEST_TARGET_NAME = Reup;
+			};
+			name = Release;
+		};
+		F7A05CCCA6FC7FCDE22B0386 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 2.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+			name = Debug;
+		};
+		43ADF472203157914B4DFC0E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 2.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-/* End XCBuildConfiguration section */
-
-/* Begin XCConfigurationList section */
-		AA000070 /* Build configuration list for PBXNativeTarget "Reup" */ = {
+		FAE2536D37012C09DF408E07 = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA000071 /* Debug */,
-				AA000072 /* Release */,
+				A63DBDB8D0F90DCF89D2BF62,
+				6C324280D6B791519CC4E9FF,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA000090 /* Build configuration list for PBXProject "Reup" */ = {
+		6527FA5CBE05A6E2DEB985B4 = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA000091 /* Debug */,
-				AA000092 /* Release */,
+				DF61E1690FB94990B2C7D6F4,
+				10BFD4A06FD326854E69C13B,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-/* End XCConfigurationList section */
-
+		D644FC8BA94A0C5B2F482D56 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3252D0E4E217AD1FFDE03077,
+				57B2F07E586BCD60BB90182F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2D6CADEF21B99EA5E890ABE8 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7A05CCCA6FC7FCDE22B0386,
+				43ADF472203157914B4DFC0E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 	};
-	rootObject = AA000080 /* Project object */;
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
 }

@@ -1,0 +1,218 @@
+import Foundation
+import Network
+import Security
+import SwiftUI
+
+/// Read-only mailbox access. The only commands ever sent are LOGIN, EXAMINE (opens the inbox read only),
+/// UID SEARCH, UID FETCH with BODY.PEEK (does not mark as read) and LOGOUT.
+enum Mailbox {
+    struct Account: Codable { var user: String; var host: String; var port: UInt16 = 993; var pass = "" }
+    struct Mail { var uid: String; var raw: String; var old: Bool }
+    struct Result { var mails: [Mail]; var validity: String; var last: Int }
+    struct Problem: Error { var text: String }
+
+    private static let d = UserDefaults.standard
+    private static var query: [String: Any] { [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "reup.mail", kSecAttrAccount as String: "inbox"] }
+
+    static var account: Account? {
+        #if DEBUG
+        let e = ProcessInfo.processInfo.environment
+        if let p = e["REUP_TEST_PORT"], let n = UInt16(p) { return Account(user: "test@example.com", host: "127.0.0.1", port: n, pass: "pa\"ss") }
+        #endif
+        var q = query
+        q[kSecReturnData as String] = true
+        var o: CFTypeRef?
+        guard SecItemCopyMatching(q as CFDictionary, &o) == errSecSuccess, let x = o as? Data else { return nil }
+        return try? JSONDecoder().decode(Account.self, from: x)
+    }
+
+    static func save(_ a: Account) throws {
+        let x = try JSONEncoder().encode(a)
+        SecItemDelete(query as CFDictionary)
+        var q = query
+        q[kSecValueData as String] = x
+        // Readable in the background after the first unlock, never synced or backed up to another device.
+        q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        let r = SecItemAdd(q as CFDictionary, nil)
+        if r != errSecSuccess { throw Problem(text: "Couldn't save to the Keychain (\(r))") }
+        d.removeObject(forKey: "mailValidity")
+        d.removeObject(forKey: "mailLast")
+    }
+
+    static func forget() {
+        SecItemDelete(query as CFDictionary)
+        for k in ["mailValidity", "mailLast", "mailChecked"] { d.removeObject(forKey: k) }
+    }
+
+    static func remember(_ r: Result) {
+        d.set(r.validity, forKey: "mailValidity")
+        d.set(r.last, forKey: "mailLast")
+    }
+
+    static func test(_ a: Account) async throws {
+        let c = IMAP(a)
+        defer { c.close() }
+        try await c.start()
+    }
+
+    static func fetch(_ a: Account) async throws -> Result {
+        let c = IMAP(a)
+        defer { c.close() }
+        let box = try await c.start()
+        let known = d.string(forKey: "mailValidity") == box.validity ? d.integer(forKey: "mailLast") : -1
+        var ids = try await c.search(known < 0 ? "FROM \"depop\"" : "UID \(known + 1):* FROM \"depop\"").sorted()
+        // First connection: show the latest few in the log, but don't replay old sales.
+        if known < 0 { ids = Array(ids.suffix(8)) } else { ids = Array(ids.filter { $0 > known }.prefix(25)) }
+        var out: [Mail] = []
+        for i in ids { if let raw = try await c.message(i) { out.append(Mail(uid: "\(box.validity)-\(i)", raw: raw, old: known < 0)) } }
+        let last = known < 0 ? max(box.next - 1, ids.last ?? 0, 0) : max(known, ids.last ?? 0)
+        return Result(mails: out, validity: box.validity, last: last)
+    }
+}
+
+private final class IMAP {
+    private let a: Mailbox.Account
+    private let conn: NWConnection
+    private var buf = Data()
+    private var n = 0
+    private var guardTask: Task<Void, Never>?
+
+    init(_ a: Mailbox.Account) {
+        self.a = a
+        var p = NWParameters.tls
+        #if DEBUG
+        if a.host == "127.0.0.1" { p = .tcp }
+        #endif
+        conn = NWConnection(host: NWEndpoint.Host(a.host), port: NWEndpoint.Port(rawValue: a.port) ?? 993, using: p)
+    }
+
+    func close() {
+        guardTask?.cancel()
+        conn.stateUpdateHandler = nil
+        conn.cancel()
+    }
+
+    @discardableResult func start() async throws -> (validity: String, next: Int) {
+        let c = conn
+        guardTask = Task { try? await Task.sleep(nanoseconds: 25_000_000_000); if !Task.isCancelled { c.cancel() } }
+        c.start(queue: .global(qos: .utility))
+        guard try await line().text.hasPrefix("* OK") else { throw Mailbox.Problem(text: "That server isn't a mailbox server") }
+        do { _ = try await run("LOGIN \(try quote(a.user)) \(try quote(a.pass))") } catch let e as Refused {
+            throw Mailbox.Problem(text: e.text.uppercased().contains("UNAVAILABLE") ? "The mail server is busy" : "Email or password not accepted")
+        }
+        let r = try await run("EXAMINE INBOX").map(\.text).joined(separator: "\n")
+        func num(_ k: String) -> String { r.range(of: "\(k) ").map { String(r[$0.upperBound...].prefix { $0.isNumber }) } ?? "" }
+        return (num("UIDVALIDITY"), Int(num("UIDNEXT")) ?? 0)
+    }
+
+    func search(_ q: String) async throws -> [Int] {
+        try await run("UID SEARCH \(q)").filter { $0.text.uppercased().hasPrefix("* SEARCH") }.flatMap { $0.text.split(separator: " ").compactMap { Int($0) } }
+    }
+
+    func message(_ uid: Int) async throws -> String? {
+        let r = try await run("UID FETCH \(uid) (BODY.PEEK[]<0.400000>)")
+        return r.compactMap(\.literal).first.map { String(data: $0, encoding: .isoLatin1) ?? "" }
+    }
+
+    private struct Refused: Error { var text: String }
+    private struct Line { var text: String; var literal: Data? }
+
+    private func quote(_ s: String) throws -> String {
+        guard !s.contains(where: { $0.isNewline || $0 == "\0" }) else { throw Mailbox.Problem(text: "Remove line breaks from the email or password") }
+        return "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
+    }
+
+    private func run(_ cmd: String) async throws -> [Line] {
+        n += 1
+        let tag = "R\(n)"
+        try await withCheckedThrowingContinuation { (k: CheckedContinuation<Void, Error>) in
+            conn.send(content: Data("\(tag) \(cmd)\r\n".utf8), completion: .contentProcessed { e in if let e { k.resume(throwing: e) } else { k.resume() } })
+        }
+        var out: [Line] = []
+        while true {
+            let l = try await line()
+            if l.text.hasPrefix(tag + " ") {
+                if l.text.uppercased().hasPrefix(tag + " OK") { return out }
+                throw Refused(text: l.text)
+            }
+            out.append(l)
+        }
+    }
+
+    /// One server line, including any {n} literal inside it.
+    private func line() async throws -> Line {
+        var text = "", literal: Data?
+        while true {
+            while buf.range(of: Data([13, 10])) == nil { try await more() }
+            let r = buf.range(of: Data([13, 10]))!
+            let s = String(decoding: buf[buf.startIndex..<r.lowerBound], as: UTF8.self)
+            buf.removeSubrange(buf.startIndex..<r.upperBound)
+            text += s
+            guard s.hasSuffix("}"), let o = s.lastIndex(of: "{"), let size = Int(s[s.index(after: o)...].dropLast()), size >= 0, size < 5_000_000 else { return Line(text: text, literal: literal) }
+            while buf.count < size { try await more() }
+            literal = Data(buf.prefix(size))
+            buf.removeFirst(size)
+        }
+    }
+
+    private func more() async throws {
+        let d: Data = try await withCheckedThrowingContinuation { k in
+            conn.receive(minimumIncompleteLength: 1, maximumLength: 65536) { d, _, done, e in
+                if let d, !d.isEmpty { k.resume(returning: d) } else { k.resume(throwing: e ?? Mailbox.Problem(text: done ? "The mail server closed the connection" : "Couldn't reach the mail server")) }
+            }
+        }
+        buf.append(d)
+    }
+}
+
+/// Native form, so the password never passes through the web page.
+struct MailSetup: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var user = Mailbox.account?.user ?? ""
+    @State private var pass = ""
+    @State private var host = Mailbox.account?.host ?? "mail.cock.li"
+    @State private var port = "\(Mailbox.account?.port ?? 993)"
+    @State private var busy = false
+    @State private var error: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Email", text: $user).keyboardType(.emailAddress).textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    SecureField("Password", text: $pass).textContentType(.password)
+                } footer: { Text("Read only. Reup looks for emails from Depop and can't send, delete or mark anything. The password is saved in this iPhone's Keychain and only sent to your mail server. Gmail and iCloud need an app password.") }
+                Section("Mail server (IMAP)") {
+                    TextField("Server", text: $host).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    TextField("Port", text: $port).keyboardType(.numberPad)
+                }
+                if let error { Section { Text(error).foregroundStyle(.orange) } }
+                Section {
+                    Button { connect() } label: { HStack { Text(busy ? "Connecting..." : "Connect"); Spacer(); if busy { ProgressView() } } }
+                        .disabled(busy || user.isEmpty || pass.isEmpty || host.isEmpty)
+                }
+            }
+            .navigationTitle("Depop email")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .onChange(of: user) { _, u in
+                if u.hasSuffix("@gmail.com") { host = "imap.gmail.com" } else if u.hasSuffix("@icloud.com") || u.hasSuffix("@me.com") { host = "imap.mail.me.com" }
+            }
+        }
+    }
+
+    private func connect() {
+        busy = true
+        error = nil
+        let a = Mailbox.Account(user: user.trimmingCharacters(in: .whitespaces), host: host.trimmingCharacters(in: .whitespaces), port: UInt16(port) ?? 993, pass: pass)
+        Task {
+            do {
+                try await Mailbox.test(a)
+                try Mailbox.save(a)
+                await Engine.shared.checkMail()
+                dismiss()
+            } catch { self.error = (error as? Mailbox.Problem)?.text ?? "Couldn't reach \(a.host). Check the server name." }
+            busy = false
+        }
+    }
+}

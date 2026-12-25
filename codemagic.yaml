@@ -9,6 +9,7 @@ workflows:
       - name: Build unsigned IPA
         script: |
           set -e
+          xcodebuild -version
           xcodebuild -project Reup.xcodeproj \
             -scheme Reup \
             -sdk iphoneos \
@@ -24,7 +25,7 @@ workflows:
         script: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/Reup.app Payload/
-          zip -r Reup.ipa Payload
+          zip -qry Reup.ipa Payload
           ls -lh Reup.ipa
     artifacts:
       - Reup.ipa

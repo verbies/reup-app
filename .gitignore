@@ -4,3 +4,7 @@ d_b64_orig.txt
 d_b64_proper.txt
 DerivedData/
 .DS_Store
+out/
+simbuild/
+Payload/
+*.ipa
