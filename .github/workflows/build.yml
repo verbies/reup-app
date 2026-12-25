@@ -1,4 +1,5 @@
 name: Build Reup IPA
+# simulator walkthrough included
 
 # Page-only edits (index.html, core.js) reach the app through GitHub Pages, so they don't need a new IPA.
 on:
