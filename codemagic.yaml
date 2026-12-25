@@ -27,5 +27,11 @@ workflows:
           cp -r build/Build/Products/Release-iphoneos/Reup.app Payload/
           zip -qry Reup.ipa Payload
           ls -lh Reup.ipa
+          ls Payload/Reup.app/PlugIns
+      - name: Try it in a simulator
+        ignore_failure: true
+        script: tests/simulate.sh
     artifacts:
       - Reup.ipa
+      - out/shots/*.png
+      - out/test.log

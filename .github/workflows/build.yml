@@ -31,15 +31,7 @@ jobs:
           plutil -p Payload/Reup.app/Info.plist | grep -cE "Icon-" ; ls Payload/Reup.app Payload/Reup.app/PlugIns
       - name: Try it in a simulator
         continue-on-error: true
-        run: |
-          python3 tests/fake_imap.py > out/imap.log 2>&1 &
-          xcrun simctl list devices available > out/sims.txt
-          D=$( (grep "iPhone Duo" out/sims.txt; grep -E "iPhone 17 Pro \(" out/sims.txt | tail -1; grep iPhone out/sims.txt) | head -1 | grep -oE "[0-9A-F-]{36}")
-          xcrun simctl list devices available | grep "$D"; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" > /dev/null
-          set -o pipefail
-          xcodebuild test -project Reup.xcodeproj -scheme Reup -destination "id=$D" -derivedDataPath simbuild -resultBundlePath out/t.xcresult CODE_SIGN_IDENTITY=- > out/test.log 2>&1; R=$?
-          grep -E "error:|Test Case|live activity|icon" out/test.log | head -40
-          xcrun xcresulttool export attachments --path out/t.xcresult --output-path out/shots > /dev/null; rm -rf out/t.xcresult; cat out/imap.log | sed 's/LOGIN.*/LOGIN/' | sort | uniq -c; exit $R
+        run: tests/simulate.sh
       - name: Save results to the ipa branch
         if: always()
         run: |
