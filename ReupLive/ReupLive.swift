@@ -24,7 +24,7 @@ struct ReupLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.center) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(c.title).font(.system(size: 15, weight: .bold)).lineLimit(1)
-                        Text(c.status).font(.system(size: 13, design: .monospaced)).foregroundStyle(tint(c, l))
+                        Text(c.status).font(.system(size: 13, design: .monospaced)).foregroundStyle(shade(c, l))
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -33,7 +33,7 @@ struct ReupLiveActivity: Widget {
             } compactLeading: {
                 Image("icon-" + l.icon).resizable().frame(width: 22, height: 22).clipShape(RoundedRectangle(cornerRadius: 6))
             } compactTrailing: {
-                Text(short(c)).font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(tint(c, l))
+                Text(short(c)).font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(shade(c, l))
             } minimal: {
                 Image("icon-" + l.icon).resizable().frame(width: 22, height: 22).clipShape(RoundedRectangle(cornerRadius: 6))
             }
@@ -55,7 +55,7 @@ private func short(_ c: Card) -> String {
     c.kind == "offer" ? c.status.replacingOccurrences(of: "Offer ", with: "") : c.status == "Running low" ? "Low" : c.status == "Complete" ? "Done" : "Sold"
 }
 
-private func tint(_ c: Card, _ l: Look) -> Color {
+private func shade(_ c: Card, _ l: Look) -> Color {
     switch c.kind {
     case "offer": return Color(hex: l.of)
     case "low": return Color(hex: l.warn)
@@ -103,7 +103,7 @@ struct Bars: View {
         if card.pct >= 0 {
             GeometryReader { g in
                 Capsule().fill(Color(hex: look.ink).opacity(0.18))
-                Capsule().fill(tint(card, look)).frame(width: max(6, g.size.width * CGFloat(card.pct) / 100))
+                Capsule().fill(shade(card, look)).frame(width: max(6, g.size.width * CGFloat(card.pct) / 100))
             }.frame(height: 6)
         } else {
             HStack(spacing: 4) {
@@ -153,7 +153,7 @@ struct LockCard: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(card.title).font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: look.ink)).lineLimit(1)
                         Spacer(minLength: 8)
-                        Text(card.status).font(.system(size: 14, design: .monospaced)).foregroundStyle(tint(card, look)).lineLimit(1).layoutPriority(1)
+                        Text(card.status).font(.system(size: 14, design: .monospaced)).foregroundStyle(shade(card, look)).lineLimit(1).layoutPriority(1)
                     }
                     Bars(card: card, look: look)
                     HStack {
