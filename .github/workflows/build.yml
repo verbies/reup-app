@@ -1,48 +1,12 @@
-name: Build Reup IPA
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
+name: Probe
+on: {push: {branches: [ci-probe]}}
 jobs:
-  build:
-    runs-on: macos-14
-    timeout-minutes: 30
+  p:
+    strategy: {fail-fast: false, matrix: {os: [macos-26, macos-latest, macos-27]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Select Xcode
-        run: |
-          ls /Applications/Xcode*.app || true
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          xcodebuild -version
-
-      - name: Build for iOS (unsigned)
-        run: |
-          set -o pipefail
-          xcodebuild -project Reup.xcodeproj \
-            -scheme Reup \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -configuration Release \
-            -derivedDataPath build \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            DEVELOPMENT_TEAM="" \
-            build | tail -n 40
-
-      - name: Package IPA
-        run: |
-          mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/Reup.app Payload/
-          zip -r Reup.ipa Payload
-          ls -lh Reup.ipa
-
-      - name: Upload IPA
-        uses: actions/upload-artifact@v5
-        with:
-          name: Reup-IPA
-          path: Reup.ipa
-          if-no-files-found: error
+      - run: |
+          sw_vers; ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"; xcodebuild -version
+          xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -iE "duo|iPhone 1[78]"; xcrun simctl list devices available | grep -iE "duo|--"
