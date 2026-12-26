@@ -94,12 +94,13 @@ function phrase(L){const m=new Map;L.forEach(x=>{const w=noun(x.title,x.art)||'?
 const gid=e=>e.uid?String(e.uid).replace(/-low$|\..*$/,''):e.g||e.id,cid=e=>(e.uid?'m':'e')+gid(e);
 const em=(S,k)=>{const x=S.em&&S.em[k];return x==null?(k=='offer'?'👀':'🤑'):x};
 const cap=s=>s[0].toUpperCase()+s.slice(1),view=(S,E)=>E.map(e=>{const i=S.items.find(x=>x.id==e.item);return{e,i,title:i?i.match&&noun(i.match)?i.match:i.name:e.t||'',name:i?i.name:e.t||'',art:i?i.art:e.cat,n:e.n||1}});
+const total=V=>Math.round(V.reduce((a,x)=>a+(x.e.price||(x.i?x.i.price:0))*x.n,0)*100)/100;
 function headline(S,E){const V=view(S,E),e=E[0],to=e.by?' to @'+e.by:'',m=em(S,e.k=='offer'?'offer':'sold');
- return (e.k=='offer'?`${e.by?'@'+e.by:'Someone'} offered ${cash(e.amt)} for ${phrase(V)}`:`You just sold ${phrase(V)}${to}`)+(m?' '+m:'')}
+ return (e.k=='offer'?`${e.by?'@'+e.by:'Someone'} offered ${cash(e.amt)} for ${phrase(V)}`:`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
 const isSale=e=>e.k=='sold'||e.k=='out',wants=(S,e,i)=>!S.on||(S.on[!i?'ext':isSale(e)?'sold':'offer']!==0);
 function card(S,E){const V=view(S,E),e=E[0],n=V.reduce((a,x)=>a+x.n,0),c={id:cid(e),kind:e.k=='offer'?'offer':'sale',headline:headline(S,E),art:V[0].art||'box',count:n,left:'',right:'',pct:-1,act:'done'};
  if(e.k=='offer'){const p=e.price||(V[0].i?V[0].i.price:e.amt),r=p?Math.max(0,Math.min(100,Math.round(e.amt/p*100))):100;c.pct=r;c.left='Listed at '+cash(p);c.right=r<100?(100-r)+'% off':'Full price';return c}
- const sum=V.reduce((a,x)=>a+(x.e.price||(x.i?x.i.price:0))*x.n,0),again=V.some(x=>x.i&&need(x.i)&&x.e.k=='sold'&&x.e.open);
+ const sum=total(V),again=V.some(x=>x.i&&need(x.i)&&x.e.k=='sold'&&x.e.open);
  c.right=(n>1?n+' items, ':'')+cash(sum);if(again)c.act='repost';
  c.left=V.length>1?V.map(x=>x.name+(x.i?` (${x.i.qty} left)`:'')).join(', '):V[0].i?(V[0].i.qty?V[0].i.qty+' left'+(isLow(V[0].i)?', running low':'')+(again?'. Repost it':''):'That was the last one'):'Not on your list';return c}
 const note=(S,E)=>{const c=card(S,E);return{id:c.id,title:c.headline,body:c.kind=='offer'?`${c.left}, ${c.right.toLowerCase()}`:`${c.right}. ${c.left}`}};

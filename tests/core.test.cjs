@@ -2,7 +2,7 @@ const R=require('../core.js'),A=require('assert');
 const items=[{id:1,name:'Skull pendant necklace',match:'Grunge skull chain necklace silver',price:18,qty:6,low:3,live:1,sold:4,art:'necklace'},{id:2,name:'Studded belt',match:'Double row studded belt black emo',price:28,qty:1,low:3,live:1,sold:7,art:'belt'},{id:3,name:'Belt',match:'studded belt',price:5,qty:4,low:1,live:1,sold:0,art:'belt'},{id:5,name:'Knit gloves',match:'Distressed fingerless gloves grey',price:15,qty:9,low:3,live:1,sold:0,art:'gloves'},{id:4,name:'Cuban link bracelet',match:'7mm cuban bracelet stainless',price:12,qty:14,low:4,live:1,sold:0,art:'bracelet'}];
 const u8=s=>Buffer.from(s).toString('latin1');
 const html=(sub,body,from='Depop <no-reply@depop.com>')=>u8(`From: ${from}\r\nSubject: ${sub}\r\nDate: Fri, 25 Dec 2026 01:00:00 -0800\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary="b1"\r\n\r\n--b1\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nView in browser\r\n--b1\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${Buffer.from('<html><head><style>.a{}</style></head><body>'+body+'</body></html>').toString('base64').replace(/.{76}/g,'$&\r\n')}\r\n--b1--\r\n`);
-const S=()=>JSON.stringify({items,ev:[],on:{sold:1,offer:1,low:1,ext:1}});
+const S=()=>JSON.stringify({items,ev:[],on:{sold:1,offer:1,low:1,ext:1,price:0}});
 const run=(raws,st=S(),p='[]')=>JSON.parse(R.background(st,p,JSON.stringify(raws.map((raw,i)=>({uid:'9-'+(i+1),raw,now:Date.now()})))));
 const ok=(a,b,m)=>A.deepEqual(a,b,m);
 let r=run([html('=?UTF-8?B?'+Buffer.from('You’ve sold an item 🎉').toString('base64')+'?=','<p>Congrats!</p><table><tr><td>Grunge skull chain necklace silver</td><td>$18.00</td></tr></table><p>Buyer: @claude</p>')]);
@@ -36,4 +36,6 @@ r=run([u8('From: no-reply@depop.com\nSubject: You sold an item\nContent-Type: te
 A.equal(R.background('','','[{"uid":"1","raw":"junk"}]').includes('skip'),true);
 const off=JSON.parse(S());off.on.sold=0;off.on.push=0;r=run([one],JSON.stringify(off));ok([r.notes.length,r.cards.length,r.events.length,r.push],[0,0,1,false]);
 for(const [t,w] of [['Vintage Tee Shirt Band','a shirt'],['Star keychain','a keychain'],['Weird thing','Weird thing'],['Silver rings','a ring'],['Leather boots size 9','a pair of boots']])ok(R.phrase([{title:t,n:1}]),w);
+const pr=JSON.parse(S());pr.on.price=1;r=run([html('You sold an item','<p>@claude bought your item</p><p>7mm cuban bracelet stainless</p><p><s>$12.00</s> $10.09</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bracelet to @claude for $10.09 🤑');
+r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>$45.50</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bundle of gloves and jeans to @claude for $60.50 🤑');
 console.log('core ok');
