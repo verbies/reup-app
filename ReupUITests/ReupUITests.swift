@@ -76,6 +76,7 @@ final class ReupUITests: XCTestCase {
         sleep(3)
         shot("3b-search")
         app.typeText("\n")
+        sleep(2)
         press(app, "Home")
         press(app, "Turn on online alerts")
         sleep(2)
