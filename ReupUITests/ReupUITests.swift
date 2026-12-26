@@ -124,5 +124,19 @@ final class ReupUITests: XCTestCase {
         app.activate()
         sleep(4)
         shot("11-back-in-app")
+        // The exact message the online checker sends must turn into a live card.
+        var sample = ""
+        let got = expectation(description: "sample")
+        URLSession.shared.dataTask(with: URL(string: "http://127.0.0.1:3143/sample")!) { d, _, _ in sample = d.map { String(decoding: $0, as: UTF8.self) } ?? ""; got.fulfill() }.resume()
+        wait(for: [got], timeout: 10)
+        app.terminate()
+        app.launchEnvironment["REUP_TEST_PUSH"] = sample
+        app.launch()
+        sleep(8)
+        pullDown(board)
+        sleep(2)
+        shot("12-push-card")
+        see(board, "card made from the checker's push message")
+        XCTAssertTrue(board.buttons["Handled"].firstMatch.exists, "The push message didn't become a card")
     }
 }

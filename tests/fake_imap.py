@@ -17,6 +17,8 @@ class H(socketserver.StreamRequestHandler):
         if select.select([s.connection],[],[],.25)[0]:
             q=s.rfile.readline().decode().split()[1]
             if q=='/deliver' and NEW:box[max(box)+1]=NEW.pop(0);log('--- EMAIL ARRIVED')
+            elif q=='/sample':
+                b=open('tests/push-start.json').read();s.w('HTTP/1.1 200 OK\r\nContent-Length: %d\r\nConnection: close\r\n\r\n'%len(b.encode())+b);return
             elif q!='/deliver':log('=== '+q[1:].replace('-',' '))
             s.w('HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok');return
         s.w('* OK ready\r\n')

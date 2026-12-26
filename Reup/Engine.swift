@@ -46,8 +46,12 @@ import UserNotifications
 
     func becameActive() {
         applyIcon()
+        #if DEBUG
+        if let j = ProcessInfo.processInfo.environment["REUP_TEST_PUSH"] { Cards.trial(j) }
+        #endif
         Task {
             await askForNotifications(onlyIfNew: true)
+            Push.shared.begin()
             if !Online.shared.on { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle) }
             sendStatus()
             await catchUp()
@@ -101,6 +105,7 @@ import UserNotifications
             Awake.shared.set(false)
             await Hub.set([], currentLook, keep: false)
         } else {
+            await Cards.sync([], currentLook)
             await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle)
         }
         sendStatus()
@@ -109,11 +114,10 @@ import UserNotifications
     /// Brings in what the checker found and which buttons you pressed while Reup was closed.
     private func catchUp() async {
         guard Online.shared.on else { return }
-        let r = await Online.shared.sync()
+        let found = await Online.shared.sync()
         let have = Set(pending.compactMap { $0["uid"] as? String })
-        pending += r.events.filter { !have.contains($0["uid"] as? String ?? "") }
+        pending += found.filter { !have.contains($0["uid"] as? String ?? "") }
         sendPending()
-        acts += r.acts
         sendActs()
         sendStatus()
     }
@@ -121,7 +125,6 @@ import UserNotifications
     private func sendActs() {
         guard !acts.isEmpty else { return }
         if web?.tell(["t": "acts", "acts": acts]) == true {
-            Online.shared.handled(acts)
             acts = []
             store.removeObject(forKey: "acts")
         } else { store.set(acts, forKey: "acts") }
@@ -157,7 +160,12 @@ import UserNotifications
             if pending.isEmpty { Online.shared.send(savedState) }
         case "live":
             // Wait until the page has taken in everything found in the background.
-            guard pending.isEmpty, acts.isEmpty, !Online.shared.on else { return }
+            guard pending.isEmpty, acts.isEmpty else { return }
+            if Online.shared.on {
+                let on = b["on"] as? Bool ?? true
+                Task { await Cards.sync(on ? decode(str("cards")) ?? [] : [], decode(str("look")) ?? Look()) }
+                return
+            }
             let note: Note? = decode(str("alert")), push = b["push"] as? Bool ?? true, on = b["on"] as? Bool ?? true
             Task { await show(decode(str("cards")) ?? [], decode(str("look")) ?? Look(), note.map { [$0] } ?? [], push: push, on: on) }
         case "test":
@@ -205,7 +213,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "auto": store.bool(forKey: "autoWorks"), "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -357,7 +365,7 @@ import UserNotifications
 
     /// Live card first. The ordinary notification follows if it is switched on, or as a backup when no live card could be shown.
     private func show(_ cards: [Card], _ look: Look, _ notes: [Note], push: Bool, on: Bool) async {
-        // The online checker already sends these.
+        // These already come by push.
         guard !Online.shared.on else { return }
         let alert = notes.last.map { ($0.title, $0.body) }
         let shown = await Hub.set(on ? cards : [], look, keep: on && keepIdle, alert: on ? alert : nil)
@@ -370,6 +378,7 @@ import UserNotifications
     /// A button on the Lock Screen card.
     func lockScreenButton(_ act: String, _ key: String) async {
         await Hub.remove(key, keep: keepIdle)
+        await Cards.end(key)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [key])
         let a = ["act": act, "key": key]
         // The page may be gone or not have seen this sale yet, so hand it over after any waiting mail.

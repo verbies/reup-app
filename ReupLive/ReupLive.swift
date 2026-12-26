@@ -9,7 +9,7 @@ struct ReupLiveBundle: WidgetBundle {
 
 struct ReupHub: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: HubAttributes.self) { ctx in
+        ActivityConfiguration(for: ReupCard.self) { ctx in
             let cards = current(ctx.state.cards, ctx.isStale)
             Group {
                 if let c = cards.first { LockCard(card: c, more: cards.count - 1, look: ctx.state.look) } else { Idle(look: ctx.state.look) }

@@ -6,8 +6,9 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
 
 /// The single Reup live card. iPhone ends any live card after 8 hours, so it is renewed whenever Reup or its Shortcut runs.
 @MainActor enum Hub {
-    private typealias A = Activity<HubAttributes>
-    private static var current: A? { A.activities.first { $0.activityState == .active || $0.activityState == .stale } }
+    private typealias A = Activity<ReupCard>
+    private static var mine: [A] { A.activities.filter { $0.attributes.key == "hub" } }
+    private static var current: A? { mine.first { $0.activityState == .active || $0.activityState == .stale } }
 
     private static func ends(_ c: [Card]) -> Date? { c.compactMap { ($0.exp ?? 0) > 0 ? $0.exp : nil }.min().map { Date(timeIntervalSince1970: $0 / 1000) } }
 
@@ -17,13 +18,13 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
         reupLog.notice("set cards=\(cards.count) keep=\(keep) alert=\(alert != nil) allowed=\(allowed) card=\(was, privacy: .public)")
         guard allowed else { return false }
         if cards.isEmpty && !keep {
-            for a in A.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            for a in mine { await a.end(nil, dismissalPolicy: .immediate) }
             return true
         }
-        let s = HubAttributes.ContentState(cards: Array(cards.prefix(4)), look: look)
+        let s = ReupCard.ContentState(cards: Array(cards.prefix(4)), look: look)
         let c = ActivityContent(state: s, staleDate: ends(cards), relevanceScore: cards.isEmpty ? 10 : 100)
         if current == nil {
-            do { _ = try A.request(attributes: HubAttributes(started: Date()), content: c) } catch {
+            do { _ = try A.request(attributes: ReupCard(key: "hub", started: Date().timeIntervalSince1970), content: c) } catch {
                 reupLog.error("start failed: \(String(describing: error), privacy: .public)")
                 return false
             }
@@ -42,9 +43,9 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
     /// Called when Reup comes to the front: swaps an ageing card for a new one with the same content.
     static func refresh(look: Look, on: Bool, keep: Bool) async {
         guard on else { await set([], look, keep: false); return }
-        let cards = (current ?? A.activities.first)?.content.state.cards.filter { ($0.exp ?? 0) == 0 || $0.exp! > Date().timeIntervalSince1970 * 1000 } ?? []
-        if let a = current, Date().timeIntervalSince(a.attributes.started) < 1800 { return }
-        for a in A.activities { await a.end(nil, dismissalPolicy: .immediate) }
+        let cards = (current ?? mine.first)?.content.state.cards.filter { ($0.exp ?? 0) == 0 || $0.exp! > Date().timeIntervalSince1970 * 1000 } ?? []
+        if let a = current, Date().timeIntervalSince1970 - (a.attributes.started ?? 0) < 1800 { return }
+        for a in mine { await a.end(nil, dismissalPolicy: .immediate) }
         await set(cards, look, keep: keep)
     }
 

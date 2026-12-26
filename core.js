@@ -127,7 +127,7 @@ function background(stJSON,pendJSON,mailsJSON,actsJSON){
  const events=[],notes=[],log=[];let last=Date.now();
  for(const m of JSON.parse(mailsJSON||'[]')){let r,p;try{r=read(m.raw);p=parse(r,S.items)}catch(x){r=r||{subject:'(could not read)',ts:0};p={kind:'skip',why:'Could not read'}}
   log.push({uid:m.uid,s:r.subject.slice(0,120),ts:r.ts||m.now,r:p.kind,n:describe(p)});
-  if(m.old||p.kind=='skip')continue;const E=[];
+  if(m.old||p.kind=='skip'||(S.seen||[]).includes(m.uid))continue;const E=[];
   p.items.forEach((x,n)=>{const i=S.items.find(y=>y.id==x.id),e={uid:m.uid+(n?'.'+n:''),k:p.kind=='sale'?'sold':'offer',item:i?i.id:0,t:x.title,cat:sort(x.title),price:x.price,amt:x.amt,n:x.n,by:p.by,ts:m.now||r.ts,told:1};events.push(e);for(const o of apply(S,e)){S.ev.push(o);if(o.k!='low')E.push(o)}});
   if(E.some(e=>wants(S,e,S.items.find(x=>x.id==e.item))))notes.push(note(S,E))}
  return JSON.stringify({events,notes,cards:cards(S),log,push:S.on.push!==0,la:S.on.la!==0})}

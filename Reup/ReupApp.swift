@@ -34,8 +34,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         ReupHook.act = { act, key in await Engine.shared.lockScreenButton(act, key) }
+        // Also when iPhone wakes Reup for a new live card.
+        if Online.shared.on { Push.shared.begin() }
         return true
     }
+
+    func application(_ app: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken t: Data) { Push.shared.got(t) }
+    func application(_ app: UIApplication, didFailToRegisterForRemoteNotificationsWithError e: Error) { Push.shared.failed(e) }
+    // The silent push that proves everything fits together during setup.
+    func application(_ app: UIApplication, didReceiveRemoteNotification i: [AnyHashable: Any]) async -> UIBackgroundFetchResult { .noData }
 
     func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .list, .sound]

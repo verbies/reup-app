@@ -1,0 +1,47 @@
+{
+ "aps": {
+  "timestamp": 1798283607,
+  "event": "start",
+  "content-state": {
+   "cards": [
+    {
+     "id": "m77-5",
+     "kind": "offer",
+     "headline": "@claude offered $16 for a necklace 👀",
+     "art": "chip",
+     "count": 1,
+     "left": "Listed at $20",
+     "right": "20% off",
+     "pct": 80,
+     "act": "done",
+     "exp": 0
+    }
+   ],
+   "look": {
+    "bg": "#000",
+    "card": "#0f1526",
+    "ink": "#fff",
+    "mute": "#97a3bd",
+    "ac": "#5b9dff",
+    "btn": "#2b68d6",
+    "on": "#ffffff",
+    "ok": "#66d16f",
+    "warn": "#ffb938",
+    "of": "#b98cff",
+    "grid": 24,
+    "icon": "glow-ocean",
+    "glass": false
+   }
+  },
+  "attributes-type": "ReupCard",
+  "attributes": {
+   "key": "m77-5"
+  },
+  "alert": {
+   "title": "@claude offered $16 for a necklace 👀",
+   "body": "Listed at $20, 20% off",
+   "sound": "default"
+  },
+  "relevance-score": 100
+ }
+}

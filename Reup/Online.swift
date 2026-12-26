@@ -1,6 +1,7 @@
 import Foundation
 import Security
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Talks to the online checker (server/checker.js), which watches the mailbox when Reup is closed.
 @MainActor final class Online {
@@ -11,7 +12,6 @@ import SwiftUI
     private(set) var info: [String: Any] = [:]
     private var config: Config?
     private var last = ""
-    private var acked: [String] = []
     private var sending: Task<Void, Never>?
     private static let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "reup.online", kSecAttrAccount as String: "checker"]
 
@@ -52,8 +52,8 @@ import SwiftUI
         return o
     }
 
-    /// Hands the mailbox to the checker. It tests the login and the PushWard key before saying yes.
-    func pair(address: String, pushKey: String, state: String?) async throws {
+    /// Hands the mailbox to the checker. It tests the mail login and sends this phone a silent push before saying yes.
+    func pair(address: String, p8: String, keyID: String, team: String, state: String?) async throws {
         guard let a = Mailbox.account else { throw Problem(text: "Connect your Depop email first") }
         var url = address.trimmingCharacters(in: .whitespacesAndNewlines)
         while url.hasSuffix("/") { url.removeLast() }
@@ -62,7 +62,8 @@ import SwiftUI
         var b = [UInt8](repeating: 0, count: 32)
         guard SecRandomCopyBytes(kSecRandomDefault, b.count, &b) == errSecSuccess else { throw Problem(text: "Try again") }
         let c = Config(url: url, key: config?.url == url ? config!.key : b.map { String(format: "%02x", $0) }.joined())
-        var body: [String: Any] = ["user": a.user, "pass": a.pass, "host": a.host, "port": 993, "pw": pushKey.trimmingCharacters(in: .whitespacesAndNewlines)]
+        var body: [String: Any] = ["user": a.user, "pass": a.pass, "host": a.host, "port": 993, "p8": p8, "kid": keyID, "team": team,
+                                   "topic": Bundle.main.bundleIdentifier ?? "", "sandbox": Push.shared.sandbox, "tokens": Push.shared.tokens]
         if let s = slim(state) { body["state"] = s }
         _ = try await call(c, "/pair", body)
         store(c)
@@ -78,15 +79,14 @@ import SwiftUI
     }
 
     func send(_ state: String?, now: Bool = false) {
-        guard let c = config, let s = slim(state), s != last || !acked.isEmpty else { return }
+        let t = Push.shared.tokens
+        guard let c = config, let s = slim(state), s + t.values.sorted().joined() != last else { return }
         sending?.cancel()
         sending = Task {
             if !now { try? await Task.sleep(nanoseconds: 1_200_000_000) }
             if Task.isCancelled { return }
-            let ids = acked
-            guard let o = try? await call(c, "/state", ["state": s, "acked": ids]) else { return }
-            last = s
-            acked.removeAll { ids.contains($0) }
+            guard let o = try? await call(c, "/state", ["state": s, "tokens": t]) else { return }
+            last = s + t.values.sorted().joined()
             info = o
             Engine.shared.sendStatus()
         }
@@ -95,20 +95,18 @@ import SwiftUI
     func flush() async { await sending?.value }
 
     /// What happened while Reup was closed.
-    func sync() async -> (events: [[String: Any]], acts: [[String: String]]) {
-        guard let c = config else { return ([], []) }
+    func sync() async -> [[String: Any]] {
+        guard let c = config else { return [] }
         do {
             let o = try await call(c, "/sync", [:])
             info = o.filter { ["on", "ok", "err", "push"].contains($0.key) }
-            return (o["events"] as? [[String: Any]] ?? [], (o["acts"] as? [[String: String]] ?? []).filter { !acked.contains($0["id"] ?? "") })
+            return o["events"] as? [[String: Any]] ?? []
         } catch {
             info["on"] = false
             info["err"] = (error as? Problem)?.text ?? "Couldn't reach the checker"
-            return ([], [])
+            return []
         }
     }
-
-    func handled(_ acts: [[String: String]]) { acked += acts.compactMap { $0["id"] } }
 
     func test(card: Any, note: Any, on: Bool, push: Bool) async -> String? {
         guard let c = config else { return nil }
@@ -125,33 +123,59 @@ import SwiftUI
 /// Native form, so the key never passes through the web page.
 struct OnlineSetup: View {
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var engine = Engine.shared
     @State private var address = Online.address
-    @State private var key = ""
+    @State private var p8 = ""
+    @State private var file = ""
+    @State private var keyID = ""
+    @State private var team = Push.shared.team
+    @State private var picking = false
     @State private var busy = false
     @State private var error: String?
 
     var body: some View {
+        let push = Push.shared.state
         NavigationStack {
             Form {
+                Section("Your certificate") {
+                    Label { Text(push.text) } icon: { Image(systemName: push.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill").foregroundStyle(push.ok ? .green : .orange) }
+                    if !Push.shared.team.isEmpty { LabeledContent("Signed by team", value: Push.shared.team).textSelection(.enabled) }
+                    LabeledContent("App ID", value: Bundle.main.bundleIdentifier ?? "").textSelection(.enabled)
+                }
                 Section {
-                    Link("1. Get PushWard (free)", destination: URL(string: "https://apps.apple.com/us/app/pushward/id6759689999")!)
-                    Text("2. Open it, sign in, and allow notifications and Live Activities.")
-                    Text("3. In its settings, copy the integration key and paste it here.")
-                    SecureField("hlk_...", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
-                } footer: { Text("PushWard is the app that shows the live cards, because iPhone doesn't let sideloaded apps receive them. Its free plan covers 250 live card updates and 500 notifications a month.") }
+                    Button(file.isEmpty ? "Choose the .p8 file" : file) { picking = true }
+                    TextField("Key ID", text: $keyID).textInputAutocapitalization(.characters).autocorrectionDisabled()
+                    TextField("Team ID", text: $team).textInputAutocapitalization(.characters).autocorrectionDisabled()
+                } header: { Text("Apple push key") } footer: { Text("The certificate lets Reup receive pushes. This key lets your checker send them. The certificate's owner makes it at developer.apple.com: Certificates, Keys, +, turn on Apple Push Notifications service for Sandbox & Production, download the .p8. If you bought the certificate, ask the seller for it.") }
                 Section("Checker address") {
                     TextField("https://", text: $address).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 if let error { Section { Text(error).foregroundStyle(.orange) } }
                 Section {
-                    Button { start() } label: { HStack { Text(busy ? "Connecting..." : "Turn on"); Spacer(); if busy { ProgressView() } } }
-                        .disabled(busy || key.isEmpty || address.isEmpty)
-                } footer: { Text("Your email login, items and alert settings are stored in your own Cloudflare account so it can watch your inbox. It can only read. PushWard sees the text of each alert. Turning this off deletes everything from Cloudflare.") }
+                    Button { start() } label: { HStack { Text(busy ? "Checking..." : "Turn on"); Spacer(); if busy { ProgressView() } } }
+                        .disabled(busy || p8.isEmpty || keyID.isEmpty || team.isEmpty || address.isEmpty || Push.shared.alert.isEmpty)
+                } footer: { Text("Your email login, items, alert settings and push key are stored in your own Cloudflare account so it can watch your inbox. It can only read. Turning this off deletes all of it.") }
             }
             .navigationTitle("Online alerts")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .fileImporter(isPresented: $picking, allowedContentTypes: [.data, .item]) { pick($0) }
+            .onAppear { Push.shared.begin() }
         }
+    }
+
+    private func pick(_ r: Result<URL, Error>) {
+        guard case .success(let u) = r else { return }
+        let open = u.startAccessingSecurityScopedResource()
+        defer { if open { u.stopAccessingSecurityScopedResource() } }
+        guard let s = try? String(contentsOf: u, encoding: .utf8), s.count < 2000, s.contains("BEGIN PRIVATE KEY") else {
+            error = "That isn't an Apple push key. Its name looks like AuthKey_ABC123DEFG.p8. A .p12 or .mobileprovision file is the certificate, not the key."
+            return
+        }
+        error = nil
+        p8 = s
+        file = u.lastPathComponent
+        if let m = file.range(of: "[A-Z0-9]{10}(?=[^A-Z0-9]*\\.p8$)", options: .regularExpression) { keyID = String(file[m]) }
     }
 
     private func start() {
@@ -159,7 +183,7 @@ struct OnlineSetup: View {
         error = nil
         Task {
             do {
-                try await Online.shared.pair(address: address, pushKey: key, state: Engine.shared.savedState)
+                try await Online.shared.pair(address: address, p8: p8, keyID: keyID.trimmingCharacters(in: .whitespaces), team: team.trimmingCharacters(in: .whitespaces), state: Engine.shared.savedState)
                 await Engine.shared.onlineChanged()
                 dismiss()
             } catch { self.error = (error as? Online.Problem)?.text ?? "Couldn't reach the checker. Check the address." }

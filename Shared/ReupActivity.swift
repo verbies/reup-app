@@ -25,14 +25,15 @@ struct Look: Codable, Hashable {
     var glass = false
 }
 
-/// The one Reup live card. It stays up quietly and turns into a sale or an offer when one arrives,
-/// because iPhone lets an app update a live card in the background but not start one.
-struct HubAttributes: ActivityAttributes {
+/// A Reup live card. With online alerts, Apple push starts one per sale or offer (server/checker.js sends this exact shape).
+/// Without them there is a single card with the key "hub", which stays up because iPhone won't let an app start one in the background.
+struct ReupCard: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var cards: [Card]
         var look: Look
     }
-    var started: Date
+    var key: String
+    var started: Double?
 }
 
 /// Filled in by the app when it launches. The widget never runs it.
