@@ -379,8 +379,18 @@ import UserNotifications
         // These already come by push.
         guard !Online.shared.on else { return }
         let alert = notes.last.map { ($0.title, $0.body) }
-        // The Depop app's own words are already up. Swap in the real details without a second sound.
-        if standIn, on, await Hub.set(cards, look, keep: keepIdle) { return }
+        // The Depop app's own words may be up already.
+        if var c = stand, on {
+            if notes.isEmpty {
+                // Nothing new, so they stay. Once you open Reup they leave after 5 minutes, like offers do.
+                let now = Date().timeIntervalSince1970 * 1000
+                if (c.exp ?? 0) == 0, UIApplication.shared.applicationState == .active { c.exp = now + 300_000; stand = c }
+                if (c.exp ?? 0) == 0 || c.exp! > now { await Hub.set([c] + cards, look, keep: keepIdle); return }
+            }
+            stand = nil
+            // Its email was read: swap in the real details without a second sound.
+            if !notes.isEmpty, await Hub.set(cards, look, keep: keepIdle) { return }
+        }
         let shown = await Hub.set(on ? cards : [], look, keep: on && keepIdle, alert: on ? alert : nil)
         for n in notes where push || (on && !shown) {
             let c = cards.first { $0.id == n.id }
@@ -390,6 +400,7 @@ import UserNotifications
 
     /// A button on the Lock Screen card.
     func lockScreenButton(_ act: String, _ key: String) async {
+        if stand?.id == key { stand = nil }
         await Hub.remove(key, keep: keepIdle)
         await Cards.end(key)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [key])
@@ -421,7 +432,11 @@ import UserNotifications
     }
 
     private var foundAt = Date.distantPast
-    private var standIn = false
+    /// The card with Depop's own words. It stays until its email is read, you open Reup, or you tap its button.
+    private var stand: Card? {
+        get { store.string(forKey: "stand").flatMap { decode($0) } }
+        set { store.set(newValue.flatMap { try? JSONEncoder().encode($0) }.map { String(decoding: $0, as: UTF8.self) }, forKey: "stand") }
+    }
 
     private struct Notice: Decodable {
         var kind: String
@@ -445,10 +460,12 @@ import UserNotifications
         await checkMail()
         guard foundAt == start, n.wait else { return }
         if let c = n.card {
-            standIn = await Hub.add(c, currentLook)
-            if !standIn { post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" ? "msg" : "") }
+            stand = c
+            if !(await Hub.add(c, currentLook)) {
+                stand = nil
+                post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" ? "msg" : "")
+            }
         }
-        defer { standIn = false }
         while Mailbox.account != nil, foundAt == start, Date() < end {
             try? await Task.sleep(for: .seconds(3))
             await checkMail()
@@ -479,7 +496,10 @@ import UserNotifications
         if !events.isEmpty { foundAt = Date() }
         log = Array(((o["log"] as? [[String: Any]] ?? []).reversed() + log).prefix(20))
         Mailbox.remember(r)
-        if !events.isEmpty, let f: Found = decode(out) { await show(f.cards, currentLook, f.notes, push: f.push, on: f.la) }
+        if !events.isEmpty, let f: Found = decode(out) {
+            if f.notes.isEmpty { stand = nil }
+            await show(f.cards, currentLook, f.notes, push: f.push, on: f.la)
+        }
         sendPending()
         sendStatus()
         web?.tell(["t": "newmail"])
