@@ -55,13 +55,14 @@ private func link(_ c: Card?) -> URL? {
 private func shade(_ c: Card, _ l: Look) -> Color { Color(hex: c.kind == "offer" ? l.of : l.ok) }
 
 struct Badge: View {
-    var look: Look, size: CGFloat
+    let look: Look
+    let size: CGFloat
     var body: some View { Image("icon-" + look.icon).resizable().frame(width: size, height: size).clipShape(RoundedRectangle(cornerRadius: size * 0.26)) }
 }
 
 /// The same soft grid as the app, with its own strength.
 struct GridLines: View {
-    var look: Look
+    let look: Look
     var body: some View {
         Canvas { g, s in
             var p = Path()
@@ -75,7 +76,9 @@ struct GridLines: View {
 }
 
 struct Tile: View {
-    var card: Card?, look: Look, size: CGFloat
+    let card: Card?
+    let look: Look
+    let size: CGFloat
     var body: some View {
         if let card {
             RoundedRectangle(cornerRadius: size * 0.29)
@@ -97,7 +100,9 @@ struct Tile: View {
 }
 
 struct Detail: View {
-    var card: Card, more: Int, look: Look
+    let card: Card
+    let more: Int
+    let look: Look
     var body: some View {
         VStack(spacing: 6) {
             if card.pct >= 0 {
@@ -116,7 +121,8 @@ struct Detail: View {
 }
 
 struct Buttons: View {
-    var card: Card, look: Look
+    let card: Card
+    let look: Look
     var body: some View {
         HStack(spacing: 8) {
             if card.act == "repost" {
@@ -138,7 +144,7 @@ struct Buttons: View {
 }
 
 struct Idle: View {
-    var look: Look
+    let look: Look
     var body: some View {
         HStack(spacing: 10) {
             Badge(look: look, size: 26)
@@ -152,7 +158,9 @@ struct Idle: View {
 }
 
 struct LockCard: View {
-    var card: Card, more: Int, look: Look
+    let card: Card
+    let more: Int
+    let look: Look
     var body: some View {
         VStack(spacing: 10) {
             HStack(alignment: .center, spacing: 14) {
