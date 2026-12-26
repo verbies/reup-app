@@ -94,9 +94,9 @@ import UniformTypeIdentifiers
 
     func flush() async { await sending?.value }
 
-    /// What happened while Reup was closed.
-    func sync() async -> [[String: Any]] {
-        guard let c = config else { return [] }
+    /// What happened while Reup was closed. Nil if the checker couldn't be reached.
+    func sync() async -> [[String: Any]]? {
+        guard let c = config else { return nil }
         do {
             let o = try await call(c, "/sync", [:])
             info = o.filter { ["on", "ok", "err", "push"].contains($0.key) }
@@ -104,7 +104,7 @@ import UniformTypeIdentifiers
         } catch {
             info["on"] = false
             info["err"] = (error as? Problem)?.text ?? "Couldn't reach the checker"
-            return []
+            return nil
         }
     }
 

@@ -24,6 +24,8 @@ import UserNotifications
     private var openLater: String?
     private var icon: String?
     private var launched = Date()
+    /// Until the checker has told Reup about new sales, the page can't know which live cards belong there.
+    private var caughtUp = false
     private var lastUpdateCheck = Date.distantPast
     private let store = UserDefaults.standard
 
@@ -68,6 +70,7 @@ import UserNotifications
 
     func wentAway() {
         launched = .distantPast
+        caughtUp = false
         web?.tell(["t": "front", "on": false])
         if Online.shared.on {
             // The checker takes over. Give it the latest list, then let iPhone put Reup to sleep.
@@ -111,10 +114,14 @@ import UserNotifications
         sendStatus()
     }
 
+    /// A live card just appeared. If you are looking at Reup, let the page have its say about it.
+    func cardArrived() { if UIApplication.shared.applicationState == .active { web?.tell(["t": "front", "on": true]) } }
+
     /// Brings in what the checker found and which buttons you pressed while Reup was closed.
     private func catchUp() async {
         guard Online.shared.on else { return }
-        let found = await Online.shared.sync()
+        guard let found = await Online.shared.sync() else { sendStatus(); return }
+        caughtUp = true
         let have = Set(pending.compactMap { $0["uid"] as? String })
         pending += found.filter { !have.contains($0["uid"] as? String ?? "") }
         sendPending()
@@ -162,6 +169,7 @@ import UserNotifications
             // Wait until the page has taken in everything found in the background.
             guard pending.isEmpty, acts.isEmpty else { return }
             if Online.shared.on {
+                guard caughtUp else { return }
                 let on = b["on"] as? Bool ?? true
                 Task { await Cards.sync(on ? decode(str("cards")) ?? [] : [], decode(str("look")) ?? Look()) }
                 return

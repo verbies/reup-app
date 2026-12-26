@@ -50,7 +50,13 @@ import UserNotifications
             }
         }
         // A card just arrived by push. iPhone allows only a few at once, so let the oldest go.
-        Task { for await _ in Activity<ReupCard>.activityUpdates { await Cards.trim() } }
+        Task {
+            for await a in Activity<ReupCard>.activityUpdates {
+                Cards.born[a.attributes.key] = Date()
+                await Cards.trim()
+                Engine.shared.cardArrived()
+            }
+        }
     }
 
     func got(_ t: Data) {
@@ -77,13 +83,15 @@ import UserNotifications
 @MainActor enum Cards {
     private typealias A = Activity<ReupCard>
     private static var all: [A] { A.activities.filter { $0.attributes.key != "hub" } }
+    /// When cards arrived. The push can beat Reup's own mailbox by a moment, so a brand new card is left alone.
+    static var born: [String: Date] = [:]
     private static func up(_ a: A) -> Bool { a.activityState == .active || a.activityState == .stale }
 
     /// Makes the cards on screen match what is still open in Reup.
     static func sync(_ want: [Card], _ look: Look) async {
         for a in all {
             guard let c = want.first(where: { $0.id == a.attributes.key }) else {
-                await a.end(nil, dismissalPolicy: .immediate)
+                if Date().timeIntervalSince(born[a.attributes.key] ?? .distantPast) > 30 { await a.end(nil, dismissalPolicy: .immediate) }
                 continue
             }
             guard up(a) else { continue }
