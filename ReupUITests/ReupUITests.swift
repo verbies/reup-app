@@ -22,7 +22,7 @@ final class ReupUITests: XCTestCase {
 
     /// Prints what the Lock Screen or Home Screen shows, so the build log is proof on its own.
     private func see(_ board: XCUIApplication, _ when: String) {
-        let hits = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'claude' OR label CONTAINS[c] 'repost' OR label CONTAINS[c] 'Handled' OR label CONTAINS[c] 'Watching' OR label CONTAINS[c] 'left'"))
+        let hits = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'claude' OR label CONTAINS[c] 'repost' OR label CONTAINS[c] 'Handled' OR label CONTAINS[c] 'Watching' OR label CONTAINS[c] 'left' OR label CONTAINS[c] 'sold' OR label CONTAINS[c] 'Live Activit' OR label CONTAINS[c] 'offer'"))
         let all = hits.allElementsBoundByIndex.prefix(14).map { "[\($0.elementType.rawValue)] \($0.label.replacingOccurrences(of: "\n", with: " / "))" }
         print("SEE \(when): \(all.isEmpty ? "nothing" : all.joined(separator: " | "))")
     }
@@ -61,7 +61,12 @@ final class ReupUITests: XCTestCase {
         // Longer than the half minute iPhone gives ordinary apps before putting them to sleep.
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sleep(50)
-        see(board, "locked, before the sale")
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        shot("6b-woken-idle")
+        see(board, "woken, before the sale")
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
+        sleep(3)
         deliver()
         sleep(4)
         shot("7-locked-sale")
@@ -72,6 +77,13 @@ final class ReupUITests: XCTestCase {
             sleep(2)
             shot("8-lock-screen")
             see(board, "after waking the screen")
+        }
+        if !b.exists {
+            // Pull down Notification Center, which shows the same live cards as the Lock Screen.
+            board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0)).press(forDuration: 0.1, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
+            sleep(2)
+            shot("8b-pulled-down")
+            see(board, "pulled down")
         }
         XCTAssertTrue(b.waitForExistence(timeout: 5), "No live card for the sale")
         XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and jeans to @claude for $60")).firstMatch.exists, "Wrong wording")

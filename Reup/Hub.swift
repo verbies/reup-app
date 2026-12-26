@@ -1,5 +1,8 @@
 import ActivityKit
 import Foundation
+import os
+
+let reupLog = Logger(subsystem: "com.reup.app", category: "live")
 
 /// The single Reup live card. iPhone ends any live card after 8 hours, so it is renewed whenever Reup or its Shortcut runs.
 @MainActor enum Hub {
@@ -8,7 +11,9 @@ import Foundation
 
     /// Returns true when the card is really up.
     @discardableResult static func set(_ cards: [Card], _ look: Look, keep: Bool, alert: (String, String)? = nil) async -> Bool {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return false }
+        let allowed = ActivityAuthorizationInfo().areActivitiesEnabled, was = current == nil ? "none" : "up"
+        reupLog.notice("set cards=\(cards.count) keep=\(keep) alert=\(alert != nil) allowed=\(allowed) card=\(was, privacy: .public)")
+        guard allowed else { return false }
         if cards.isEmpty && !keep {
             for a in A.activities { await a.end(nil, dismissalPolicy: .immediate) }
             return true
@@ -16,7 +21,10 @@ import Foundation
         let s = HubAttributes.ContentState(cards: Array(cards.prefix(4)), look: look)
         let c = ActivityContent(state: s, staleDate: nil, relevanceScore: cards.isEmpty ? 10 : 100)
         if current == nil {
-            do { _ = try A.request(attributes: HubAttributes(started: Date()), content: c) } catch { print("live card", error); return false }
+            do { _ = try A.request(attributes: HubAttributes(started: Date()), content: c) } catch {
+                reupLog.error("start failed: \(String(describing: error), privacy: .public)")
+                return false
+            }
             if alert == nil { return true }
         }
         guard let a = current else { return false }
@@ -25,6 +33,7 @@ import Foundation
         } else if a.content.state != s {
             await a.update(c)
         }
+        reupLog.notice("now \(String(describing: a.activityState), privacy: .public) headline=\(a.content.state.cards.first?.headline ?? "-", privacy: .public)")
         return a.activityState == .active || a.activityState == .stale
     }
 
