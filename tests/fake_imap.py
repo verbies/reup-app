@@ -3,7 +3,7 @@
 import socketserver,re,time,select,threading
 def mail(sub,body):return (f"From: Depop <no-reply@depop.com>\r\nSubject: {sub}\r\nDate: {time.strftime('%a, %d %b %Y %H:%M:%S +0000',time.gmtime())}\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<html><body>{body}</body></html>\r\n").encode()
 box={1:mail('You sold an item','<p>Old sale already handled</p><p>$5.00</p>'),2:mail('Picks for you','<p>Trending now</p>')}
-NEW=[mail('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p><s>$60.00</s></p><p>$45.00</p>'),mail('You have a new offer','<p>@claude sent you an offer</p><p>Purple motherboard cyber y2k necklace</p><p><s>$25.00</s> $20.00</p><p>Offer price</p><p>$16.00</p>')]
+NEW=[mail('You sold an item','<p>Bought by claude</p><p>White waffle long sleeve M</p><p>$24.00</p>'),mail('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p><s>$60.00</s></p><p>$45.00</p>'),mail('You have a new offer','<p>@claude sent you an offer</p><p>Purple motherboard cyber y2k necklace</p><p><s>$25.00</s> $20.00</p><p>Offer price</p><p>$16.00</p>')]
 T0=time.time()
 def log(*a):print(f'{time.time()-T0:8.2f}',*a,flush=True)
 class H(socketserver.StreamRequestHandler):
@@ -15,8 +15,9 @@ class H(socketserver.StreamRequestHandler):
     def go(s):
         # A web request talks first, a mail app waits for the greeting.
         if select.select([s.connection],[],[],.25)[0]:
-            if b'/deliver' in s.rfile.readline() and NEW:
-                box[max(box)+1]=NEW.pop(0);log('--- EMAIL ARRIVED')
+            q=s.rfile.readline().decode().split()[1]
+            if q=='/deliver' and NEW:box[max(box)+1]=NEW.pop(0);log('--- EMAIL ARRIVED')
+            elif q!='/deliver':log('=== '+q[1:].replace('-',' '))
             s.w('HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok');return
         s.w('* OK ready\r\n')
         for l in iter(s.rfile.readline,b''):

@@ -9,10 +9,24 @@ final class ReupUITests: XCTestCase {
         add(a)
     }
 
-    private func deliver() {
-        let done = expectation(description: "email sent")
-        URLSession.shared.dataTask(with: URL(string: "http://127.0.0.1:3143/deliver")!) { _, _, _ in done.fulfill() }.resume()
+    private func call(_ path: String) {
+        let done = expectation(description: path)
+        URLSession.shared.dataTask(with: URL(string: "http://127.0.0.1:3143/\(path)")!) { _, _, _ in done.fulfill() }.resume()
         wait(for: [done], timeout: 10)
+    }
+
+    private func deliver() { call("deliver") }
+
+    /// The simulator's Home and Lock buttons do nothing on the Duo, so another app goes in front instead.
+    private func background(_ app: XCUIApplication, _ seconds: UInt32) {
+        XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate()
+        sleep(seconds)
+        print("SEE state of Reup: \(app.state.rawValue) (2 = asleep, 3 = awake in the background, 4 = on screen)")
+    }
+
+    private func pullDown(_ board: XCUIApplication) {
+        board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0)).press(forDuration: 0.1, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
+        sleep(2)
     }
 
     private func press(_ app: XCUIApplication, _ label: String) {
@@ -39,6 +53,14 @@ final class ReupUITests: XCTestCase {
         allow.tap()
         XCTAssertTrue(app.webViews.staticTexts["Reup"].firstMatch.waitForExistence(timeout: 30))
         sleep(3)
+        call("instant-alerts-OFF,-Reup-in-background-for-40-seconds")
+        background(app, 40)
+        deliver()
+        sleep(8)
+        call("Reup-opened-again")
+        app.activate()
+        sleep(5)
+        press(app, "Home")
         press(app, "Turn on instant alerts")
         let loc = board.buttons["Allow While Using App"]
         if loc.waitForExistence(timeout: 10) { shot("1-location"); loc.tap() } else { XCTFail("No location question") }
@@ -57,41 +79,25 @@ final class ReupUITests: XCTestCase {
         for a in [app, board] { let ok = a.alerts.buttons["OK"].firstMatch; if ok.waitForExistence(timeout: 4) { ok.tap() } }
         sleep(1)
         shot("5-look")
-        XCUIDevice.shared.press(.home)
-        sleep(2)
-        shot("6-home-screen")
-        // Longer than the half minute iPhone gives ordinary apps before putting them to sleep.
-        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
-        sleep(40)
-        XCUIDevice.shared.press(.home)
-        sleep(1)
-        shot("6b-woken-idle")
-        see(board, "woken, before the sale")
-        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
-        sleep(3)
+        call("instant-alerts-ON,-Reup-in-background-for-60-seconds")
+        background(app, 60)
+        shot("6-other-app")
         deliver()
-        sleep(4)
-        shot("7-locked-sale")
-        see(board, "locked, 4 seconds after the sale")
+        sleep(5)
+        shot("7-other-app-sale")
+        print("SEE state of Reup: \(app.state.rawValue)")
+        pullDown(board)
+        shot("8-lock-screen-sale")
+        see(board, "live card, Reup in the background")
+        let yes = board.buttons["Allow"].firstMatch
+        if yes.exists { yes.tap(); sleep(2) }
         let b = board.buttons["Mark reposted"].firstMatch
-        if !b.exists {
-            XCUIDevice.shared.press(.home)
-            sleep(2)
-            shot("8-lock-screen")
-            see(board, "after waking the screen")
-        }
-        if !b.exists {
-            // Pull down Notification Center, which shows the same live cards as the Lock Screen.
-            board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0)).press(forDuration: 0.1, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
-            sleep(2)
-            shot("8b-pulled-down")
-            see(board, "pulled down")
-        }
         XCTAssertTrue(b.waitForExistence(timeout: 5), "No live card for the sale")
         XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and jeans to @claude for $60")).firstMatch.exists, "Wrong wording")
         if b.exists {
             b.tap()
             sleep(4)
+            call("tapped-Mark-reposted")
             shot("9-reposted")
             see(board, "after Mark reposted")
         }
@@ -100,6 +106,7 @@ final class ReupUITests: XCTestCase {
         shot("10-offer")
         see(board, "4 seconds after the offer")
         XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "@claude offered $16")).firstMatch.exists, "No live card for the offer")
+        call("Reup-opened")
         app.activate()
         sleep(4)
         shot("11-back-in-app")
