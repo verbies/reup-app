@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import WebKit
 
 struct WebScreen: UIViewControllerRepresentable {
@@ -6,7 +7,7 @@ struct WebScreen: UIViewControllerRepresentable {
     func updateUIViewController(_ c: WebController, context: Context) {}
 }
 
-final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, UIDocumentPickerDelegate {
     private var web: WKWebView!
     private var ready = false
 
@@ -57,6 +58,25 @@ final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate,
         web.evaluateJavaScript("window.reupInsets&&reupInsets(\(i.top),\(i.right),\(i.bottom),\(i.left))")
     }
 
+    // MARK: backup files
+
+    func saveFile(_ name: String, _ text: String) {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent(name.replacingOccurrences(of: "/", with: "-"))
+        guard (try? text.write(to: u, atomically: true, encoding: .utf8)) != nil else { return }
+        present(UIDocumentPickerViewController(forExporting: [u], asCopy: true), animated: true)
+    }
+
+    func pickFile() {
+        let p = UIDocumentPickerViewController(forOpeningContentTypes: [.json], asCopy: true)
+        p.delegate = self
+        present(p, animated: true)
+    }
+
+    func documentPicker(_ c: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let u = urls.first, let d = try? Data(contentsOf: u), d.count < 5_000_000, let s = String(data: d, encoding: .utf8) else { return }
+        tell(["t": "import", "s": s])
+    }
+
     /// Hands a message to the page. Returns false if the page is not up yet.
     @discardableResult func tell(_ m: [String: Any]) -> Bool {
         guard ready, let d = try? JSONSerialization.data(withJSONObject: m), let s = String(data: d, encoding: .utf8) else { return false }
@@ -77,12 +97,12 @@ final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate,
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let u = a.request.url else { return .cancel }
         if u.isFileURL { return a.targetFrame == nil ? .cancel : .allow }
-        Engine.shared.openShortcut(u)
+        Engine.shared.openOutside(u)
         return .cancel
     }
 
     func webView(_ w: WKWebView, createWebViewWith c: WKWebViewConfiguration, for a: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        if let u = a.request.url { Engine.shared.openShortcut(u) }
+        if let u = a.request.url { Engine.shared.openOutside(u) }
         return nil
     }
 
@@ -98,7 +118,7 @@ private final class Weak: NSObject, WKScriptMessageHandler {
 /// The page's files. Starts from the copy inside the app and picks up newer deploys of the site.
 enum Pages {
     static let site = URL(string: "https://verbies.github.io/reup-app/")!
-    static let nativeLevel = 1
+    static let nativeLevel = 2
     static let dir: URL = {
         let d = Engine.folder.appendingPathComponent("www", isDirectory: true)
         let stamp = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") + (Bundle.main.bundlePath)

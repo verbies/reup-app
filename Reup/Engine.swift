@@ -22,7 +22,6 @@ import UserNotifications
     private var acts: [[String: String]] = []
     private var openLater: String?
     private var icon: String?
-    private var timer: Timer?
     private var launched = Date()
     private var lastUpdateCheck = Date.distantPast
     private let store = UserDefaults.standard
@@ -45,15 +44,14 @@ import UserNotifications
     // MARK: app life
 
     func becameActive() {
-        LiveCards.endTests()
         applyIcon()
         Task {
             await askForNotifications(onlyIfNew: true)
+            await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil)
             sendStatus()
-            await checkMail()
         }
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in Task { @MainActor in await Engine.shared.checkMail() } }
+        Awake.shared.resume()
+        Watcher.shared.start()
         if Date().timeIntervalSince(lastUpdateCheck) > 300 {
             lastUpdateCheck = Date()
             Task { if await Pages.update(), Date().timeIntervalSince(launched) < 20 { web?.load() } }
@@ -61,7 +59,6 @@ import UserNotifications
     }
 
     func wentAway() {
-        timer?.invalidate()
         launched = .distantPast
         scheduleRefresh()
     }
@@ -73,7 +70,23 @@ import UserNotifications
         try? BGTaskScheduler.shared.submit(r)
     }
 
+    func mailboxChanged() {
+        mailError = nil
+        log = []
+        sendStatus()
+        Watcher.shared.restart()
+        Task { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil) }
+    }
+
+    // MARK: saved settings
+
+    private var saved: [String: Any] { savedState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] } ?? [:] }
+    private var liveOn: Bool { (saved["on"] as? [String: Any])?["la"] as? Int ?? 1 != 0 }
+    private var currentLook: Look { saved["look"].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Look.self, from: $0) } ?? Look() }
+
     // MARK: page messages
+
+    private struct Note: Decodable { var id: String; var title: String; var body: String }
 
     func fromPage(_ t: String, _ b: [String: Any]) {
         func str(_ k: String) -> String { b[k] as? String ?? "" }
@@ -82,7 +95,7 @@ import UserNotifications
             sendStatus()
             sendPending()
             if !acts.isEmpty, web?.tell(["t": "acts", "acts": acts]) == true { acts = []; store.removeObject(forKey: "acts") }
-            if let k = openLater { openLater = nil; openCard(k) }
+            if let k = openLater { openLater = nil; openCard(k, "") }
         case "state":
             if !str("s").isEmpty { try? str("s").write(to: file("state.json"), atomically: true, encoding: .utf8) }
         case "ack":
@@ -91,25 +104,34 @@ import UserNotifications
         case "live":
             // Wait until the page has taken in everything found in the background.
             guard pending.isEmpty, acts.isEmpty else { return }
-            LiveCards.sync(cards: decode(str("cards")) ?? [], done: decode(str("done")) ?? [], look: decode(str("look")) ?? Look())
-        case "notify":
-            post(id: str("id"), title: str("title"), body: str("body"))
+            let note: Note? = decode(str("alert")), push = b["push"] as? Bool ?? true, on = b["on"] as? Bool ?? true
+            Task { await show(decode(str("cards")) ?? [], decode(str("look")) ?? Look(), note.map { [$0] } ?? [], push: push, on: on) }
         case "test":
-            post(id: "test", title: "Offer $9: Cuban link bracelet", body: "This is a test. Listed at $12, 25% off", after: 5)
-            LiveCards.test(look: decode(str("look")) ?? Look())
-        case "askNotif":
-            Task { await askForNotifications(onlyIfNew: false); sendStatus() }
+            let cards: [Card] = decode(str("cards")) ?? [], look: Look = decode(str("look")) ?? Look(), note: Note? = decode(str("alert")), push = b["push"] as? Bool ?? true, on = b["on"] as? Bool ?? true
+            let bg = UIApplication.shared.beginBackgroundTask()
+            Task {
+                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                await show(cards, look, note.map { [$0] } ?? [], push: push, on: on)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                UIApplication.shared.endBackgroundTask(bg)
+            }
+        case "askNotif": Task { await askForNotifications(onlyIfNew: false); sendStatus() }
+        case "instant": Awake.shared.set(b["on"] as? Bool ?? false)
         case "icon":
             icon = str("name")
             applyIcon()
         case "mailSetup": showMailSetup = true
         case "mailOff":
             Mailbox.forget()
-            mailError = nil
-            log = []
-            sendStatus()
+            Awake.shared.set(false)
+            mailboxChanged()
         case "mailCheck": Task { await checkMail() }
-        case "open": if let u = URL(string: str("url")) { openShortcut(u) }
+        case "inbox": inbox(str("q"), b["before"] as? Int)
+        case "mailOpen": if let u = b["uid"] as? Int { openMail(u) }
+        case "copy": UIPasteboard.general.string = str("s")
+        case "export": web?.saveFile(str("name"), str("s"))
+        case "import": web?.pickFile()
+        case "go": go(str("k"))
         default: break
         }
     }
@@ -117,7 +139,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -129,19 +151,66 @@ import UserNotifications
         if !p.isEmpty { web?.tell(["t": "mail", "events": p]) }
     }
 
-    func openShortcut(_ u: URL) {
+    // MARK: opening Depop
+
+    func openOutside(_ u: URL) {
         guard u.scheme == "shortcuts" else { return }
         UIApplication.shared.open(u)
     }
 
-    func open(_ u: URL) {
-        guard u.scheme == "reup" else { return }
-        openCard(URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "k" }?.value ?? "")
+    /// Straight into the Depop app. iPhone only accepts these links if the app is installed, so Safari never opens.
+    func go(_ k: String) {
+        let l = (saved["links"] as? [String: Any])?[k] as? [String: Any] ?? [:]
+        let name = (l["s"] as? String ?? "").trimmingCharacters(in: .whitespaces)
+        var cut = URLComponents(string: "shortcuts://run-shortcut")!
+        cut.queryItems = [URLQueryItem(name: "name", value: name)]
+        if l["m"] as? String == "cut", !name.isEmpty, let c = cut.url { UIApplication.shared.open(c); return }
+        let home = k == "make" ? "https://www.depop.com/products/create/" : "https://www.depop.com/messages/"
+        var u = URL(string: home)!
+        if let x = URL(string: (l["u"] as? String ?? "").trimmingCharacters(in: .whitespaces)), x.scheme == "https", let h = x.host, h == "depop.com" || h.hasSuffix(".depop.com") { u = x }
+        Task {
+            // Coming from the Lock Screen, wait until Reup is really in front or iPhone ignores the request.
+            for _ in 0..<20 where UIApplication.shared.applicationState != .active { try? await Task.sleep(nanoseconds: 100_000_000) }
+            if await UIApplication.shared.open(u, options: [.universalLinksOnly: true]) { return }
+            if await UIApplication.shared.open(URL(string: "depop://")!) { return }
+            web?.tell(["t": "nolink"])
+        }
     }
 
-    func openCard(_ key: String) {
-        if key.isEmpty || key.hasPrefix("test") { return }
+    func open(_ u: URL) {
+        guard u.scheme == "reup" else { return }
+        let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems
+        openCard(q?.first { $0.name == "k" }?.value ?? "", q?.first { $0.name == "t" }?.value ?? "")
+    }
+
+    func openCard(_ key: String, _ to: String) {
+        if key.isEmpty || key.hasPrefix("mtest") { return }
+        if to == "msg" || to == "make" { go(to); return }
         if web?.tell(["t": "open", "key": key]) != true { openLater = key }
+    }
+
+    // MARK: inbox
+
+    private func inbox(_ q: String, _ before: Int?) {
+        guard let a = Mailbox.account else { return }
+        Task {
+            var m: [String: Any] = ["t": "inbox", "q": q, "add": before != nil]
+            do {
+                let r = try await Mailbox.list(a, q, before: before)
+                m["rows"] = r.rows.map { ["uid": $0.uid, "head": $0.head, "read": $0.read] as [String: Any] }
+                m["more"] = r.more
+            } catch { m["err"] = (error as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server" }
+            web?.tell(m)
+        }
+    }
+
+    private func openMail(_ uid: Int) {
+        guard let a = Mailbox.account else { return }
+        Task {
+            do { web?.tell(["t": "mailBody", "uid": uid, "raw": try await Mailbox.open(a, uid)]) } catch {
+                web?.tell(["t": "mailBody", "uid": uid, "err": (error as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server"])
+            }
+        }
     }
 
     // MARK: icon
@@ -167,20 +236,29 @@ import UserNotifications
         notif = s == .notDetermined ? "ask" : s == .denied ? "denied" : "granted"
     }
 
-    private func post(id: String, title: String, body: String, after: Double = 0) {
+    private func post(_ n: Note, _ go: String) {
         let c = UNMutableNotificationContent()
-        c.title = title
-        c.body = body
+        c.title = n.title
+        c.body = n.body
         c.sound = .default
         c.interruptionLevel = .active
-        c.userInfo = ["key": id]
-        let t = after > 0 ? UNTimeIntervalNotificationTrigger(timeInterval: after, repeats: false) : nil
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: c, trigger: t))
+        c.userInfo = ["key": n.id, "go": go]
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: n.id, content: c, trigger: nil))
+    }
+
+    /// Live card first. The ordinary notification follows if it is switched on, or as a backup when no live card could be shown.
+    private func show(_ cards: [Card], _ look: Look, _ notes: [Note], push: Bool, on: Bool) async {
+        let alert = notes.last.map { ($0.title, $0.body) }
+        let shown = await Hub.set(on ? cards : [], look, keep: on && Mailbox.account != nil, alert: on ? alert : nil)
+        for n in notes where push || (on && !shown) {
+            let c = cards.first { $0.id == n.id }
+            post(n, c?.kind == "offer" ? "msg" : c?.act == "repost" ? "make" : "")
+        }
     }
 
     /// A button on the Lock Screen card.
     func lockScreenButton(_ act: String, _ key: String) async {
-        await LiveCards.finish(key, reposted: act == "repost")
+        await Hub.remove(key)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [key])
         let a = ["act": act, "key": key]
         // The page may be gone or not have seen this sale yet, so hand it over after any waiting mail.
@@ -191,104 +269,50 @@ import UserNotifications
     // MARK: mail
 
     private struct Found: Decodable {
-        struct Note: Decodable { var id: String; var title: String; var body: String }
         var notes: [Note]
         var cards: [Card]
+        var push: Bool
+        var la: Bool
     }
 
+    /// A one-off check: the button, a Shortcut, or iPhone's own background refresh.
     @discardableResult func checkMail() async -> Int {
         guard !busy, let a = Mailbox.account else { return 0 }
         busy = true
+        sendStatus()
         defer { busy = false; sendStatus() }
-        do {
-            let r = try await Mailbox.fetch(a)
-            mailError = nil
-            store.set(Date().timeIntervalSince1970 * 1000, forKey: "mailChecked")
-            guard !r.mails.isEmpty else { Mailbox.remember(r); return 0 }
-            let now = Date().timeIntervalSince1970 * 1000
-            let mails = r.mails.map { ["uid": $0.uid, "raw": $0.raw, "old": $0.old, "now": now] as [String: Any] }
-            guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8),
-                  let md = try? JSONSerialization.data(withJSONObject: mails), let pd = try? JSONSerialization.data(withJSONObject: pending) else { return 0 }
-            js.evaluateScript(src)
-            guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("background", withArguments: [savedState ?? "", String(decoding: pd, as: UTF8.self), String(decoding: md, as: UTF8.self)])?.toString(),
-                  js.exception == nil, let o = try? JSONSerialization.jsonObject(with: Data(out.utf8)) as? [String: Any] else {
-                mailError = "Couldn't read the emails"
-                return 0
-            }
-            let events = o["events"] as? [[String: Any]] ?? []
-            pending += events
-            log = Array(((o["log"] as? [[String: Any]] ?? []).reversed() + log).prefix(20))
-            Mailbox.remember(r)
-            if let f: Found = decode(out) {
-                for n in f.notes { post(id: n.id, title: n.title, body: n.body) }
-                let s = savedState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
-                let look: Look = (s?["look"]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Look.self, from: $0) } ?? Look()
-                if ((s?["on"] as? [String: Any])?["la"] as? Int ?? 1) != 0 { LiveCards.add(Array(f.cards.suffix(3)), look: look) }
-            }
-            sendPending()
-            return events.count
-        } catch {
-            mailError = (error as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server"
+        do { return await took(try await Mailbox.fetch(a)) } catch {
+            failed(error)
             return 0
         }
     }
-}
 
-/// Starts, updates and ends the Lock Screen cards.
-@MainActor enum LiveCards {
-    private typealias A = Activity<ReupAttributes>
-    /// Cards already shown once. If you swipe one away it stays away.
-    private static var shown: [String] {
-        get { UserDefaults.standard.stringArray(forKey: "shownCards") ?? [] }
-        set { UserDefaults.standard.set(Array(newValue.suffix(200)), forKey: "shownCards") }
-    }
+    func failed(_ e: Error) { mailError = (e as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server" }
 
-    private static func running() -> [A] { A.activities.filter { $0.activityState == .active || $0.activityState == .stale } }
-
-    static func add(_ cards: [Card], look: Look) {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        for c in cards where !shown.contains(c.id) {
-            do {
-                _ = try A.request(attributes: ReupAttributes(key: c.id), content: .init(state: .init(card: c, look: look), staleDate: nil))
-                shown.append(c.id)
-            } catch { print("live activity", error) }
+    /// Works out what new emails mean and tells you about them.
+    @discardableResult func took(_ r: Mailbox.Result) async -> Int {
+        mailError = nil
+        store.set(Date().timeIntervalSince1970 * 1000, forKey: "mailChecked")
+        let fresh = r.mails.filter { !Mailbox.seen($0, r.validity) }
+        let now = Date().timeIntervalSince1970 * 1000
+        guard !fresh.isEmpty else { if r.mails.isEmpty { Mailbox.remember(r) }; return 0 }
+        let mails = fresh.map { ["uid": $0.uid, "raw": $0.raw, "old": $0.old, "now": now] as [String: Any] }
+        func text(_ o: Any) -> String { (try? JSONSerialization.data(withJSONObject: o)).map { String(decoding: $0, as: UTF8.self) } ?? "[]" }
+        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return 0 }
+        js.evaluateScript(src)
+        guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("background", withArguments: [savedState ?? "", text(pending), text(mails), text(acts)])?.toString(),
+              js.exception == nil, let o = try? JSONSerialization.jsonObject(with: Data(out.utf8)) as? [String: Any] else {
+            mailError = "Couldn't read the emails"
+            return 0
         }
-    }
-
-    static func sync(cards: [Card], done: [Card], look: Look) {
-        for a in running() where !a.attributes.key.hasPrefix("test") {
-            let k = a.attributes.key
-            if let c = cards.first(where: { $0.id == k }) {
-                let s = ReupAttributes.ContentState(card: c, look: look)
-                if a.content.state != s { Task { await a.update(.init(state: s, staleDate: nil)) } }
-            } else if let c = done.first(where: { $0.id == k }) {
-                Task { await a.end(.init(state: .init(card: c, look: look), staleDate: nil), dismissalPolicy: .after(Date() + 60)) }
-            } else {
-                Task { await a.end(nil, dismissalPolicy: .immediate) }
-            }
-        }
-        add(cards, look: look)
-    }
-
-    static func finish(_ key: String, reposted: Bool) async {
-        for a in running() where a.attributes.key == key {
-            if reposted {
-                var s = a.content.state
-                s.card.kind = "live"; s.card.status = "Complete"; s.card.left = "Step 3/3: live again"; s.card.right = "100%"
-                s.card.seg = 3; s.card.on = 3; s.card.now = 0
-                await a.end(.init(state: s, staleDate: nil), dismissalPolicy: .after(Date() + 60))
-            } else {
-                await a.end(nil, dismissalPolicy: .immediate)
-            }
-        }
-    }
-
-    static func test(look: Look) {
-        let k = "test-\(Int(Date().timeIntervalSince1970))"
-        add([Card(id: k, kind: "offer", title: "Cuban link bracelet", art: "bracelet", item: 0, status: "Offer $9", left: "Test, listed $12", right: "25% off", seg: 0, on: 0, now: 0, pct: 75)], look: look)
-    }
-
-    static func endTests() {
-        for a in running() where a.attributes.key.hasPrefix("test") { Task { await a.end(nil, dismissalPolicy: .immediate) } }
+        let events = o["events"] as? [[String: Any]] ?? []
+        pending += events
+        log = Array(((o["log"] as? [[String: Any]] ?? []).reversed() + log).prefix(20))
+        Mailbox.remember(r)
+        if !events.isEmpty, let f: Found = decode(out) { await show(f.cards, currentLook, f.notes, push: f.push, on: f.la) }
+        sendPending()
+        sendStatus()
+        web?.tell(["t": "newmail"])
+        return events.count
     }
 }

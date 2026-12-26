@@ -36,14 +36,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return true
     }
 
-    // While Reup is open the page shows its own card, so only file the alert in Notification Center.
     func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
-        n.request.identifier.hasPrefix("test") ? [.banner, .list, .sound] : [.list, .sound]
+        [.banner, .list, .sound]
     }
 
     func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {
-        let key = r.notification.request.content.userInfo["key"] as? String ?? ""
-        await MainActor.run { Engine.shared.openCard(key) }
+        let i = r.notification.request.content.userInfo, key = i["key"] as? String ?? "", go = i["go"] as? String ?? ""
+        await MainActor.run { Engine.shared.openCard(key, go) }
     }
 }
 

@@ -16,4 +16,4 @@ Personal restock and repost tracker for Depop, for iPhone (made for iPhone Duo).
 | `icons/`, `tools/icons.mjs` | 4 icon styles x 12 colors |
 | `tests/` | Email tests and a fake mailbox for the simulator test |
 
-Mail access uses only `LOGIN`, `EXAMINE`, `UID SEARCH` and `UID FETCH BODY.PEEK`, so it can't change the mailbox. The password is kept in the iPhone's Keychain.
+Mail access uses only `LOGIN`, `CAPABILITY`, `EXAMINE`, `UID SEARCH`, `UID FETCH BODY.PEEK`, `IDLE` and `NOOP`, so it can't change the mailbox. The password is kept in the iPhone's Keychain.

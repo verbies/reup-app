@@ -1,19 +1,39 @@
 const R=require('../core.js'),A=require('assert');
-const items=[{id:1,name:'Skull pendant necklace',match:'Grunge skull chain necklace silver',price:18,qty:6,low:3,live:1,sold:4,art:'necklace'},{id:2,name:'Studded belt',match:'Double row studded belt black emo',price:28,qty:1,low:3,live:1,sold:7,art:'belt'},{id:3,name:'Belt',match:'studded belt',price:5,qty:4,low:1,live:1,sold:0,art:'belt'},{id:4,name:'Cuban link bracelet',match:'7mm cuban bracelet stainless',price:12,qty:14,low:4,live:1,sold:0,art:'bracelet'}];
+const items=[{id:1,name:'Skull pendant necklace',match:'Grunge skull chain necklace silver',price:18,qty:6,low:3,live:1,sold:4,art:'necklace'},{id:2,name:'Studded belt',match:'Double row studded belt black emo',price:28,qty:1,low:3,live:1,sold:7,art:'belt'},{id:3,name:'Belt',match:'studded belt',price:5,qty:4,low:1,live:1,sold:0,art:'belt'},{id:5,name:'Knit gloves',match:'Distressed fingerless gloves grey',price:15,qty:9,low:3,live:1,sold:0,art:'gloves'},{id:4,name:'Cuban link bracelet',match:'7mm cuban bracelet stainless',price:12,qty:14,low:4,live:1,sold:0,art:'bracelet'}];
 const u8=s=>Buffer.from(s).toString('latin1');
 const html=(sub,body,from='Depop <no-reply@depop.com>')=>u8(`From: ${from}\r\nSubject: ${sub}\r\nDate: Fri, 25 Dec 2026 01:00:00 -0800\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary="b1"\r\n\r\n--b1\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nView in browser\r\n--b1\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${Buffer.from('<html><head><style>.a{}</style></head><body>'+body+'</body></html>').toString('base64').replace(/.{76}/g,'$&\r\n')}\r\n--b1--\r\n`);
 const S=()=>JSON.stringify({items,ev:[],on:{sold:1,offer:1,low:1,ext:1}});
-const run=(raws,st=S(),p='[]')=>JSON.parse(R.background(st,p,JSON.stringify(raws.map((raw,i)=>({uid:'9-'+(i+1),raw,now:1})))));
-let r=run([html('=?UTF-8?B?'+Buffer.from('You’ve sold an item 🎉').toString('base64')+'?=','<p>Congrats!</p><table><tr><td>Grunge skull chain necklace silver</td><td>$18.00</td></tr></table><p>Buyer: @cool_kid</p>')]);
-A.equal(r.events[0].item,1);A.equal(r.events[0].k,'sold');A.equal(r.notes[0].title,'Sold: Skull pendant necklace');A.match(r.notes[0].body,/5 left/);A.equal(r.cards[0].right,'5 left');
-r=run([html('You made a sale!','<div>Double row studded belt black emo</div><div>$28.00</div>')]);A.equal(r.events.length,1);A.equal(r.events[0].item,2);A.match(r.notes[0].title,/Sold out/);A.equal(r.cards.length,0);
-r=run([html('You have a new offer','<p>@sam.k sent you an offer of $9.00</p><p>7mm cuban bracelet stainl…</p><p>Listed price $12.00</p>')]);A.equal(r.events[0].item,4);A.equal(r.events[0].amt,9);A.equal(r.events[0].by,'sam.k');A.equal(r.cards[0].right,'25% off');
-r=run([html('You sold an item','<p>Baggy carpenter jeans 32x30</p><p>$45.00</p>')]);A.equal(r.events[0].item,0);A.equal(r.events[0].cat,'pants');A.equal(r.events[0].t,'Baggy carpenter jeans 32x30');A.equal(r.events[0].price,45);
-for(const s of ['Your order is on its way','Reset your password','Your offer was accepted','Don’t forget to ship your sold item','Price drop on items you liked','Your item was delivered'])A.equal(run([html(s,'<p>Hi there, thing you sold $5</p>')]).events.length,0,s);
-A.equal(run([html('You sold an item','<p>x</p>','Depop <a@depop.com.evil.io>')]).events.length,0);
+const run=(raws,st=S(),p='[]')=>JSON.parse(R.background(st,p,JSON.stringify(raws.map((raw,i)=>({uid:'9-'+(i+1),raw,now:Date.now()})))));
+const ok=(a,b,m)=>A.deepEqual(a,b,m);
+let r=run([html('=?UTF-8?B?'+Buffer.from('You’ve sold an item 🎉').toString('base64')+'?=','<p>Congrats!</p><table><tr><td>Grunge skull chain necklace silver</td><td>$18.00</td></tr></table><p>Buyer: @claude</p>')]);
+ok(r.notes[0].title,'You just sold a necklace to @claude 🤑');ok(r.events[0].item,1);A.match(r.notes[0].body,/\$18\. 5 left/);ok([r.cards[0].count,r.cards[0].act],[1,'repost']);
+// bundle: one listed, one not
+r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>Size: W32</p><p>$45.00</p><p>Shipping</p><p>$7.00</p><p>Total</p><p>$67.00</p>')]);
+ok(r.notes.length,1);ok(r.notes[0].title,'You just sold a bundle of gloves and jeans to @claude 🤑');ok(r.events.map(e=>e.price),[15,45]);ok([r.cards[0].count,r.cards[0].right],[2,'2 items, $60']);
+// two of the same
+const b2=S=>{const s=JSON.parse(S);s.items[1].qty=5;s.em={sold:'🔥'};return JSON.stringify(s)};
+r=run([html('You sold an item','<p>@claude bought your item</p><p>Double row studded belt black emo</p><p>Qty: 2</p><p>$28.00</p>')],b2(S()));ok(r.notes[0].title,'You just sold 2 belts to @claude 🔥');A.match(r.notes[0].body,/3 left/);
+r=run([html('You sold 2 items','<p>claude bought your items</p><p>Double row studded belt black emo</p><p>$28.00</p>')],b2(S()));ok(r.notes[0].title,'You just sold 2 belts to @claude 🔥');
+// crossed-out listing price: tag, inline style, class
+for(const w of ['<s>$60.00</s> <b>$45.00</b>','<span style="text-decoration:line-through">$60.00</span><span>$45.00</span>','<td>$60.00</td><td>$45.00</td>']){
+ r=run([html('You sold an item','<p>Baggy carpenter jeans 32x30</p><p>'+w+'</p>')]);ok([r.events[0].price,r.events[0].t],[45,'Baggy carpenter jeans 32x30'],w);
+ r=run([html('You have a new offer','<p>@claude sent you an offer</p><p>Baggy carpenter jeans 32x30</p><p>'+w+'</p><p>Offer price</p><p>$36.00</p><p>+ $7.00 shipping</p>')]);ok([r.events[0].amt,r.events[0].price],[36,45],w);
+ r=run([html('New offer received','<p>Someone made an offer on your item</p><p>Baggy carpenter jeans 32x30</p><p>'+w+'</p><p>$36.00</p>')]);ok(r.events[0].amt,36,w)}
+ok(r.notes[0].title,'Someone offered $36 for a pair of jeans 👀');
+r=run([u8('From: no-reply@depop.com\nSubject: You sold an item\nContent-Type: text/html; charset=utf-8\n\n<html><head><style>.old{color:#999;text-decoration:line-through}</style></head><body><p>Baggy carpenter jeans 32x30</p><p><span class="old">$60</span><span>$45</span></p></body></html>')]);ok(r.events[0].price,45);
+r=run([html('You sold an item','<p>Baggy carpenter jeans 32x30</p><p>Item price $60.00</p><p>Discount -$15.00</p><p>Total $45.00</p>')]);ok(r.events[0].price,45);
+// listed item sold below its saved price
+r=run([html('You sold an item','<p>7mm cuban bracelet stainless</p><p><s>$12.00</s></p><p>$9.60</p>')]);ok(r.events[0].price,9.6);
+r=run([html('You have a new offer','<p>@sam.k sent you an offer of $9.00</p><p>7mm cuban bracelet stainl…</p><p>Listed price $12.00</p>')]);ok([r.events[0].item,r.events[0].amt,r.events[0].by,r.cards[0].right],[4,9,'sam.k','25% off']);ok(r.notes[0].title,'@sam.k offered $9 for a bracelet 👀');
+r=run([html('You made a sale!','<div>Double row studded belt black emo</div><div>$28.00</div>')]);ok([r.events.length,r.events[0].item,r.cards[0].left,r.cards[0].act],[1,2,'That was the last one','done']);
+for(const s of ['Your order is on its way','Reset your password','Your offer was accepted','Don’t forget to ship your sold item','Price drop on items you liked','Your item was delivered'])ok(run([html(s,'<p>Hi there, thing you sold $5</p>')]).events.length,0,s);
+ok(run([html('You sold an item','<p>x</p>','Depop <a@depop.com.evil.io>')]).events.length,0);
 const one=html('You sold an item','<p>Grunge skull chain necklace silver</p><p>$18</p>');r=run([one,one]);A.match(r.notes[1].body,/4 left/);
 r=run([one],S(),JSON.stringify([{uid:'8-1',k:'sold',item:1}]));A.match(r.notes[0].body,/4 left/);
-r=run([u8('From: no-reply@depop.com\nSubject: You sold an item\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n7mm cuban brace=\nlet stainless =C2=A312.50\n')]);A.equal(r.events[0].item,4);A.equal(r.events[0].price,12.5);
-r=run([html('You sold 2 items','<p>Grunge skull chain necklace silver</p><p>$18</p><p>7mm cuban bracelet stainless</p><p>$12</p>')]);A.deepEqual(r.events.map(e=>[e.item,e.uid]),[[1,'9-1'],[4,'9-1.1']]);
+// pressing "Mark reposted" before the page has seen the sale
+r=JSON.parse(R.background(S(),JSON.stringify([{uid:'8-1',k:'sold',item:1,ts:Date.now()}]),'[]',JSON.stringify([{act:'repost',key:'m8-1'}])));ok(r.cards,[]);
+r=run([u8('From: no-reply@depop.com\nSubject: You sold an item\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n7mm cuban brace=\nlet stainless =C2=A312.50\n')]);ok([r.events[0].item,r.events[0].price],[4,12.5]);
 A.equal(R.background('','','[{"uid":"1","raw":"junk"}]').includes('skip'),true);
+const off=JSON.parse(S());off.on.sold=0;off.on.push=0;r=run([one],JSON.stringify(off));ok([r.notes.length,r.cards.length,r.events.length,r.push],[0,0,1,false]);
+for(const [t,w] of [['Vintage Tee Shirt Band','a shirt'],['Star keychain','a keychain'],['Weird thing','Weird thing'],['Silver rings','a ring'],['Leather boots size 9','a pair of boots']])ok(R.phrase([{title:t,n:1}]),w);
 console.log('core ok');

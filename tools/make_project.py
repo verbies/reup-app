@@ -1,6 +1,6 @@
 # Writes Reup.xcodeproj. Run after adding a source file: python3 tools/make_project.py
 import hashlib,os
-V,B='2.0','2'
+V,B='3.0','3'
 o={}
 def uid(k): return hashlib.md5(k.encode()).hexdigest()[:24].upper()
 def q(v,ind=3):
@@ -14,7 +14,7 @@ def ref(p):
     e=os.path.splitext(p)[1]; assert os.path.exists(p),p
     return add('f'+p,isa='PBXFileReference',lastKnownFileType=KIND.get(e,'folder'),path=p,name=os.path.basename(p),sourceTree='SOURCE_ROOT')
 def bf(t,p): return add('b'+t+p,isa='PBXBuildFile',fileRef=ref(p))
-T={'Reup':dict(src=['Reup/ReupApp.swift','Reup/WebScreen.swift','Reup/Engine.swift','Reup/Mail.swift','Shared/ReupActivity.swift'],res=['Reup/Assets.xcassets','index.html','core.js','icons'],type='com.apple.product-type.application',ext='app',ft='wrapper.application'),
+T={'Reup':dict(src=['Reup/ReupApp.swift','Reup/WebScreen.swift','Reup/Engine.swift','Reup/Hub.swift','Reup/Watch.swift','Reup/Mail.swift','Shared/ReupActivity.swift'],res=['Reup/Assets.xcassets','index.html','core.js','icons'],type='com.apple.product-type.application',ext='app',ft='wrapper.application'),
 'ReupLive':dict(src=['ReupLive/ReupLive.swift','Shared/ReupActivity.swift'],res=['ReupLive/Assets.xcassets'],type='com.apple.product-type.app-extension',ext='appex',ft='wrapper.app-extension'),
 'ReupUITests':dict(src=['ReupUITests/ReupUITests.swift'],res=[],type='com.apple.product-type.bundle.ui-testing',ext='xctest',ft='wrapper.cfbundle')}
 S={'Reup':{'ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon','ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS':'YES','ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME':'AccentColor','INFOPLIST_FILE':'Reup/Info.plist','PRODUCT_BUNDLE_IDENTIFIER':'com.reup.app','LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/Frameworks']},

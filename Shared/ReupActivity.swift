@@ -2,20 +2,17 @@ import ActivityKit
 import AppIntents
 import SwiftUI
 
-/// One sale, offer or low-stock card. Written by core.js so its wording can change without a new IPA.
+/// One sale or offer. Written by core.js so its wording can change without a new IPA.
 struct Card: Codable, Hashable {
     var id: String
     var kind: String
-    var title: String
+    var headline: String
     var art: String
-    var item: Int
-    var status: String
+    var count: Int
     var left: String
     var right: String
-    var seg: Int
-    var on: Int
-    var now: Int
     var pct: Int
+    var act: String
 }
 
 struct Look: Codable, Hashable {
@@ -26,12 +23,14 @@ struct Look: Codable, Hashable {
     var glass = false
 }
 
-struct ReupAttributes: ActivityAttributes {
+/// The one Reup live card. It stays up quietly and turns into a sale or an offer when one arrives,
+/// because iPhone lets an app update a live card in the background but not start one.
+struct HubAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
-        var card: Card
+        var cards: [Card]
         var look: Look
     }
-    var key: String
+    var started: Date
 }
 
 /// Filled in by the app when it launches. The widget never runs it.

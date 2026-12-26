@@ -4,38 +4,39 @@ import WidgetKit
 
 @main
 struct ReupLiveBundle: WidgetBundle {
-    var body: some Widget { ReupLiveActivity() }
+    var body: some Widget { ReupHub() }
 }
 
-struct ReupLiveActivity: Widget {
+struct ReupHub: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: ReupAttributes.self) { ctx in
-            LockCard(card: ctx.state.card, look: ctx.state.look)
-                .activityBackgroundTint(Color(hex: ctx.state.look.bg).opacity(ctx.state.look.glass ? 0.6 : 1))
-                .activitySystemActionForegroundColor(Color(hex: ctx.state.look.ink))
-                .widgetURL(link(ctx.state.card))
+        ActivityConfiguration(for: HubAttributes.self) { ctx in
+            Group {
+                if let c = ctx.state.cards.first { LockCard(card: c, more: ctx.state.cards.count - 1, look: ctx.state.look) } else { Idle(look: ctx.state.look) }
+            }
+            .activityBackgroundTint(Color(hex: ctx.state.look.bg).opacity(ctx.state.look.glass ? 0.6 : 1))
+            .activitySystemActionForegroundColor(Color(hex: ctx.state.look.ink))
+            .widgetURL(link(ctx.state.cards.first))
         } dynamicIsland: { ctx in
-            let c = ctx.state.card, l = ctx.state.look
+            let c = ctx.state.cards.first, l = ctx.state.look
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Tile(card: c, look: l, size: 44) }
-                DynamicIslandExpandedRegion(.trailing) {
-                    Text(c.right).font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(.white).padding(.top, 12)
-                }
                 DynamicIslandExpandedRegion(.center) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(c.title).font(.system(size: 15, weight: .bold)).lineLimit(1)
-                        Text(c.status).font(.system(size: 13, design: .monospaced)).foregroundStyle(shade(c, l))
-                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    Text(c?.headline ?? "Watching for sales").font(.system(size: 15, weight: .bold)).lineLimit(3).minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 10) { Bars(card: c, look: l); Buttons(card: c, look: l) }
+                    if let c { VStack(spacing: 9) { Detail(card: c, more: ctx.state.cards.count - 1, look: l); Buttons(card: c, look: l) } }
                 }
             } compactLeading: {
-                Image("icon-" + l.icon).resizable().frame(width: 22, height: 22).clipShape(RoundedRectangle(cornerRadius: 6))
+                Badge(look: l, size: 22)
             } compactTrailing: {
-                Text(short(c)).font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(shade(c, l))
+                if let c {
+                    Text(c.kind == "offer" ? "Offer" : c.count > 1 ? "Sold \(c.count)" : "Sold").font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(shade(c, l))
+                } else {
+                    Circle().fill(Color(hex: l.ok)).frame(width: 7, height: 7)
+                }
             } minimal: {
-                Image("icon-" + l.icon).resizable().frame(width: 22, height: 22).clipShape(RoundedRectangle(cornerRadius: 6))
+                Badge(look: l, size: 22)
             }
             .widgetURL(link(c))
             .keylineTint(Color(hex: l.ac))
@@ -43,25 +44,19 @@ struct ReupLiveActivity: Widget {
     }
 }
 
-private func link(_ c: Card) -> URL? {
+private func link(_ c: Card?) -> URL? {
     var u = URLComponents()
     u.scheme = "reup"
     u.host = "open"
-    u.queryItems = [URLQueryItem(name: "k", value: c.id)]
+    u.queryItems = [URLQueryItem(name: "k", value: c?.id ?? ""), URLQueryItem(name: "t", value: c.map { $0.kind == "offer" ? "msg" : $0.act == "repost" ? "make" : "" } ?? "")]
     return u.url
 }
 
-private func short(_ c: Card) -> String {
-    c.kind == "offer" ? c.status.replacingOccurrences(of: "Offer ", with: "") : c.status == "Running low" ? "Low" : c.status == "Complete" ? "Done" : "Sold"
-}
+private func shade(_ c: Card, _ l: Look) -> Color { Color(hex: c.kind == "offer" ? l.of : l.ok) }
 
-private func shade(_ c: Card, _ l: Look) -> Color {
-    switch c.kind {
-    case "offer": return Color(hex: l.of)
-    case "low": return Color(hex: l.warn)
-    case "live", "xsold": return Color(hex: l.ok)
-    default: return Color(hex: l.ac)
-    }
+struct Badge: View {
+    var look: Look, size: CGFloat
+    var body: some View { Image("icon-" + look.icon).resizable().frame(width: size, height: size).clipShape(RoundedRectangle(cornerRadius: size * 0.26)) }
 }
 
 /// The same soft grid as the app, with its own strength.
@@ -80,44 +75,43 @@ struct GridLines: View {
 }
 
 struct Tile: View {
-    var card: Card, look: Look, size: CGFloat
+    var card: Card?, look: Look, size: CGFloat
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.29)
-            .fill(Color(hex: look.bg))
-            .overlay(RoundedRectangle(cornerRadius: size * 0.29).fill(Color(hex: look.ac).opacity(0.18)))
-            .overlay(Image("art-" + card.art).resizable().renderingMode(.template).foregroundStyle(Color(hex: look.ac)).padding(size * 0.24))
-            .frame(width: size, height: size)
-            .overlay(alignment: .bottomTrailing) {
-                Image("icon-" + look.icon).resizable()
-                    .frame(width: size * 0.46, height: size * 0.46)
-                    .clipShape(RoundedRectangle(cornerRadius: size * 0.12))
-                    .overlay(RoundedRectangle(cornerRadius: size * 0.12).stroke(Color(hex: look.bg), lineWidth: 2))
-                    .offset(x: 5, y: 5)
-            }
+        if let card {
+            RoundedRectangle(cornerRadius: size * 0.29)
+                .fill(Color(hex: look.bg))
+                .overlay(RoundedRectangle(cornerRadius: size * 0.29).fill(Color(hex: look.ac).opacity(0.18)))
+                .overlay(Image("art-" + card.art).resizable().renderingMode(.template).foregroundStyle(Color(hex: look.ac)).padding(size * 0.24))
+                .frame(width: size, height: size)
+                .overlay(alignment: .bottomTrailing) {
+                    Badge(look: look, size: size * 0.44).padding(2).background(RoundedRectangle(cornerRadius: size * 0.14).fill(Color(hex: look.bg))).offset(x: 5, y: 5)
+                }
+                .overlay(alignment: .topLeading) {
+                    if card.count > 1 {
+                        Text("\(card.count)").font(.system(size: 12, weight: .heavy, design: .monospaced)).foregroundStyle(Color(hex: look.on))
+                            .frame(minWidth: 20, minHeight: 20).background(Capsule().fill(Color(hex: look.btn))).offset(x: -6, y: -6)
+                    }
+                }
+        } else { Badge(look: look, size: size) }
     }
 }
 
-struct Bars: View {
-    var card: Card, look: Look
+struct Detail: View {
+    var card: Card, more: Int, look: Look
     var body: some View {
-        if card.pct >= 0 {
-            GeometryReader { g in
-                Capsule().fill(Color(hex: look.ink).opacity(0.18))
-                Capsule().fill(shade(card, look)).frame(width: max(6, g.size.width * CGFloat(card.pct) / 100))
-            }.frame(height: 6)
-        } else {
-            HStack(spacing: 4) {
-                ForEach(0..<max(1, min(card.seg, 12)), id: \.self) { i in
-                    Capsule().fill(fill(i)).frame(height: 6)
-                }
+        VStack(spacing: 6) {
+            if card.pct >= 0 {
+                GeometryReader { g in
+                    Capsule().fill(Color(hex: look.ink).opacity(0.18))
+                    Capsule().fill(shade(card, look)).frame(width: max(6, g.size.width * CGFloat(card.pct) / 100))
+                }.frame(height: 5)
             }
+            HStack {
+                Text(card.left).foregroundStyle(Color(hex: look.mute)).lineLimit(1)
+                Spacer(minLength: 8)
+                Text(more > 0 ? "\(card.right) +\(more) more" : card.right).fontWeight(.bold).foregroundStyle(Color(hex: look.ink)).lineLimit(1).layoutPriority(1)
+            }.font(.system(size: 13, design: .monospaced))
         }
-    }
-    private func fill(_ i: Int) -> Color {
-        if card.kind == "low" { return i < card.on ? Color(hex: look.warn) : Color(hex: look.ink).opacity(0.18) }
-        if i < card.on { return Color(hex: look.ok) }
-        if card.now == 1 && i == card.on { return Color(hex: look.ac) }
-        return Color(hex: look.ink).opacity(0.18)
     }
 }
 
@@ -125,11 +119,11 @@ struct Buttons: View {
     var card: Card, look: Look
     var body: some View {
         HStack(spacing: 8) {
-            if card.kind == "sold" {
+            if card.act == "repost" {
                 big("Mark reposted", "repost", main: true)
                 big("Later", "later", main: false)
-            } else if card.kind == "offer" {
-                big("Handled", "done", main: false)
+            } else {
+                big(card.kind == "offer" ? "Handled" : "Nice", "done", main: false)
             }
         }
     }
@@ -137,35 +131,40 @@ struct Buttons: View {
         Button(intent: ReupButtonIntent(act: act, key: card.id)) {
             Text(t).font(.system(size: 14, weight: main ? .bold : .medium, design: .monospaced))
                 .foregroundStyle(Color(hex: main ? look.on : look.ink))
-                .frame(maxWidth: .infinity, minHeight: 36)
+                .frame(maxWidth: .infinity, minHeight: 34)
                 .background(RoundedRectangle(cornerRadius: 12).fill(main ? Color(hex: look.btn) : Color(hex: look.ink).opacity(0.12)))
         }.buttonStyle(.plain)
     }
 }
 
-struct LockCard: View {
-    var card: Card, look: Look
+struct Idle: View {
+    var look: Look
     var body: some View {
-        VStack(spacing: 11) {
+        HStack(spacing: 10) {
+            Badge(look: look, size: 26)
+            Text("Watching for sales and offers").font(.system(size: 14, design: .monospaced)).foregroundStyle(Color(hex: look.mute))
+            Spacer(minLength: 0)
+            Circle().fill(Color(hex: look.ok)).frame(width: 7, height: 7)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 11)
+        .background(GridLines(look: look))
+    }
+}
+
+struct LockCard: View {
+    var card: Card, more: Int, look: Look
+    var body: some View {
+        VStack(spacing: 10) {
             HStack(alignment: .center, spacing: 14) {
-                Tile(card: card, look: look, size: 48)
-                VStack(alignment: .leading, spacing: 7) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(card.title).font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: look.ink)).lineLimit(1)
-                        Spacer(minLength: 8)
-                        Text(card.status).font(.system(size: 14, design: .monospaced)).foregroundStyle(shade(card, look)).lineLimit(1).layoutPriority(1)
-                    }
-                    Bars(card: card, look: look)
-                    HStack {
-                        Text(card.left).foregroundStyle(Color(hex: look.mute)).lineLimit(1)
-                        Spacer(minLength: 8)
-                        Text(card.right).fontWeight(.bold).foregroundStyle(Color(hex: look.ink)).lineLimit(1).layoutPriority(1)
-                    }.font(.system(size: 13, design: .monospaced))
+                Tile(card: card, look: look, size: 46)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(card.headline).font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: look.ink)).lineLimit(2).minimumScaleFactor(0.85)
+                    Detail(card: card, more: more, look: look)
                 }
             }
-            if card.kind == "sold" || card.kind == "offer" { Buttons(card: card, look: look) }
+            Buttons(card: card, look: look)
         }
-        .padding(.horizontal, 16).padding(.vertical, 14)
+        .padding(.horizontal, 16).padding(.vertical, 13)
         .background(GridLines(look: look))
     }
 }

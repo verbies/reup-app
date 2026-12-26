@@ -13,7 +13,7 @@ xcodebuild test -project Reup.xcodeproj -scheme Reup -destination "id=$D" -deriv
 for n in 1 3; do xcrun simctl io "$D" screenshot --display=$n "out/shots/display$n.png" > /dev/null 2>&1; done
 grep -E "error:|Test Case|live activity|^icon" out/test.log | head -40
 xcrun xcresulttool export attachments --path out/t.xcresult --output-path out/shots > /dev/null; rm -rf out/t.xcresult
-echo "Commands the app sent to the mailbox:"; sed 's/LOGIN.*/LOGIN/' out/imap.log | sort | uniq -c
+echo "What the app sent to the mailbox:"; cut -c10- out/imap.log | sed -E "s/FETCH [0-9,]+/FETCH n/;s/UID [0-9]+:/UID n:/" | sort | uniq -c; echo "Around each new email (seconds):"; grep -A6 "ARRIVED" out/imap.log
 python3 - <<'P'
 import json,os
 p='out/shots/manifest.json'

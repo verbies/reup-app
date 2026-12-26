@@ -3,8 +3,8 @@ import Network
 import Security
 import SwiftUI
 
-/// Read-only mailbox access. The only commands ever sent are LOGIN, EXAMINE (opens the inbox read only),
-/// UID SEARCH, UID FETCH with BODY.PEEK (does not mark as read) and LOGOUT.
+/// Read-only mailbox access. The only commands ever sent are LOGIN, CAPABILITY, EXAMINE (opens the inbox read only),
+/// UID SEARCH, UID FETCH with BODY.PEEK (does not mark as read), IDLE and NOOP (both just wait for news).
 enum Mailbox {
     struct Account: Codable { var user: String; var host: String; var port: UInt16 = 993; var pass = "" }
     struct Mail { var uid: String; var raw: String; var old: Bool }
@@ -44,6 +44,34 @@ enum Mailbox {
         for k in ["mailValidity", "mailLast", "mailChecked"] { d.removeObject(forKey: k) }
     }
 
+    /// True once a message has been handled, so two checks at the same time can't alert twice.
+    static func seen(_ m: Mail, _ validity: String) -> Bool {
+        guard !m.old, d.string(forKey: "mailValidity") == validity, let n = Int(m.uid.split(separator: "-").last ?? "") else { return false }
+        return n <= d.integer(forKey: "mailLast")
+    }
+
+    struct Row { var uid: Int; var head: String; var read: Bool }
+
+    /// One page of the inbox, newest first.
+    static func list(_ a: Account, _ q: String, before: Int?) async throws -> (rows: [Row], more: Bool) {
+        let c = IMAP(a)
+        defer { c.close() }
+        try await c.start()
+        var find = "ALL"
+        if !q.isEmpty { let x = try c.quote(q); find = (q.allSatisfy(\.isASCII) ? "" : "CHARSET UTF-8 ") + "OR OR FROM \(x) SUBJECT \(x) BODY \(x)" }
+        let ids = try await c.search(find).sorted(by: >).filter { before == nil || $0 < before! }
+        let page = Array(ids.prefix(40))
+        return (page.isEmpty ? [] : try await c.heads(page), ids.count > page.count)
+    }
+
+    static func open(_ a: Account, _ uid: Int) async throws -> String {
+        let c = IMAP(a)
+        defer { c.close() }
+        try await c.start()
+        guard let m = try await c.message(uid) else { throw Problem(text: "That email is no longer in the inbox") }
+        return m
+    }
+
     static func remember(_ r: Result) {
         d.set(r.validity, forKey: "mailValidity")
         d.set(r.last, forKey: "mailLast")
@@ -59,6 +87,10 @@ enum Mailbox {
         let c = IMAP(a)
         defer { c.close() }
         let box = try await c.start()
+        return try await fetch(c, box)
+    }
+
+    static func fetch(_ c: IMAP, _ box: (validity: String, next: Int)) async throws -> Result {
         let known = d.string(forKey: "mailValidity") == box.validity ? d.integer(forKey: "mailLast") : -1
         var ids = try await c.search(known < 0 ? "FROM \"depop\"" : "UID \(known + 1):* FROM \"depop\"").sorted()
         // First connection: show the latest few in the log, but don't replay old sales.
@@ -70,12 +102,14 @@ enum Mailbox {
     }
 }
 
-private final class IMAP {
+final class IMAP: @unchecked Sendable {
     private let a: Mailbox.Account
     private let conn: NWConnection
     private var buf = Data()
     private var n = 0
     private var guardTask: Task<Void, Never>?
+    /// Set when the server mentions a new email, even in the middle of another command.
+    private var news = false
 
     init(_ a: Mailbox.Account) {
         self.a = a
@@ -105,8 +139,57 @@ private final class IMAP {
         return (num("UIDVALIDITY"), Int(num("UIDNEXT")) ?? 0)
     }
 
+    /// Keeps the line open after login. Ordinary checks are cut off after 25 seconds instead.
+    func stayOpen() {
+        guardTask?.cancel()
+        conn.viabilityUpdateHandler = { [conn] ok in if !ok { conn.cancel() } }
+    }
+
+    func canIdle() async throws -> Bool { try await run("CAPABILITY").contains { $0.text.uppercased().contains(" IDLE") } }
+
+    func noop() async throws -> Bool { _ = try await run("NOOP"); return news }
+
+    private static func isNew(_ t: String) -> Bool { t.range(of: "^\\* [0-9]+ EXISTS", options: [.regularExpression, .caseInsensitive]) != nil }
+
+    /// Waits until the server says a new email arrived (true) or the time is up (false).
+    func idle(_ seconds: Double) async throws -> Bool {
+        if news { return true }
+        n += 1
+        let tag = "R\(n)", end = Once()
+        conn.send(content: Data("\(tag) IDLE\r\n".utf8), completion: .contentProcessed { _ in })
+        let c = conn
+        let stop: @Sendable () -> Void = { if end.first() { c.send(content: Data("DONE\r\n".utf8), completion: .contentProcessed { _ in }) } }
+        let clock = Task {
+            try await Task.sleep(nanoseconds: UInt64(seconds * 1e9))
+            stop()
+            // No answer means the line is dead.
+            try await Task.sleep(nanoseconds: 15_000_000_000)
+            c.cancel()
+        }
+        defer { clock.cancel() }
+        var new = false
+        while true {
+            let l = try await line()
+            if Self.isNew(l.text) { new = true; stop() }
+            if l.text.hasPrefix(tag + " ") {
+                if l.text.uppercased().hasPrefix(tag + " OK") { return new }
+                throw Refused(text: l.text)
+            }
+            if l.text.uppercased().hasPrefix("* BYE") { throw Mailbox.Problem(text: "The mail server closed the connection") }
+        }
+    }
+
+    func heads(_ ids: [Int]) async throws -> [Mailbox.Row] {
+        let r = try await run("UID FETCH \(ids.map(String.init).joined(separator: ",")) (UID FLAGS BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+        return r.compactMap { l in
+            guard let d = l.literal, let u = l.text.range(of: "UID [0-9]+", options: .regularExpression), let n = Int(l.text[u].dropFirst(4)) else { return nil }
+            return Mailbox.Row(uid: n, head: String(data: d, encoding: .isoLatin1) ?? "", read: l.text.contains("\\Seen"))
+        }.sorted { $0.uid > $1.uid }
+    }
+
     func search(_ q: String) async throws -> [Int] {
-        try await run("UID SEARCH \(q)").filter { $0.text.uppercased().hasPrefix("* SEARCH") }.flatMap { $0.text.split(separator: " ").compactMap { Int($0) } }
+        news = false
+        return try await run("UID SEARCH \(q)").filter { $0.text.uppercased().hasPrefix("* SEARCH") }.flatMap { $0.text.split(separator: " ").compactMap { Int($0) } }
     }
 
     func message(_ uid: Int) async throws -> String? {
@@ -117,7 +200,7 @@ private final class IMAP {
     private struct Refused: Error { var text: String }
     private struct Line { var text: String; var literal: Data? }
 
-    private func quote(_ s: String) throws -> String {
+    func quote(_ s: String) throws -> String {
         guard !s.contains(where: { $0.isNewline || $0 == "\0" }) else { throw Mailbox.Problem(text: "Remove line breaks from the email or password") }
         return "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
     }
@@ -148,7 +231,10 @@ private final class IMAP {
             let s = String(decoding: buf[buf.startIndex..<r.lowerBound], as: UTF8.self)
             buf.removeSubrange(buf.startIndex..<r.upperBound)
             text += s
-            guard s.hasSuffix("}"), let o = s.lastIndex(of: "{"), let size = Int(s[s.index(after: o)...].dropLast()), size >= 0, size < 5_000_000 else { return Line(text: text, literal: literal) }
+            guard s.hasSuffix("}"), let o = s.lastIndex(of: "{"), let size = Int(s[s.index(after: o)...].dropLast()), size >= 0, size < 5_000_000 else {
+                if Self.isNew(text) { news = true }
+                return Line(text: text, literal: literal)
+            }
             while buf.count < size { try await more() }
             literal = Data(buf.prefix(size))
             buf.removeFirst(size)
@@ -163,6 +249,12 @@ private final class IMAP {
         }
         buf.append(d)
     }
+}
+
+private final class Once: @unchecked Sendable {
+    private let lock = NSLock()
+    private var used = false
+    func first() -> Bool { lock.lock(); defer { lock.unlock() }; if used { return false }; used = true; return true }
 }
 
 /// Native form, so the password never passes through the web page.
@@ -209,7 +301,7 @@ struct MailSetup: View {
             do {
                 try await Mailbox.test(a)
                 try Mailbox.save(a)
-                await Engine.shared.checkMail()
+                Engine.shared.mailboxChanged()
                 dismiss()
             } catch { self.error = (error as? Mailbox.Problem)?.text ?? "Couldn't reach \(a.host). Check the server name." }
             busy = false
