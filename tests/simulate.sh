@@ -11,7 +11,7 @@ fi
 grep "$D" out/sims.txt; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" > /dev/null
 xcodebuild test -project Reup.xcodeproj -scheme Reup -destination "id=$D" -derivedDataPath simbuild -resultBundlePath out/t.xcresult CODE_SIGN_IDENTITY=- > out/test.log 2>&1; R=$?
 for n in 1 3; do xcrun simctl io "$D" screenshot --display=$n "out/shots/display$n.png" > /dev/null 2>&1; done
-grep -E "error:|Test Case|live activity|^icon" out/test.log | head -40
+grep -E "error:|Test Case|^SEE|live card|^icon" out/test.log | cut -c1-900 | head -40
 xcrun xcresulttool export attachments --path out/t.xcresult --output-path out/shots > /dev/null; rm -rf out/t.xcresult
 echo "What the app sent to the mailbox:"; cut -c10- out/imap.log | sed -E "s/FETCH [0-9,]+/FETCH n/;s/UID [0-9]+:/UID n:/" | sort | uniq -c; echo "Around each new email (seconds):"; grep -A6 "ARRIVED" out/imap.log
 python3 - <<'P'

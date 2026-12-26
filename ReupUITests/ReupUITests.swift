@@ -20,6 +20,13 @@ final class ReupUITests: XCTestCase {
         if e.waitForExistence(timeout: 10) { e.tap() } else { XCTFail("Can't find \(label)") }
     }
 
+    /// Prints what the Lock Screen or Home Screen shows, so the build log is proof on its own.
+    private func see(_ board: XCUIApplication, _ when: String) {
+        let hits = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'claude' OR label CONTAINS[c] 'repost' OR label CONTAINS[c] 'Handled' OR label CONTAINS[c] 'Watching' OR label CONTAINS[c] 'left'"))
+        let all = hits.allElementsBoundByIndex.prefix(14).map { "[\($0.elementType.rawValue)] \($0.label.replacingOccurrences(of: "\n", with: " / "))" }
+        print("SEE \(when): \(all.isEmpty ? "nothing" : all.joined(separator: " | "))")
+    }
+
     func testReup() throws {
         continueAfterFailure = true
         let app = XCUIApplication(), board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -41,6 +48,8 @@ final class ReupUITests: XCTestCase {
         press(app, "Settings")
         sleep(1)
         shot("4-settings")
+        let push = app.webViews.switches.matching(NSPredicate(format: "label BEGINSWITH 'Regular notification'")).firstMatch
+        if push.waitForExistence(timeout: 5) { push.tap() } else { XCTFail("No regular notification switch") }
         press(app, "Look")
         press(app, "Ocean")
         for a in [app, board] { let ok = a.alerts.buttons["OK"].firstMatch; if ok.waitForExistence(timeout: 4) { ok.tap() } }
@@ -52,19 +61,30 @@ final class ReupUITests: XCTestCase {
         // Longer than the half minute iPhone gives ordinary apps before putting them to sleep.
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sleep(50)
+        see(board, "locked, before the sale")
         deliver()
-        sleep(6)
+        sleep(4)
         shot("7-locked-sale")
-        XCUIDevice.shared.press(.home)
-        sleep(2)
-        shot("8-lock-screen")
+        see(board, "locked, 4 seconds after the sale")
         let b = board.buttons["Mark reposted"].firstMatch
+        if !b.exists {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            shot("8-lock-screen")
+            see(board, "after waking the screen")
+        }
         XCTAssertTrue(b.waitForExistence(timeout: 5), "No live card for the sale")
-        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and jeans to @claude")).firstMatch.exists, "Wrong wording")
-        if b.exists { b.tap(); sleep(3); shot("9-reposted") }
+        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and jeans to @claude for $60")).firstMatch.exists, "Wrong wording")
+        if b.exists {
+            b.tap()
+            sleep(4)
+            shot("9-reposted")
+            see(board, "after Mark reposted")
+        }
         deliver()
-        sleep(6)
+        sleep(4)
         shot("10-offer")
+        see(board, "4 seconds after the offer")
         XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "@claude offered $16")).firstMatch.exists, "No live card for the offer")
         app.activate()
         sleep(4)
