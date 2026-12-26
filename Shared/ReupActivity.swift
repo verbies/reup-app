@@ -15,6 +15,8 @@ struct Card: Codable, Hashable {
     var act: String
     /// When an offer leaves the card, in milliseconds. 0 means it stays.
     var exp: Double?
+    /// When it happened, in milliseconds. Newest goes first.
+    var ts: Double?
 }
 
 struct Look: Codable, Hashable {

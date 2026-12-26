@@ -1,18 +1,18 @@
 {
  "aps": {
-  "timestamp": 1798283607,
+  "timestamp": 1798324195,
   "event": "start",
   "content-state": {
    "cards": [
     {
      "id": "m77-5",
      "kind": "offer",
-     "headline": "@claude offered $16 for a necklace 👀",
+     "headline": "@claude offered $16 👀",
      "art": "chip",
      "count": 1,
-     "left": "Listed at $20",
-     "right": "20% off",
-     "pct": 80,
+     "left": "Tap to answer it in Depop",
+     "right": "",
+     "pct": -1,
      "act": "done",
      "exp": 0
     }
@@ -38,8 +38,8 @@
    "key": "m77-5"
   },
   "alert": {
-   "title": "@claude offered $16 for a necklace 👀",
-   "body": "Listed at $20, 20% off",
+   "title": "@claude offered $16 👀",
+   "body": "Tap to answer it in Depop",
    "sound": "default"
   },
   "relevance-score": 100

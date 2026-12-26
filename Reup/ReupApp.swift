@@ -68,7 +68,8 @@ struct CheckMailIntent: LiveActivityIntent {
 
 /// For a Shortcuts automation that runs when the Depop app shows a notification. iPhone runs it with Reup closed, locked or not,
 /// and lets it start a live card, so nothing has to stay awake and no push key is needed.
-struct DepopAlertIntent: LiveActivityIntent {
+/// iPhone normally stops this after 30 seconds. If Depop's email is later than that, it asks for more time.
+struct DepopAlertIntent: LiveActivityIntent, LongRunningIntent {
     static var title: LocalizedStringResource = "Show Depop alert"
     static var description = IntentDescription("Turns a notification from the Depop app into a Reup live notification. Use it in an automation that runs when Depop sends a notification.")
 
@@ -78,7 +79,17 @@ struct DepopAlertIntent: LiveActivityIntent {
     static var parameterSummary: some ParameterSummary { Summary("Show Depop alert \(\.$heading) \(\.$text)") }
 
     @MainActor func perform() async throws -> some IntentResult {
-        await Engine.shared.depopAlert(heading ?? "", text ?? "")
+        let e = Engine.shared, line = MailWait()
+        defer { line.close() }
+        let w = await e.depopAlert(heading ?? "", text ?? "")
+        if await e.waitForMail(w, line, seconds: 15) { return .result() }
+        let p = progress
+        try? await performBackgroundTask {
+            p.totalUnitCount = 300
+            p.localizedDescription = "Waiting for Depop's email"
+            _ = await e.waitForMail(w, line, seconds: 300) { p.completedUnitCount = Int64(min(299, $0 + 1)) }
+        }
+        await e.gaveUp(w)
         return .result()
     }
 }

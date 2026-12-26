@@ -124,7 +124,7 @@ function part(raw,d){
  const e=H('Content-Transfer-Encoding'),t=cs(/base64/i.test(e)?b64(body):/quoted/i.test(e)?qp(body):body,(/charset="?([^";\s]+)/i.exec(ct)||[])[1]);
  if(/html/i.test(ct))r.html+=t;else r.plain+=t+'\n';return r}
 function read(raw){const p=part(raw,0),from=mimeWord(p.H('From')),a=(/<([^>]+)>/.exec(from)||[,from])[1].trim().toLowerCase(),t=Date.parse(p.H('Date').replace(/\(.*?\)/g,''));
- const h=clean(html2(struck(p.html))),pl=clean(p.plain);return{from:a,name:clean(from.replace(/<[^>]*>/,'').replace(/"/g,''))||a,subject:clean(mimeWord(utf8(p.H('Subject')))),text:h.length>=pl.length||h.length>40?h:pl,ts:t||0}}
+ const h=clean(html2(struck(p.html))),pl=clean(p.plain);return{from:a,name:clean(from.replace(/<[^>]*>/,'').replace(/"/g,''))||a,subject:clean(mimeWord(utf8(p.H('Subject')))),text:h.length>=pl.length||h.length>40?h:pl,ts:t||0,rc:Date.parse(((/;([^;]*)$/.exec(p.H('Received'))||[])[1]||'').replace(/\(.*?\)/g,''))||0}}
 
 /* ---- what is this email? ---- */
 const MONEY=/(?:US|CA|AU)?[$£€]\s?(\d[\d,]*(?:\.\d{1,2})?)/,num=s=>+String(s).replace(/,/g,'');
@@ -153,7 +153,7 @@ function parse(m,items){
  const st=s+'\n'+T,by=nm((/(?:^|[\s(])@([\w.-]{2,30})\b/.exec(st)||[])[1])||nm((/\b([\w.-]{3,30}) (?:has |just )?(?:made|sent|bought|purchased|offered)\b/i.exec(st)||[])[1])||nm((/\b(?:buyer|bought by|sold to|purchased by|offer from)\s*:?\s+([\w.-]{3,30})/i.exec(st)||[])[1]);
  const said=+(/\b(\d{1,2}) items?\b/i.exec(st)||[])[1]||0,many=said>1||/\bbundle\b/i.test(st);
  // Titles sitting above a price.
- const skip=/^(hi|hey|hello|congrat|you|total|subtotal|shipping|postage|fee|view|see|open|accept|decline|counter|price|item price|size|qty|quantity|order|buyer|the depop|depop|item|offer|sold|condition|brand|colou?r|discount)\b/i,isT=l=>l&&words(l).length>1&&l.length<200&&!MONEY.test(l)&&!skip.test(l)&&!BAD.test(l)&&!/[.!?]$/.test(l)&&!SALE.test(l)&&!OFFER.test(l);
+ const skip=/^(hi|hey|hello|congrat|you|total|subtotal|shipping|postage|fee|view|see|open|accept|decline|counter|price|item price|size|qty|quantity|order|buyer|the depop|depop|item|offer|sold|condition|brand|colou?r|discount|thanks|thank you|cheers|love|regards|team depop)\b|team depop|depop team/i,isT=l=>l&&words(l).length>1&&l.length<200&&!MONEY.test(l)&&!skip.test(l)&&!BAD.test(l)&&!/[.!?]$/.test(l)&&!SALE.test(l)&&!OFFER.test(l);
  const rows=[];for(const p of P)if(!p.bad&&lone(L[p.n])){let b=null;for(let x=p.n-1;x>=Math.max(0,p.n-5);x--){if(P.some(q=>q.n==x&&!q.bad))break;if(isT(L[x])&&(!b||L[x].length>b.length))b=L[x]}
   const o=b?rows.find(r=>r.title==b):rows[rows.length-1];if(o)o.price=Math.min(o.price,p.v);else if(b)rows.push({title:b,price:p.v,n:p.n})}
  const qtyAt=n=>{for(const l of L.slice(n+1,n+7)){const m=/^(?:qty|quantity)\s*:?\s*(\d{1,2})$/i.exec(l)||/^x\s?(\d{1,2})$/i.exec(l);if(m)return Math.max(1,+m[1])}return 1};
@@ -163,8 +163,8 @@ function parse(m,items){
   let c=good(0,L.length);if(n>=0&&good(Math.max(0,n-6),n+8).length)c=good(Math.max(0,n-6),n+8);
   // A buyer never offers more than the price, so the lowest real price near the item is the offer.
   const amt=low([...lab,...(lab.length>1||!lab.length?c:c.filter(v=>v<=lab[0]))]),list=low(c.filter(v=>v>amt));
-  const t0=hit[0]?hit[0].name:rows[0]?rows[0].title:(/[“"]([^”"]{4,120})[”"]/.exec(st)||[])[1]||L.find(isT)||s;
-  return{kind,by,items:[{id:hit[0]?hit[0].id:0,title:t0.slice(0,120),price:list||(hit[0]&&hit[0].price>amt?hit[0].price:amt),amt,n:1}]}}
+  const t0=hit[0]?hit[0].name:rows[0]?rows[0].title:(/[“"]([^”"]{4,120})[”"]/.exec(st)||[])[1]||'Offer'+(by?' from @'+by:'');
+  return{kind,by,items:[{id:hit[0]?hit[0].id:0,title:t0.slice(0,120),price:list||(hit[0]&&hit[0].price>=amt?hit[0].price:0),amt,n:1}]}}
  const out=hit.map(i=>{const n=lineOf(i);return{id:i.id,title:i.name,price:(n>=0&&low(good(n,stop(n))))||i.price,amt:0,n:n>=0?qtyAt(n):1,at:n}});
  const mine=r=>hit.some(i=>norm(r.title).includes(key(i))||key(i).startsWith(norm(r.title).slice(0,24)));
  if(!hit.length||many)rows.filter(r=>!mine(r)).slice(0,hit.length?Math.max(0,(said||9)-hit.length):many?said||9:1).forEach(r=>out.push({id:0,title:r.title.slice(0,120),price:r.price,amt:0,n:qtyAt(L.indexOf(r.title)),at:r.n}));
@@ -189,18 +189,18 @@ function phrase(L){const m=new Map;L.forEach(x=>{const w=noun(x.title,x.art)||'?
  if(m.size==1){const[[w,n]]=m;return say(w,n)}
  const p=[...m].sort((a,b)=>PAIR.includes(b[0])-PAIR.includes(a[0])).map(([w,n])=>say(w,n,1));return'a bundle of '+p.slice(0,-1).join(', ')+' and '+p[p.length-1]}
 const gid=e=>e.uid?String(e.uid).replace(/-low$|\..*$/,''):e.g||e.id,cid=e=>(e.uid?'m':'e')+gid(e);
-const em=(S,k)=>{const x=S.em&&S.em[k];return x==null?(k=='offer'?'👀':'🤑'):x};
+const em=(S,k)=>{const x=S.em&&S.em[k];return x==null?{offer:'👀',msg:'💬',fb:'⭐'}[k]||'🤑':x};
 const cap=s=>s[0].toUpperCase()+s.slice(1),view=(S,E)=>E.map(e=>{const i=S.items.find(x=>x.id==e.item);return{e,i,title:i?i.match&&noun(i.match)?i.match:i.name:e.t||'',name:i?i.name:e.t||'',art:i?i.art:e.cat,n:e.n||1}});
 const total=V=>Math.round(V.reduce((a,x)=>a+(x.e.price||(x.i?x.i.price:0))*x.n,0)*100)/100;
 function headline(S,E){const V=view(S,E),e=E[0],to=e.by?' to @'+e.by:'',m=em(S,e.k=='offer'?'offer':'sold');
- return (e.k=='offer'?`${e.by?'@'+e.by:'Someone'} offered ${cash(e.amt)} for ${phrase(V)}`:`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
+ return (e.k=='offer'?(e.by?'@'+e.by:'Someone')+(e.amt?' offered '+cash(e.amt):' sent you an offer'):`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
 const isSale=e=>e.k=='sold'||e.k=='out',wants=(S,e,i)=>!S.on||(S.on[!i?'ext':isSale(e)?'sold':'offer']!==0);
 function card(S,E){const V=view(S,E),e=E[0],n=V.reduce((a,x)=>a+x.n,0),c={id:cid(e),kind:e.k=='offer'?'offer':'sale',headline:headline(S,E),art:V[0].art||'box',count:n,left:'',right:'',pct:-1,act:'done'};
- if(e.k=='offer'){const p=e.price||(V[0].i?V[0].i.price:e.amt),r=p?Math.max(0,Math.min(100,Math.round(e.amt/p*100))):100;c.pct=r;c.left='Listed at '+cash(p);c.right=r<100?(100-r)+'% off':'Full price';return c}
+ if(e.k=='offer'){if(!V[0].i)c.art='tag';c.left='Tap to answer it in Depop';return c}
  const sum=total(V),again=V.some(x=>x.i&&need(x.i)&&x.e.k=='sold'&&x.e.open);
  c.right=(n>1?n+' items, ':'')+cash(sum);if(again)c.act='repost';
  c.left=V.length>1?V.map(x=>x.name+(x.i?` (${x.i.qty} left)`:'')).join(', '):V[0].i?(V[0].i.qty?V[0].i.qty+' left'+(isLow(V[0].i)?', running low':'')+(again?'. Repost it':''):'That was the last one'):'Not on your list';return c}
-const note=(S,E)=>{const c=card(S,E);return{id:c.id,title:c.headline,body:c.kind=='offer'?`${c.left}, ${c.right.toLowerCase()}`:`${c.right}. ${c.left}`}};
+const note=(S,E)=>{const c=card(S,E);return{id:c.id,title:c.headline,body:c.kind=='offer'?c.left+(c.right?', '+c.right.toLowerCase():''):`${c.right}. ${c.left}`}};
 const OFFX=3e5,gone=(S,e)=>e.k=='offer'&&e.op&&(!S.on||S.on.offx!==0)?e.op+OFFX:0;
 /* What the live card shows, newest first. Sample rows and restocks never go there. */
 function cards(S,now){const g=new Map;now=now||Date.now();
@@ -223,19 +223,35 @@ function background(stJSON,pendJSON,mailsJSON,actsJSON){
  JSON.parse(actsJSON||'[]').forEach(a=>act(S,a));
  const events=[],notes=[],log=[];let last=Date.now();
  for(const m of JSON.parse(mailsJSON||'[]')){let r,p;try{r=read(m.raw);p=parse(r,S.items)}catch(x){r=r||{subject:'(could not read)',ts:0};p={kind:'skip',why:'Could not read'}}
-  log.push({uid:m.uid,s:r.subject.slice(0,120),ts:r.ts||m.now,r:p.kind,n:describe(p)});
+  log.push({uid:m.uid,rc:r.rc||0,s:r.subject.slice(0,120),ts:r.ts||m.now,r:p.kind,n:describe(p)});
   if(m.old||p.kind=='skip'||(S.seen||[]).includes(m.uid))continue;const E=[];
   p.items.forEach((x,n)=>{const i=S.items.find(y=>y.id==x.id),e={uid:m.uid+(n?'.'+n:''),k:p.kind=='sale'?'sold':'offer',item:i?i.id:0,t:x.title,cat:sort(x.title),price:x.price,amt:x.amt,n:x.n,by:p.by,ts:m.now||r.ts,told:1};events.push(e);for(const o of apply(S,e)){S.ev.push(o);if(o.k!='low')E.push(o)}});
   if(E.some(e=>wants(S,e,S.items.find(x=>x.id==e.item))))notes.push(note(S,E))}
  return JSON.stringify({events,notes,cards:cards(S),log,push:S.on.push!==0,la:S.on.la!==0})}
-/* A notification from the Depop app itself, handed over by a Shortcuts automation. It can beat the email, so its own words stand in until the email is read. */
-function notice(stJSON,title,body,now){let S;try{S=JSON.parse(stJSON)}catch(e){}S=S||{};S.on=S.on||{};
- const T=clean(String(title||'')).replace(/\n/g,' '),B=clean(String(body||'')).replace(/\n/g,' '),t=(T+' '+B).trim();
- const noise=/\b(liked|likes|follow(s|ed|ing)?|saved|bagged|message|review|feedback|shipped|delivered|refund|price drop|up to|your offer|you bought|you purchased)\b|\d% ?off/i.test(t)&&!SALE.test(t)&&!OFFER.test(t);
- const kind=noise?'':OFFER.test(t)||/\boffer/i.test(t)?'offer':SALE.test(t)||/\b(sold|sale|bought|purchased)\b/i.test(t)?'sale':'';
- const r={kind,wait:!noise};if(!kind||S.on.la===0)return JSON.stringify(r);
- const m=em(S,kind=='offer'?'offer':'sold'),h=(!B||/^depop$/i.test(B)?T:B).slice(0,110);
- r.card={id:'mdepop'+(now||Date.now()),kind,headline:h+(m&&!h.includes(m)?' '+m:''),art:'box',count:1,left:!T||T==h||/^depop$/i.test(T)?'From the Depop app':T.slice(0,60),right:'',pct:-1,act:'done',exp:0};
+/* A notification from the Depop app itself, handed over by a Shortcuts automation. For sales and offers it beats the email, so it stands in until the email is read.
+   Only the emoji from Settings is ever shown, never Depop's own. */
+const bare=t=>clean(String(t||'').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u20E3]/gu,'')).replace(/\n/g,' ').replace(/\s+([.,!?])/g,'$1').trim();
+function notice(stJSON,title,body,now){let S;try{S=JSON.parse(stJSON)}catch(e){}S=S||{};S.on=S.on||{};now=now||Date.now();
+ let T=bare(title),B=bare(body);if(T==B)B='';if(/^depop$/i.test(T)){T=B;B=''}
+ const t=(T+' '+B).trim(),name=/^@?([\w.-]{3,30})$/.exec(T),solo=name&&!/^(sale|sold|depop|new|hey|offers?|reminder|news|trending|update|boost\w*|messages?|feedback)$/i.test(name[1])?name[1]:'';
+ const did=/^(has |have )?(just )?(sent|made|offered|bought|purchased|liked|saved|started|followed|left|gave)\b/i.test(B),ask=/\b(leave|how was|rate your|remind|don(’|')?t forget)\b/i.test(t);
+ const isFb=!ask&&/\b(left|gave|received|new|got|have)\b.{0,40}\b(feedback|review|rating)\b|\b[1-5][ -]?stars?\b/i,isMsg=/\bnew messages?\b|\bmessaged you\b|\bsent (you )?a (new )?message\b|\bmessage from\b|\breplied\b/i;
+ let kind='';
+ if(solo&&B&&!did)kind='msg';
+ else if(OFFER.test(t)||/\boffer(ed|s)?\b/i.test(t)&&!/your offer|\d% ?off/i.test(t))kind='offer';
+ else if(isMsg.test(t))kind='msg';
+ else if(isFb&&isFb.test(t))kind='fb';
+ else if(SALE.test(t)||/\b(sold|bought|purchased)\b/i.test(t)&&!/\byou (just )?(bought|purchased)\b/i.test(t))kind='sale';
+ const noise=!kind&&(ask||/\b(liked|likes|follow(s|ed|ing)?|saved|bagged|shipped|delivered|refund|price drop|up to|your offer|you bought|you purchased|feedback|review)\b|\d% ?off/i.test(t));
+ const by=(/(?:^|\s)@([\w.-]{2,30})/.exec(t)||[])[1]||solo||(/^([\w.-]{3,30}) (?:has |just )*(?:sent|made|offered|bought|purchased|left|gave|messaged|replied)\b/i.exec(T)||[])[1]||(/\bfrom:? ([\w.-]{3,30})$/i.exec(T)||[])[1]||'';
+ const who=/^(you|your|someone|depop|a|the)$/i.test(by)?'':by.replace(/[.-]+$/,''),r={kind,by:who,mail:kind=='sale'||kind=='offer'||!kind&&!noise};
+ const on=k=>S.on[k]!==0;if(!kind||!on('la')||(kind=='msg'?!on('msg'):kind=='fb'?!on('fb'):!on(kind=='offer'?'offer':'sold')&&!on('ext')))return JSON.stringify(r);
+ const c=r.card={id:'mdepop'+now,kind,headline:'',art:kind=='offer'?'tag':'box',count:1,left:'',right:'',pct:-1,act:'done',exp:0,ts:now},$=MONEY.exec(t);
+ if(kind=='offer'){c.headline=$?`${who?'@'+who:'Someone'} offered ${cash(num($[1]))}`:who?`@${who} sent you an offer`:'You got a new offer';c.left='Getting the amount'}
+ else if(kind=='sale'){const q=SALE.test(T)||/sold|bought|purchased/i.test(T)?T:B;c.headline=q.replace(/[!.]+$/,'').slice(0,110);c.left='Getting the item and price'}
+ else if(kind=='msg'){c.headline=who?`New message from @${who}`:'New Depop message';c.left=(isMsg.test(B)?'':B.replace(who?new RegExp('^@?'+who.replace(/[.-]/g,'\\$&')+'\\s*:\\s*','i'):/^$/,'')).slice(0,160)||'Tap to read it in Depop'}
+ else{c.headline=who?`@${who} left you feedback`:'You got new feedback';const st=/\b([1-5])[ -]?stars?\b/i.exec(t);c.right=st?st[1]+(st[1]=='1'?' star':' stars'):'';c.left=(isFb.test(B)&&B.length<60?'':B).slice(0,160)||'Tap to see it in Depop'}
+ const m=em(S,{sale:'sold'}[kind]||kind);if(m)c.headline+=' '+m;
  return JSON.stringify(r)}
-const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?`offer ${cash(x.amt)} of ${cash(x.price)}`:cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;
+const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?'offer '+cash(x.amt)+(x.price?' of '+cash(x.price):''):cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;
 return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,gone,cid,apply,act,background,notice}})();

@@ -103,6 +103,41 @@ enum Mailbox {
     }
 }
 
+/// One line to the mailbox, held open while an email is on its way. Logging in again for every look costs seconds each time.
+@MainActor final class MailWait {
+    private var line: IMAP?
+    private var box = (validity: "", next: 0)
+    private var idle = true
+
+    /// Looks for new mail, then waits up to this long for the server to say one arrived.
+    func step(_ a: Mailbox.Account, _ seconds: Double) async {
+        do {
+            if line == nil {
+                let c = IMAP(a)
+                line = c
+                box = try await c.start(limit: 10)
+                c.allow(600)
+                await Engine.shared.took(try await Mailbox.fetch(c, box))
+                idle = try await c.canIdle()
+                return
+            }
+            guard let c = line else { return }
+            if idle { _ = try await c.idle(seconds) } else { try await Task.sleep(for: .seconds(2)) }
+            // Looks even without a nudge, because some servers announce new mail late.
+            await Engine.shared.took(try await Mailbox.fetch(c, box))
+        } catch {
+            close()
+            Engine.shared.failed(error)
+            try? await Task.sleep(for: .seconds(1))
+        }
+    }
+
+    func close() {
+        line?.close()
+        line = nil
+    }
+}
+
 final class IMAP: @unchecked Sendable {
     private let a: Mailbox.Account
     private let conn: NWConnection
@@ -127,9 +162,9 @@ final class IMAP: @unchecked Sendable {
         conn.cancel()
     }
 
-    @discardableResult func start() async throws -> (validity: String, next: Int) {
+    @discardableResult func start(limit: Double = 25) async throws -> (validity: String, next: Int) {
         let c = conn
-        guardTask = Task { try? await Task.sleep(nanoseconds: 25_000_000_000); if !Task.isCancelled { c.cancel() } }
+        guardTask = Task { try? await Task.sleep(nanoseconds: UInt64(limit * 1e9)); if !Task.isCancelled { c.cancel() } }
         c.start(queue: .global(qos: .utility))
         guard try await line().text.hasPrefix("* OK") else { throw Mailbox.Problem(text: "That server isn't a mailbox server") }
         do { _ = try await run("LOGIN \(try quote(a.user)) \(try quote(a.pass))") } catch let e as Refused {

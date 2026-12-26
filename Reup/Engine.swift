@@ -50,7 +50,16 @@ import UserNotifications
         applyIcon()
         #if DEBUG
         if let j = ProcessInfo.processInfo.environment["REUP_TEST_PUSH"] { Cards.trial(j) }
-        if let j = ProcessInfo.processInfo.environment["REUP_TEST_NOTICE"] { Task { try? await Task.sleep(for: .seconds(14)); await depopAlert("Depop", j) } }
+        if let j = ProcessInfo.processInfo.environment["REUP_TEST_NOTICE"] { Task {
+            try? await Task.sleep(for: .seconds(14))
+            for one in j.components(separatedBy: "||") {
+                let p = one.components(separatedBy: "|"), w = MailWait()
+                let n = await depopAlert(p[0], p.last ?? "")
+                _ = await waitForMail(n, w, seconds: 45)
+                await gaveUp(n)
+                w.close()
+            }
+        } }
         #endif
         Task {
             await askForNotifications(onlyIfNew: true)
@@ -375,23 +384,14 @@ import UserNotifications
     }
 
     /// Live card first. The ordinary notification follows if it is switched on, or as a backup when no live card could be shown.
-    private func show(_ cards: [Card], _ look: Look, _ notes: [Note], push: Bool, on: Bool) async {
+    private func show(_ cards: [Card], _ look: Look, _ notes: [Note], push: Bool, on: Bool, quiet: Bool = false) async {
         // These already come by push.
         guard !Online.shared.on else { return }
         let alert = notes.last.map { ($0.title, $0.body) }
-        // The Depop app's own words may be up already.
-        if var c = stand, on {
-            if notes.isEmpty {
-                // Nothing new, so they stay. Once you open Reup they leave after 5 minutes, like offers do.
-                let now = Date().timeIntervalSince1970 * 1000
-                if (c.exp ?? 0) == 0, UIApplication.shared.applicationState == .active { c.exp = now + 300_000; stand = c }
-                if (c.exp ?? 0) == 0 || c.exp! > now { await Hub.set([c] + cards, look, keep: keepIdle); return }
-            }
-            stand = nil
-            // Its email was read: swap in the real details without a second sound.
-            if !notes.isEmpty, await Hub.set(cards, look, keep: keepIdle) { return }
-        }
-        let shown = await Hub.set(on ? cards : [], look, keep: on && keepIdle, alert: on ? alert : nil)
+        let all = on ? mixed(cards) : []
+        // Depop's own notification already made a sound for these. Swap in the real details without a second one.
+        if quiet, on, await Hub.set(all, look, keep: keepIdle) { return }
+        let shown = await Hub.set(all, look, keep: on && keepIdle, alert: on ? alert : nil)
         for n in notes where push || (on && !shown) {
             let c = cards.first { $0.id == n.id }
             post(n, c?.kind == "offer" ? "msg" : c?.act == "repost" ? "make" : "")
@@ -400,7 +400,12 @@ import UserNotifications
 
     /// A button on the Lock Screen card.
     func lockScreenButton(_ act: String, _ key: String) async {
-        if stand?.id == key { stand = nil }
+        if let i = stands.firstIndex(where: { $0.card.id == key }) {
+            // Its email may still come. Remember that this one is dealt with.
+            if stands[i].mail { stands[i].done = true } else { stands.remove(at: i) }
+            await Hub.remove(key, keep: keepIdle)
+            return
+        }
         await Hub.remove(key, keep: keepIdle)
         await Cards.end(key)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [key])
@@ -431,46 +436,108 @@ import UserNotifications
         }
     }
 
-    private var foundAt = Date.distantPast
-    /// The card with Depop's own words. It stays until its email is read, you open Reup, or you tap its button.
-    private var stand: Card? {
-        get { store.string(forKey: "stand").flatMap { decode($0) } }
-        set { store.set(newValue.flatMap { try? JSONEncoder().encode($0) }.map { String(decoding: $0, as: UTF8.self) }, forKey: "stand") }
+    // MARK: Depop's own notifications
+
+    /// A card made from a Depop notification. A sale or offer is swapped for the full version once its email is read.
+    /// Messages and feedback have no such email, so they stay until you deal with them or have opened Reup.
+    private struct Stand: Codable {
+        var card: Card
+        var by: String
+        var at: Double
+        var mail: Bool
+        var done = false
     }
+    private var stands: [Stand] {
+        get { store.string(forKey: "stands").flatMap { decode($0) } ?? [] }
+        set { store.set((try? JSONEncoder().encode(Array(newValue.suffix(12)))).map { String(decoding: $0, as: UTF8.self) }, forKey: "stands") }
+    }
+    /// Sales and offers just read from email, in case Depop's notification comes second.
+    private var recent: [(kind: String, by: String, at: Date)] = []
 
     private struct Notice: Decodable {
         var kind: String
-        var wait: Bool
+        var by: String
+        var mail: Bool
         var card: Card?
     }
+    struct Waiting { var id: String?; var mail: Bool; var since: Date }
 
-    /// The Depop app just showed a notification. Its email has the item and price but can lag, so show Depop's words now and the details when they land.
-    /// iPhone gives this about 30 seconds.
-    func depopAlert(_ title: String, _ body: String) async {
-        store.set(Date().timeIntervalSince1970 * 1000, forKey: "noticeAt")
-        let end = Date().addingTimeInterval(20)
-        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return }
+    private static func same(_ a: String, _ b: String) -> Bool { a.isEmpty || b.isEmpty || a.lowercased() == b.lowercased() }
+
+    /// Depop's cards and the email ones together, newest first.
+    private func mixed(_ cards: [Card]) -> [Card] {
+        let now = Date().timeIntervalSince1970 * 1000, front = UIApplication.shared.applicationState == .active
+        let clears = (saved["on"] as? [String: Any])?["offx"] as? Int ?? 1 != 0
+        var l = stands.filter { now - $0.at < 86_400_000 && ($0.card.exp ?? 0 == 0 || $0.card.exp! > now) }
+        // Once you have opened Reup they leave after 5 minutes, like offers do.
+        if front, clears { for i in l.indices where l[i].card.exp ?? 0 == 0 { l[i].card.exp = now + 300_000 } }
+        stands = l
+        return (l.filter { !$0.done }.map(\.card) + cards).sorted { ($0.ts ?? 0) > ($1.ts ?? 0) }
+    }
+
+    /// The Depop app just showed a notification. Its words go up at once; nothing waits for the mail server.
+    func depopAlert(_ title: String, _ body: String) async -> Waiting {
+        let t0 = Date()
+        store.set(t0.timeIntervalSince1970 * 1000, forKey: "noticeAt")
+        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return Waiting(id: nil, mail: true, since: t0) }
         js.evaluateScript(src)
-        guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("notice", withArguments: [savedState ?? "", title, body])?.toString(), let n: Notice = decode(out) else { return }
-        log.insert(["s": title.isEmpty && body.isEmpty ? "Depop notification (no text passed on)" : "\(title) \(body)", "r": n.kind.isEmpty ? "skip" : n.kind, "n": "Depop app notification"], at: 0)
-        reupLog.notice("depop alert kind=\(n.kind, privacy: .public) wait=\(n.wait)")
-        // The email can also win the race.
-        if Date().timeIntervalSince(foundAt) < 90 { return }
-        let start = foundAt
-        await checkMail()
-        guard foundAt == start, n.wait else { return }
-        if let c = n.card {
-            stand = c
-            if !(await Hub.add(c, currentLook)) {
-                stand = nil
-                post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" ? "msg" : "")
+        guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("notice", withArguments: [savedState ?? "", title, body])?.toString(), let n: Notice = decode(out) else { return Waiting(id: nil, mail: true, since: t0) }
+        log = Array(([["s": title.isEmpty && body.isEmpty ? "Depop notification (no text passed on)" : "\(title) \(body)", "r": n.kind.isEmpty ? "skip" : n.kind, "n": "Notification from the Depop app"]] + log).prefix(20))
+        reupLog.notice("depop alert kind=\(n.kind, privacy: .public) mail=\(n.mail)")
+        sendStatus()
+        // The email can win the race.
+        if n.mail, let i = recent.firstIndex(where: { $0.kind == n.kind && Self.same($0.by, n.by) && Date().timeIntervalSince($0.at) < 120 }) {
+            recent.remove(at: i)
+            return Waiting(id: nil, mail: false, since: t0)
+        }
+        guard var c = n.card else { return Waiting(id: nil, mail: n.mail && Mailbox.account != nil, since: t0) }
+        if n.mail, Mailbox.account == nil { c.left = "Tap to open Depop" }
+        stands.append(Stand(card: c, by: n.by, at: t0.timeIntervalSince1970 * 1000, mail: n.mail))
+        if !(await Hub.add(c, currentLook)) { post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" || c.kind == "msg" ? "msg" : "") }
+        reupLog.notice("depop alert shown after \(Date().timeIntervalSince(t0), format: .fixed(precision: 2)) s")
+        return Waiting(id: c.id, mail: n.mail && Mailbox.account != nil, since: t0)
+    }
+
+    private func open(_ w: Waiting) -> Bool { w.id.map { id in stands.contains { $0.card.id == id } } ?? w.mail }
+
+    /// Holds the mailbox open until the email behind a card is read. True when there is nothing left to wait for.
+    func waitForMail(_ w: Waiting, _ m: MailWait, seconds: Double, tick: ((Double) -> Void)? = nil) async -> Bool {
+        guard w.mail else { return true }
+        let start = Date()
+        while open(w), let a = Mailbox.account {
+            let gone = Date().timeIntervalSince(start)
+            // A notification Reup didn't recognise gets one good look, no more.
+            if gone >= seconds || w.id == nil && gone > 8 { return w.id == nil }
+            tick?(gone)
+            await m.step(a, min(5, max(1, seconds - gone)))
+        }
+        return true
+    }
+
+    /// The email still isn't here. The next check picks it up; until then don't promise more.
+    func gaveUp(_ w: Waiting) async {
+        guard let id = w.id, w.mail, let i = stands.firstIndex(where: { $0.card.id == id }), !stands[i].done else { return }
+        stands[i].card.left = "Tap to open Depop"
+        await Hub.change(stands[i].card)
+    }
+
+    /// Pairs emails with the Depop cards that announced them. Returns the ones you already dealt with, and whether all were announced.
+    private func settle(_ events: [[String: Any]]) -> (done: Set<String>, all: Bool, since: Double?) {
+        var done = Set<String>(), met = Set<String>(), all = !events.isEmpty, since: Double?
+        for e in events {
+            let mail = (e["uid"] as? String ?? "").components(separatedBy: ".")[0]
+            guard met.insert(mail).inserted else { continue }
+            let kind = e["k"] as? String == "offer" ? "offer" : "sale", by = e["by"] as? String ?? ""
+            if let i = stands.firstIndex(where: { $0.mail && $0.card.kind == kind && Self.same($0.by, by) }) {
+                if stands[i].done, kind == "offer" { done.insert("m" + mail) }
+                since = stands[i].at
+                stands.remove(at: i)
+            } else {
+                all = false
+                recent = recent.filter { Date().timeIntervalSince($0.at) < 120 } + [(kind, by, Date())]
             }
         }
-        while Mailbox.account != nil, foundAt == start, Date() < end {
-            try? await Task.sleep(for: .seconds(3))
-            await checkMail()
-        }
-        reupLog.notice("depop alert email=\(self.foundAt != start)")
+        return (done, all, since)
     }
 
     func failed(_ e: Error) { mailError = (e as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server" }
@@ -493,12 +560,21 @@ import UserNotifications
         }
         let events = o["events"] as? [[String: Any]] ?? []
         pending += events
-        if !events.isEmpty { foundAt = Date() }
-        log = Array(((o["log"] as? [[String: Any]] ?? []).reversed() + log).prefix(20))
+        let paired = settle(events)
+        var lines = o["log"] as? [[String: Any]] ?? []
+        // Shows where the time went: Depop sending it, the mail server taking it in, or Reup reading it.
+        if let t = paired.since, !lines.isEmpty {
+            let i = lines.count - 1, got = lines[i]["rc"] as? Double ?? 0
+            let there = got > 0 ? "Reached your inbox \(max(0, Int((got - t) / 1000))) s after Depop's notification, read \(max(0, Int((now - got) / 1000))) s later" : "Read \(Int((now - t) / 1000)) s after Depop's notification"
+            lines[i]["n"] = "\(lines[i]["n"] as? String ?? ""). \(there)"
+            reupLog.notice("email details after \((now - t) / 1000, format: .fixed(precision: 1)) s")
+        }
+        log = Array((lines.reversed() + log).prefix(20))
         Mailbox.remember(r)
         if !events.isEmpty, let f: Found = decode(out) {
-            if f.notes.isEmpty { stand = nil }
-            await show(f.cards, currentLook, f.notes, push: f.push, on: f.la)
+            for k in paired.done { acts.append(["act": "done", "key": k]) }
+            if !paired.done.isEmpty { store.set(acts, forKey: "acts") }
+            await show(f.cards.filter { !paired.done.contains($0.id) }, currentLook, f.notes.filter { !paired.done.contains($0.id) }, push: f.push, on: f.la, quiet: paired.all)
         }
         sendPending()
         sendStatus()

@@ -60,6 +60,14 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
         await set([c] + (current?.content.state.cards ?? []), look, keep: false, alert: (c.headline, c.left))
     }
 
+    /// Rewrites one card in place, silently.
+    static func change(_ c: Card) async {
+        guard let a = current, let i = a.content.state.cards.firstIndex(where: { $0.id == c.id }) else { return }
+        var s = a.content.state
+        s.cards[i] = c
+        await a.update(ActivityContent(state: s, staleDate: ends(s.cards), relevanceScore: 100))
+    }
+
     static func remove(_ key: String, keep: Bool) async {
         guard let a = current else { return }
         var s = a.content.state

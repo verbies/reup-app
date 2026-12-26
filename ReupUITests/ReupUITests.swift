@@ -37,7 +37,7 @@ final class ReupUITests: XCTestCase {
     /// Prints what the Lock Screen or Home Screen shows, so the build log is proof on its own.
     private func see(_ board: XCUIApplication, _ when: String) {
         // One snapshot of the whole screen, so nothing can vanish halfway through reading it.
-        let want = ["claude", "repost", "Handled", "Watching", "Sold", "Offer", "Later", "Live Activit"]
+        let want = ["claude", "kai", "Got it", "repost", "Handled", "Watching", "Sold", "Offer", "Later", "Live Activit"]
         let lines = board.debugDescription.components(separatedBy: "\n").filter { l in l.contains("label: '") && want.contains { l.contains($0) } }
         let all = lines.prefix(14).map { l in String(l.trimmingCharacters(in: .whitespaces).split(separator: ",").first ?? "") + " " + String(l[l.range(of: "label: '")!.lowerBound...]).prefix(110) }
         print("SEE \(when): \(all.isEmpty ? "nothing" : all.joined(separator: " | "))")
@@ -135,21 +135,31 @@ final class ReupUITests: XCTestCase {
         shot("12-push-card")
         see(board, "card made from the checker's push message")
         XCTAssertTrue(board.buttons["Handled"].firstMatch.exists, "The push message didn't become a card")
-        // The Depop app's own notification: its words first, the email's details once that lands.
+        // The Depop app's own notification: its words first, the amount once its email lands, then a message.
         app.terminate()
         app.launchEnvironment["REUP_TEST_PUSH"] = nil
-        app.launchEnvironment["REUP_TEST_NOTICE"] = "@claude just bought your hoodie"
+        app.launchEnvironment["REUP_TEST_NOTICE"] = "@claude has sent you an offer 🔥|You have 24 hours to accept, counter or decline. Tap to see more.||kai|is this still available?"
+        func has(_ t: String) -> Bool { board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t)).firstMatch.exists }
         app.launch()
         sleep(5)
         background(app, 14)
         pullDown(board)
         shot("13-depop-words")
         see(board, "after the Depop notification, before the email")
-        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "@claude just bought your hoodie")).firstMatch.exists, "Depop's words didn't become a card")
+        XCTAssertTrue(has("@claude sent you an offer"), "Depop's words didn't become a card")
+        XCTAssertFalse(has("🔥"), "Depop's emoji is showing")
+        // Longer than the old version ever waited.
+        sleep(12)
         deliver()
-        sleep(8)
+        sleep(4)
         shot("14-email-details")
-        see(board, "after the email")
-        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "to @claude for $30")).firstMatch.exists, "The email's details didn't replace Depop's words")
+        see(board, "4 seconds after the email")
+        XCTAssertTrue(has("New message from @kai"), "The message didn't become a card")
+        let done = board.buttons["Got it"].firstMatch
+        if done.exists { done.tap(); sleep(3) } else { XCTFail("No button on the message card") }
+        shot("15-offer-amount")
+        see(board, "after closing the message")
+        XCTAssertTrue(has("@claude offered $19"), "The amount didn't replace Depop's words")
+        XCTAssertFalse(has("Team Depop"), "The sign-off is showing")
     }
 }

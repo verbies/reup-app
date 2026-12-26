@@ -32,7 +32,7 @@ struct ReupHub: Widget {
                 Badge(look: l, size: 22)
             } compactTrailing: {
                 if let c {
-                    Text(c.kind == "offer" ? "Offer" : c.count > 1 ? "Sold \(c.count)" : "Sold").font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(shade(c, l))
+                    Text(short(c)).font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(shade(c, l))
                 } else {
                     Circle().fill(Color(hex: l.ok)).frame(width: 7, height: 7)
                 }
@@ -52,11 +52,13 @@ private func link(_ c: Card?) -> URL? {
     var u = URLComponents()
     u.scheme = "reup"
     u.host = "open"
-    u.queryItems = [URLQueryItem(name: "k", value: c?.id ?? ""), URLQueryItem(name: "t", value: c.map { $0.kind == "offer" ? "msg" : $0.act == "repost" ? "make" : "" } ?? "")]
+    u.queryItems = [URLQueryItem(name: "k", value: c?.id ?? ""), URLQueryItem(name: "t", value: c.map { $0.kind == "offer" || $0.kind == "msg" ? "msg" : $0.act == "repost" ? "make" : "" } ?? "")]
     return u.url
 }
 
-private func shade(_ c: Card, _ l: Look) -> Color { Color(hex: c.kind == "offer" ? l.of : l.ok) }
+private func shade(_ c: Card, _ l: Look) -> Color { Color(hex: ["offer": l.of, "msg": l.ac, "fb": l.warn][c.kind] ?? l.ok) }
+private func symbol(_ c: Card) -> String? { ["msg": "bubble.left.fill", "fb": "star.fill"][c.kind] }
+private func short(_ c: Card) -> String { ["offer": "Offer", "msg": "Message", "fb": "Feedback"][c.kind] ?? (c.count > 1 ? "Sold \(c.count)" : "Sold") }
 
 struct Badge: View {
     let look: Look
@@ -88,7 +90,13 @@ struct Tile: View {
             RoundedRectangle(cornerRadius: size * 0.29)
                 .fill(Color(hex: look.bg))
                 .overlay(RoundedRectangle(cornerRadius: size * 0.29).fill(Color(hex: look.ac).opacity(0.18)))
-                .overlay(Image("art-" + card.art).resizable().renderingMode(.template).foregroundStyle(Color(hex: look.ac)).padding(size * 0.24))
+                .overlay {
+                    if let s = symbol(card) {
+                        Image(systemName: s).font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(shade(card, look))
+                    } else {
+                        Image("art-" + card.art).resizable().renderingMode(.template).foregroundStyle(Color(hex: look.ac)).padding(size * 0.24)
+                    }
+                }
                 .frame(width: size, height: size)
                 .overlay(alignment: .bottomTrailing) {
                     Badge(look: look, size: size * 0.44).padding(2).background(RoundedRectangle(cornerRadius: size * 0.14).fill(Color(hex: look.bg))).offset(x: 5, y: 5)
@@ -116,7 +124,7 @@ struct Detail: View {
                 }.frame(height: 5)
             }
             HStack {
-                Text(card.left).foregroundStyle(Color(hex: look.mute)).lineLimit(1)
+                Text(card.left).foregroundStyle(Color(hex: look.mute)).lineLimit(card.kind == "msg" || card.kind == "fb" ? 2 : 1)
                 Spacer(minLength: 8)
                 Text(more > 0 ? "\(card.right) +\(more) more" : card.right).fontWeight(.bold).foregroundStyle(Color(hex: look.ink)).lineLimit(1).layoutPriority(1)
             }.font(.system(size: 13, design: .monospaced))
@@ -133,7 +141,7 @@ struct Buttons: View {
                 big("Mark reposted", "repost", main: true)
                 big("Later", "later", main: false)
             } else {
-                big(card.kind == "offer" ? "Handled" : "Nice", "done", main: false)
+                big(card.kind == "offer" ? "Handled" : card.kind == "msg" ? "Got it" : "Nice", "done", main: false)
             }
         }
     }

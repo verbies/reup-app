@@ -26,7 +26,7 @@ try{
  let[,s]=await post('/sync');A.equal(s.events.length,3);A.equal(s.on,true);
  // the app catches up: nothing is sent twice
  const ev=s.events.map((e,n)=>({...e,id:300+n,open:1})),seen=ev.map(e=>e.uid);calls.length=0;await post('/state',{state:st({ev,seen}),tokens:{alert:TA,start:TS}});await zz(400);A.equal(calls.length,0);[,s]=await post('/sync');A.equal(s.events.length,0);
- calls.length=0;await raw('deliver');await until(()=>live().length);a=live()[0].b;A.match(a.aps['content-state'].cards[0].headline,/@claude offered \$16 for a necklace/);A.equal(a.aps['content-state'].cards[0].pct,80);fs.writeFileSync('tests/push-start.json',JSON.stringify(a,null,1)+'\n');
+ calls.length=0;await raw('deliver');await until(()=>live().length);a=live()[0].b;A.match(a.aps['content-state'].cards[0].headline,/@claude offered \$16 /);A.equal(a.aps['content-state'].cards[0].pct,-1);fs.writeFileSync('tests/push-start.json',JSON.stringify(a,null,1)+'\n');
  // same mailbox can move to a reinstalled app; nobody else can
  A.equal((await post('/pair',{...acct,user:'x@y.z'},'z'.repeat(40)))[0],403);const N='n'.repeat(40);calls.length=0;A.equal((await post('/pair',{...acct,state:st({ev,seen})},N))[0],200);A.equal((await post('/sync'))[0],401);await zz(300);A.equal(live().length,0,'old cards are not sent again');
  // live card refused: a regular notification steps in

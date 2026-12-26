@@ -19,12 +19,12 @@ for(const w of ['<s>$60.00</s> <b>$45.00</b>','<span style="text-decoration:line
  r=run([html('You sold an item','<p>Baggy carpenter jeans 32x30</p><p>'+w+'</p>')]);ok([r.events[0].price,r.events[0].t],[45,'Baggy carpenter jeans 32x30'],w);
  r=run([html('You have a new offer','<p>@claude sent you an offer</p><p>Baggy carpenter jeans 32x30</p><p>'+w+'</p><p>Offer price</p><p>$36.00</p><p>+ $7.00 shipping</p>')]);ok([r.events[0].amt,r.events[0].price],[36,45],w);
  r=run([html('New offer received','<p>Someone made an offer on your item</p><p>Baggy carpenter jeans 32x30</p><p>'+w+'</p><p>$36.00</p>')]);ok(r.events[0].amt,36,w)}
-ok(r.notes[0].title,'Someone offered $36 for a pair of jeans 👀');
+ok(r.notes[0].title,'Someone offered $36 👀');
 r=run([u8('From: no-reply@depop.com\nSubject: You sold an item\nContent-Type: text/html; charset=utf-8\n\n<html><head><style>.old{color:#999;text-decoration:line-through}</style></head><body><p>Baggy carpenter jeans 32x30</p><p><span class="old">$60</span><span>$45</span></p></body></html>')]);ok(r.events[0].price,45);
 r=run([html('You sold an item','<p>Baggy carpenter jeans 32x30</p><p>Item price $60.00</p><p>Discount -$15.00</p><p>Total $45.00</p>')]);ok(r.events[0].price,45);
 // listed item sold below its saved price
 r=run([html('You sold an item','<p>7mm cuban bracelet stainless</p><p><s>$12.00</s></p><p>$9.60</p>')]);ok(r.events[0].price,9.6);
-r=run([html('You have a new offer','<p>@sam.k sent you an offer of $9.00</p><p>7mm cuban bracelet stainl…</p><p>Listed price $12.00</p>')]);ok([r.events[0].item,r.events[0].amt,r.events[0].by,r.cards[0].right],[4,9,'sam.k','25% off']);ok(r.notes[0].title,'@sam.k offered $9 for a bracelet 👀');
+r=run([html('You have a new offer','<p>@sam.k sent you an offer of $9.00</p><p>7mm cuban bracelet stainl…</p><p>Listed price $12.00</p>')]);ok([r.events[0].item,r.events[0].amt,r.events[0].by,r.cards[0].right],[4,9,'sam.k','']);ok(r.notes[0].title,'@sam.k offered $9 👀');
 r=run([html('You made a sale!','<div>Double row studded belt black emo</div><div>$28.00</div>')]);ok([r.events.length,r.events[0].item,r.cards[0].left,r.cards[0].act],[1,2,'That was the last one','done']);
 for(const s of ['Your order is on its way','Reset your password','Your offer was accepted','Don’t forget to ship your sold item','Price drop on items you liked','Your item was delivered'])ok(run([html(s,'<p>Hi there, thing you sold $5</p>')]).events.length,0,s);
 ok(run([html('You sold an item','<p>x</p>','Depop <a@depop.com.evil.io>')]).events.length,0);
@@ -40,8 +40,15 @@ const pr=JSON.parse(S());pr.on.price=1;r=run([html('You sold an item','<p>@claud
 r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>$45.50</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bundle of gloves and jeans to @claude for $60.50 🤑');
 {const T=JSON.parse(S()),t=Date.now();T.ev=[{uid:'5-1',k:'offer',item:4,price:12,amt:9,by:'x',open:1,ts:t-36e5}];ok(R.cards(T,t).length,1,'unopened offers stay');T.ev[0].op=t-299e3;ok(R.cards(T,t).length,1);ok(R.cards(T,t)[0].exp,T.ev[0].op+3e5);T.ev[0].op=t-301e3;ok(R.cards(T,t).length,0);T.on.offx=0;ok(R.cards(T,t).length,1);T.ev[0].k='sold';T.ev[0].item=0;T.on.offx=1;ok(R.cards(T,t).length,1,'sales stay')}
 {const T=JSON.parse(S());T.seen=['9-1'];ok(run([one],JSON.stringify(T)).events.length,0,'already seen')}
-{const n=(t,b)=>JSON.parse(R.notice(S(),t,b,1));
-let x=n('Depop','@claude sent you an offer of $16');ok(x.kind,'offer');ok(x.card.headline,'@claude sent you an offer of $16 👀');ok(x.card.left,'From the Depop app');
-x=n('You made a sale!','@claude bought White waffle long sleeve');ok(x.kind,'sale');ok(x.card.left,'You made a sale!');
-ok(n('Depop','claude liked your item').wait,false);ok(n('Depop','claude liked your item').card,undefined);ok(n('Big sale','Up to 50% off today').kind,'');ok(n('','').wait,true);ok(n('','').card,undefined)}
+{const n=(t,b,o)=>JSON.parse(R.notice(JSON.stringify({...JSON.parse(S()),em:{sold:'💸',offer:'💰'},...o}),t,b,1));
+let x=n('@dezmin_orr17 has sent you an offer 🔥','You have 24 hours to accept, counter or decline. Tap to see more.');ok(x.kind,'offer');ok(x.by,'dezmin_orr17');ok(x.mail,true);ok(x.card.headline,'@dezmin_orr17 sent you an offer 💰');
+ok(n('Depop','@claude sent you an offer of $16').card.headline,'@claude offered $16 💰');
+x=n('You made a sale! 🎉🔥','@claude bought White waffle long sleeve');ok(x.kind,'sale');ok(x.card.headline,'You made a sale 💸');ok(x.by,'claude');
+x=n('claude','hey is this still available? would you take an offer 😭');ok(x.kind,'msg');ok(x.mail,false);ok(x.card.headline,'New message from @claude 💬');ok(x.card.left,'hey is this still available? would you take an offer');
+x=n('New message from @claude','claude: hi!');ok(x.kind,'msg');ok(x.card.left,'hi!');ok(n('@claude sent you a message 💬','').card.headline,'New message from @claude 💬');
+x=n('@claude left you feedback ⭐️','5 stars. Great seller, fast shipping');ok(x.kind,'fb');ok(x.card.headline,'@claude left you feedback ⭐');ok(x.card.right,'5 stars');ok(n('You received new feedback','').kind,'fb');
+ok(n('Leave feedback for @claude','How was your order?').card,undefined);ok(n('claude','liked your item').card,undefined);ok(n('claude','sent you an offer').kind,'offer');
+ok(n('Big sale','Up to 50% off today').kind,'');ok(n('','').mail,true);ok(n('','').card,undefined);ok(n('claude','hi',{on:{msg:0}}).card,undefined);ok(n('@claude left you feedback','',{on:{fb:0}}).card,undefined)}
+{const m=html('You have a new offer','<p>Hi verb,</p><p>@claude has sent you an offer</p><p>$19.00</p><p>You have 24 hours to accept, counter or decline.</p><p>Thanks,</p><p>Team Depop</p>'),q=run([m]);
+ok(q.cards[0].headline.startsWith('@claude offered $19'),true);ok(/Team|Thanks| for /.test(q.cards[0].headline),false);ok(q.cards[0].pct,-1);ok(q.events[0].t,'Offer from @claude')}
 console.log('core ok');
