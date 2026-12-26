@@ -15,10 +15,15 @@ import Foundation
         restart()
     }
 
-    func restart() {
+    func stop() {
         task?.cancel()
         line?.close()
+        task = nil
         connected = false
+    }
+
+    func restart() {
+        stop()
         guard Mailbox.account != nil else { task = nil; return }
         task = Task { await run() }
     }

@@ -118,7 +118,7 @@ private final class Weak: NSObject, WKScriptMessageHandler {
 /// The page's files. Starts from the copy inside the app and picks up newer deploys of the site.
 enum Pages {
     static let site = URL(string: "https://verbies.github.io/reup-app/")!
-    static let nativeLevel = 2
+    static let nativeLevel = 3
     static let dir: URL = {
         let d = Engine.folder.appendingPathComponent("www", isDirectory: true)
         let stamp = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") + (Bundle.main.bundlePath)

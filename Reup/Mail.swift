@@ -53,12 +53,13 @@ enum Mailbox {
     struct Row { var uid: Int; var head: String; var read: Bool }
 
     /// One page of the inbox, newest first.
-    static func list(_ a: Account, _ q: String, before: Int?) async throws -> (rows: [Row], more: Bool) {
+    static func list(_ a: Account, _ q: String, inside: Bool, before: Int?) async throws -> (rows: [Row], more: Bool) {
         let c = IMAP(a)
         defer { c.close() }
         try await c.start()
+        if inside { c.allow(120) }
         var find = "ALL"
-        if !q.isEmpty { let x = try c.quote(q); find = (q.allSatisfy(\.isASCII) ? "" : "CHARSET UTF-8 ") + "OR OR FROM \(x) SUBJECT \(x) BODY \(x)" }
+        if !q.isEmpty { let x = try c.quote(q); find = (q.allSatisfy(\.isASCII) ? "" : "CHARSET UTF-8 ") + (inside ? "BODY \(x)" : "OR FROM \(x) SUBJECT \(x)") }
         let ids = try await c.search(find).sorted(by: >).filter { before == nil || $0 < before! }
         let page = Array(ids.prefix(40))
         return (page.isEmpty ? [] : try await c.heads(page), ids.count > page.count)
@@ -137,6 +138,13 @@ final class IMAP: @unchecked Sendable {
         let r = try await run("EXAMINE INBOX").map(\.text).joined(separator: "\n")
         func num(_ k: String) -> String { r.range(of: "\(k) ").map { String(r[$0.upperBound...].prefix { $0.isNumber }) } ?? "" }
         return (num("UIDVALIDITY"), Int(num("UIDNEXT")) ?? 0)
+    }
+
+    /// Gives a slow command more time than the usual 25 seconds.
+    func allow(_ seconds: Double) {
+        guardTask?.cancel()
+        let c = conn
+        guardTask = Task { try? await Task.sleep(nanoseconds: UInt64(seconds * 1e9)); if !Task.isCancelled { c.cancel() } }
     }
 
     /// Keeps the line open after login. Ordinary checks are cut off after 25 seconds instead.

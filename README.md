@@ -17,3 +17,7 @@ Personal restock and repost tracker for Depop, for iPhone (made for iPhone Duo).
 | `tests/` | Email tests and a fake mailbox for the simulator test |
 
 Mail access uses only `LOGIN`, `CAPABILITY`, `EXAMINE`, `UID SEARCH`, `UID FETCH BODY.PEEK`, `IDLE` and `NOOP`, so it can't change the mailbox. The password is kept in the iPhone's Keychain.
+
+## Online checker
+`server/checker.js` runs on Cloudflare (one Durable Object). It keeps a read-only line open to the mailbox, reads Depop emails with the same `core.js`, and sends live cards through PushWard. Build: `tools/build_server.sh`. Test: `WRANGLER=... node tests/server.test.mjs`.
+The app pairs with it once; it stores the login only in that Cloudflare account, and turning online alerts off deletes it.

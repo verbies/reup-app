@@ -104,10 +104,11 @@ function card(S,E){const V=view(S,E),e=E[0],n=V.reduce((a,x)=>a+x.n,0),c={id:cid
  c.right=(n>1?n+' items, ':'')+cash(sum);if(again)c.act='repost';
  c.left=V.length>1?V.map(x=>x.name+(x.i?` (${x.i.qty} left)`:'')).join(', '):V[0].i?(V[0].i.qty?V[0].i.qty+' left'+(isLow(V[0].i)?', running low':'')+(again?'. Repost it':''):'That was the last one'):'Not on your list';return c}
 const note=(S,E)=>{const c=card(S,E);return{id:c.id,title:c.headline,body:c.kind=='offer'?`${c.left}, ${c.right.toLowerCase()}`:`${c.right}. ${c.left}`}};
+const OFFX=3e5,gone=(S,e)=>e.k=='offer'&&e.op&&(!S.on||S.on.offx!==0)?e.op+OFFX:0;
 /* What the live card shows, newest first. Sample rows and restocks never go there. */
 function cards(S,now){const g=new Map;now=now||Date.now();
  for(const e of S.ev){if(e.loc||!(e.uid||e.id>105)||!(isSale(e)||e.k=='offer')||now-e.ts>864e5)continue;const k=cid(e);g.has(k)?g.get(k).push(e):g.set(k,[e])}
- return[...g.values()].filter(E=>E.some(e=>{const i=S.items.find(x=>x.id==e.item);return e.open&&wants(S,e,i)&&(e.k=='sold'&&i?need(i):true)})).sort((a,b)=>b[0].ts-a[0].ts).slice(0,4).map(E=>card(S,E))}
+ return[...g.values()].filter(E=>E.some(e=>{const i=S.items.find(x=>x.id==e.item);const x=gone(S,e);return e.open&&!(x&&now>=x)&&wants(S,e,i)&&(e.k=='sold'&&i?need(i):true)})).sort((a,b)=>b[0].ts-a[0].ts).slice(0,4).map(E=>({...card(S,E),ts:E[0].ts,exp:gone(S,E[0])}))}
 
 /* Applies one event to the items, exactly once. Returns the events to store. */
 function apply(S,e){const i=S.items.find(x=>x.id==e.item),n=e.n||1,out=[];
@@ -131,5 +132,5 @@ function background(stJSON,pendJSON,mailsJSON,actsJSON){
   if(E.some(e=>wants(S,e,S.items.find(x=>x.id==e.item))))notes.push(note(S,E))}
  return JSON.stringify({events,notes,cards:cards(S),log,push:S.on.push!==0,la:S.on.la!==0})}
 const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?`offer ${cash(x.amt)} of ${cash(x.price)}`:cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;
-return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,cid,apply,act,background}})();
+return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,gone,cid,apply,act,background}})();
 if(typeof module!='undefined')module.exports=Reup;

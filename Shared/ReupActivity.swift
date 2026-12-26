@@ -13,6 +13,8 @@ struct Card: Codable, Hashable {
     var right: String
     var pct: Int
     var act: String
+    /// When an offer leaves the card, in milliseconds. 0 means it stays.
+    var exp: Double?
 }
 
 struct Look: Codable, Hashable {

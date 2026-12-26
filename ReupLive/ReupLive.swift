@@ -10,14 +10,15 @@ struct ReupLiveBundle: WidgetBundle {
 struct ReupHub: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: HubAttributes.self) { ctx in
+            let cards = current(ctx.state.cards, ctx.isStale)
             Group {
-                if let c = ctx.state.cards.first { LockCard(card: c, more: ctx.state.cards.count - 1, look: ctx.state.look) } else { Idle(look: ctx.state.look) }
+                if let c = cards.first { LockCard(card: c, more: cards.count - 1, look: ctx.state.look) } else { Idle(look: ctx.state.look) }
             }
             .activityBackgroundTint(Color(hex: ctx.state.look.bg).opacity(ctx.state.look.glass ? 0.6 : 1))
             .activitySystemActionForegroundColor(Color(hex: ctx.state.look.ink))
-            .widgetURL(link(ctx.state.cards.first))
+            .widgetURL(link(cards.first))
         } dynamicIsland: { ctx in
-            let c = ctx.state.cards.first, l = ctx.state.look
+            let cards = current(ctx.state.cards, ctx.isStale), c = cards.first, l = ctx.state.look
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Tile(card: c, look: l, size: 44) }
                 DynamicIslandExpandedRegion(.center) {
@@ -25,7 +26,7 @@ struct ReupHub: Widget {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if let c { VStack(spacing: 9) { Detail(card: c, more: ctx.state.cards.count - 1, look: l); Buttons(card: c, look: l) } }
+                    if let c { VStack(spacing: 9) { Detail(card: c, more: cards.count - 1, look: l); Buttons(card: c, look: l) } }
                 }
             } compactLeading: {
                 Badge(look: l, size: 22)
@@ -43,6 +44,9 @@ struct ReupHub: Widget {
         }
     }
 }
+
+/// iPhone redraws the card by itself when an offer's time is up, even if Reup is asleep.
+private func current(_ c: [Card], _ stale: Bool) -> [Card] { stale ? c.filter { ($0.exp ?? 0) == 0 } : c }
 
 private func link(_ c: Card?) -> URL? {
     var u = URLComponents()

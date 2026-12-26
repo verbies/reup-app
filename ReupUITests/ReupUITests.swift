@@ -61,7 +61,9 @@ final class ReupUITests: XCTestCase {
         app.activate()
         sleep(5)
         press(app, "Home")
-        press(app, "Turn on instant alerts")
+        press(app, "Settings")
+        let wake = app.webViews.switches.matching(NSPredicate(format: "label BEGINSWITH 'Keep Reup awake'")).firstMatch
+        if wake.waitForExistence(timeout: 5) { wake.tap() } else { XCTFail("No awake switch") }
         let loc = board.buttons["Allow While Using App"]
         if loc.waitForExistence(timeout: 10) { shot("1-location"); loc.tap() } else { XCTFail("No location question") }
         sleep(3)
@@ -69,6 +71,17 @@ final class ReupUITests: XCTestCase {
         press(app, "Inbox")
         sleep(3)
         shot("3-inbox")
+        app.webViews.searchFields.firstMatch.tap()
+        app.typeText("trending")
+        sleep(3)
+        shot("3b-search")
+        app.typeText("\n")
+        press(app, "Home")
+        press(app, "Turn on online alerts")
+        sleep(2)
+        shot("3c-online-setup")
+        app.buttons["Cancel"].firstMatch.tap()
+        sleep(1)
         press(app, "Settings")
         sleep(1)
         shot("4-settings")

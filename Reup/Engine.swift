@@ -15,6 +15,7 @@ import UserNotifications
     }()
 
     @Published var showMailSetup = false
+    @Published var showOnline = false
     weak var web: WebController?
     private(set) var mailError: String?
     private var busy = false
@@ -47,9 +48,12 @@ import UserNotifications
         applyIcon()
         Task {
             await askForNotifications(onlyIfNew: true)
-            await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil)
+            if !Online.shared.on { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle) }
             sendStatus()
+            await catchUp()
+            web?.tell(["t": "front", "on": true])
         }
+        checkStep()
         Awake.shared.resume()
         Watcher.shared.start()
         if Date().timeIntervalSince(lastUpdateCheck) > 300 {
@@ -60,11 +64,24 @@ import UserNotifications
 
     func wentAway() {
         launched = .distantPast
-        scheduleRefresh()
+        web?.tell(["t": "front", "on": false])
+        if Online.shared.on {
+            // The checker takes over. Give it the latest list, then let iPhone put Reup to sleep.
+            Watcher.shared.stop()
+            let bg = UIApplication.shared.beginBackgroundTask()
+            Online.shared.send(savedState, now: true)
+            Task {
+                await Online.shared.flush()
+                UIApplication.shared.endBackgroundTask(bg)
+            }
+        } else {
+            Task { await Hub.leave(keep: keepIdle) }
+            scheduleRefresh()
+        }
     }
 
     func scheduleRefresh() {
-        guard Mailbox.account != nil else { return }
+        guard Mailbox.account != nil, !Online.shared.on else { return }
         let r = BGAppRefreshTaskRequest(identifier: Engine.refreshID)
         r.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
         try? BGTaskScheduler.shared.submit(r)
@@ -75,13 +92,47 @@ import UserNotifications
         log = []
         sendStatus()
         Watcher.shared.restart()
-        Task { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil) }
+        if !Online.shared.on { Task { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle) } }
+    }
+
+    /// Online alerts were just switched on or off.
+    func onlineChanged() async {
+        if Online.shared.on {
+            Awake.shared.set(false)
+            await Hub.set([], currentLook, keep: false)
+        } else {
+            await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle)
+        }
+        sendStatus()
+    }
+
+    /// Brings in what the checker found and which buttons you pressed while Reup was closed.
+    private func catchUp() async {
+        guard Online.shared.on else { return }
+        let r = await Online.shared.sync()
+        let have = Set(pending.compactMap { $0["uid"] as? String })
+        pending += r.events.filter { !have.contains($0["uid"] as? String ?? "") }
+        sendPending()
+        acts += r.acts
+        sendActs()
+        sendStatus()
+    }
+
+    private func sendActs() {
+        guard !acts.isEmpty else { return }
+        if web?.tell(["t": "acts", "acts": acts]) == true {
+            Online.shared.handled(acts)
+            acts = []
+            store.removeObject(forKey: "acts")
+        } else { store.set(acts, forKey: "acts") }
     }
 
     // MARK: saved settings
 
     private var saved: [String: Any] { savedState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] } ?? [:] }
     private var liveOn: Bool { (saved["on"] as? [String: Any])?["la"] as? Int ?? 1 != 0 }
+    /// Whether the quiet "Watching" card stays up between sales.
+    private var keepIdle: Bool { Mailbox.account != nil && (saved["on"] as? [String: Any])?["idle"] as? Int ?? 1 != 0 }
     private var currentLook: Look { saved["look"].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Look.self, from: $0) } ?? Look() }
 
     // MARK: page messages
@@ -94,20 +145,29 @@ import UserNotifications
         case "ready":
             sendStatus()
             sendPending()
-            if !acts.isEmpty, web?.tell(["t": "acts", "acts": acts]) == true { acts = []; store.removeObject(forKey: "acts") }
+            sendActs()
+            web?.tell(["t": "front", "on": UIApplication.shared.applicationState == .active])
             if let k = openLater { openLater = nil; openCard(k, "") }
         case "state":
             if !str("s").isEmpty { try? str("s").write(to: file("state.json"), atomically: true, encoding: .utf8) }
+            if pending.isEmpty { Online.shared.send(str("s")) }
         case "ack":
             let done = Set(b["uids"] as? [String] ?? [])
             pending = pending.filter { !done.contains($0["uid"] as? String ?? "") }
+            if pending.isEmpty { Online.shared.send(savedState) }
         case "live":
             // Wait until the page has taken in everything found in the background.
-            guard pending.isEmpty, acts.isEmpty else { return }
+            guard pending.isEmpty, acts.isEmpty, !Online.shared.on else { return }
             let note: Note? = decode(str("alert")), push = b["push"] as? Bool ?? true, on = b["on"] as? Bool ?? true
             Task { await show(decode(str("cards")) ?? [], decode(str("look")) ?? Look(), note.map { [$0] } ?? [], push: push, on: on) }
         case "test":
             let cards: [Card] = decode(str("cards")) ?? [], look: Look = decode(str("look")) ?? Look(), note: Note? = decode(str("alert")), push = b["push"] as? Bool ?? true, on = b["on"] as? Bool ?? true
+            if Online.shared.on {
+                func obj(_ s: String) -> Any { (try? JSONSerialization.jsonObject(with: Data(s.utf8))) ?? [String: Any]() }
+                let c = (obj(str("cards")) as? [Any])?.first ?? [String: Any](), n = obj(str("alert"))
+                Task { if let e = await Online.shared.test(card: c, note: n, on: on, push: push) { web?.tell(["t": "say", "s": e]) } }
+                return
+            }
             let bg = UIApplication.shared.beginBackgroundTask()
             Task {
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
@@ -121,7 +181,13 @@ import UserNotifications
             icon = str("name")
             applyIcon()
         case "mailSetup": showMailSetup = true
+        case "online": showOnline = true
+        case "onlineOff":
+            Task {
+                do { try await Online.shared.off(); await onlineChanged() } catch { web?.tell(["t": "say", "s": "Couldn't reach the checker, so it's still on. Try again."]) }
+            }
         case "mailOff":
+            if Online.shared.on { web?.tell(["t": "say", "s": "Turn off online alerts first"]); return }
             Mailbox.forget()
             Awake.shared.set(false)
             mailboxChanged()
@@ -131,7 +197,7 @@ import UserNotifications
         case "copy": UIPasteboard.general.string = str("s")
         case "export": web?.saveFile(str("name"), str("s"))
         case "import": web?.pickFile()
-        case "go": go(str("k"))
+        case "go": go(str("k"), test: b["test"] as? Bool ?? false)
         default: break
         }
     }
@@ -139,7 +205,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "auto": store.bool(forKey: "autoWorks"), "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -159,12 +225,17 @@ import UserNotifications
     }
 
     /// Straight into the Depop app. iPhone only accepts these links if the app is installed, so Safari never opens.
-    func go(_ k: String) {
+    func go(_ k: String, test: Bool = false) {
         let l = (saved["links"] as? [String: Any])?[k] as? [String: Any] ?? [:]
         let name = (l["s"] as? String ?? "").trimmingCharacters(in: .whitespaces)
         var cut = URLComponents(string: "shortcuts://run-shortcut")!
         cut.queryItems = [URLQueryItem(name: "name", value: name)]
-        if l["m"] as? String == "cut", !name.isEmpty, let c = cut.url { UIApplication.shared.open(c); return }
+        if l["m"] as? String == "cut" {
+            // iPhone always shows the Shortcuts app when another app starts a shortcut. An automation doesn't:
+            // Reup notes what to open, steps aside, and the "Reup is closed" automation runs the shortcut unseen.
+            if test || store.bool(forKey: "autoWorks") { stepAside(k); return }
+            if !name.isEmpty, let c = cut.url { UIApplication.shared.open(c); return }
+        }
         let home = k == "make" ? "https://www.depop.com/products/create/" : "https://www.depop.com/messages/"
         var u = URL(string: home)!
         if let x = URL(string: (l["u"] as? String ?? "").trimmingCharacters(in: .whitespaces)), x.scheme == "https", let h = x.host, h == "depop.com" || h.hasSuffix(".depop.com") { u = x }
@@ -175,6 +246,31 @@ import UserNotifications
             if await UIApplication.shared.open(URL(string: "depop://")!) { return }
             web?.tell(["t": "nolink"])
         }
+    }
+
+    private func stepAside(_ k: String) {
+        store.set(k == "make" ? "post" : "offer", forKey: "step")
+        store.set(Date().timeIntervalSince1970, forKey: "stepAt")
+        Task {
+            for _ in 0..<20 where UIApplication.shared.applicationState != .active { try? await Task.sleep(nanoseconds: 100_000_000) }
+            UIApplication.shared.perform(Selector(("suspend")))
+        }
+    }
+
+    /// Asked by the automation. Leaving Reup yourself gives "nothing", so the automation stops there.
+    func takeStep() -> String {
+        guard let s = store.string(forKey: "step"), Date().timeIntervalSince1970 - store.double(forKey: "stepAt") < 12 else { return "nothing" }
+        store.removeObject(forKey: "step")
+        store.set(true, forKey: "autoWorks")
+        return s
+    }
+
+    /// Back in Reup with the note still there: the automation isn't set up, so use the old way next time.
+    private func checkStep() {
+        guard store.string(forKey: "step") != nil, Date().timeIntervalSince1970 - store.double(forKey: "stepAt") > 1.5 else { return }
+        store.removeObject(forKey: "step")
+        store.set(false, forKey: "autoWorks")
+        web?.tell(["t": "say", "s": "The automation didn't run. Check the steps in Settings > Links."])
     }
 
     func open(_ u: URL) {
@@ -191,16 +287,29 @@ import UserNotifications
 
     // MARK: inbox
 
+    private var finding: Task<Void, Never>?
+
+    /// Senders and subjects answer in a moment. Looking inside every email can take a while, so that follows as a second answer.
     private func inbox(_ q: String, _ before: Int?) {
         guard let a = Mailbox.account else { return }
-        Task {
-            var m: [String: Any] = ["t": "inbox", "q": q, "add": before != nil]
+        finding?.cancel()
+        finding = Task {
+            var m: [String: Any] = ["t": "inbox", "q": q, "add": before != nil, "deep": !q.isEmpty]
+            func rows(_ r: [Mailbox.Row]) -> [[String: Any]] { r.map { ["uid": $0.uid, "head": $0.head, "read": $0.read] } }
             do {
-                let r = try await Mailbox.list(a, q, before: before)
-                m["rows"] = r.rows.map { ["uid": $0.uid, "head": $0.head, "read": $0.read] as [String: Any] }
+                let r = try await Mailbox.list(a, q, inside: false, before: before)
+                m["rows"] = rows(r.rows)
                 m["more"] = r.more
-            } catch { m["err"] = (error as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server" }
+            } catch {
+                m["err"] = (error as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server"
+                m["deep"] = false
+            }
+            if Task.isCancelled { return }
             web?.tell(m)
+            guard !q.isEmpty, m["err"] == nil else { return }
+            let r = try? await Mailbox.list(a, q, inside: true, before: before)
+            if Task.isCancelled { return }
+            web?.tell(["t": "inbox", "q": q, "add": true, "deep": false, "part": r == nil, "rows": rows(r?.rows ?? []), "more": m["more"] ?? false])
         }
     }
 
@@ -248,8 +357,10 @@ import UserNotifications
 
     /// Live card first. The ordinary notification follows if it is switched on, or as a backup when no live card could be shown.
     private func show(_ cards: [Card], _ look: Look, _ notes: [Note], push: Bool, on: Bool) async {
+        // The online checker already sends these.
+        guard !Online.shared.on else { return }
         let alert = notes.last.map { ($0.title, $0.body) }
-        let shown = await Hub.set(on ? cards : [], look, keep: on && Mailbox.account != nil, alert: on ? alert : nil)
+        let shown = await Hub.set(on ? cards : [], look, keep: on && keepIdle, alert: on ? alert : nil)
         for n in notes where push || (on && !shown) {
             let c = cards.first { $0.id == n.id }
             post(n, c?.kind == "offer" ? "msg" : c?.act == "repost" ? "make" : "")
@@ -258,7 +369,7 @@ import UserNotifications
 
     /// A button on the Lock Screen card.
     func lockScreenButton(_ act: String, _ key: String) async {
-        await Hub.remove(key)
+        await Hub.remove(key, keep: keepIdle)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [key])
         let a = ["act": act, "key": key]
         // The page may be gone or not have seen this sale yet, so hand it over after any waiting mail.

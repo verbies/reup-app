@@ -16,6 +16,7 @@ struct ReupApp: App {
                 .background(Color("LaunchBackground").ignoresSafeArea())
                 .preferredColorScheme(.dark)
                 .sheet(isPresented: $engine.showMailSetup) { MailSetup() }
+                .sheet(isPresented: $engine.showOnline) { OnlineSetup() }
                 .onOpenURL { engine.open($0) }
         }
         .onChange(of: phase) { _, p in
@@ -56,6 +57,15 @@ struct CheckMailIntent: LiveActivityIntent {
         if let e = Engine.shared.mailError { return .result(dialog: "\(e)") }
         return .result(dialog: n == 0 ? "Nothing new" : "\(n) new")
     }
+}
+
+/// For the "Reup is closed" automation: says which shortcut to run, without showing anything.
+struct NextStepIntent: AppIntent {
+    static var title: LocalizedStringResource = "Get what to open"
+    static var description = IntentDescription("Gives \"offer\", \"post\" or \"nothing\". Use it in an automation that runs when Reup is closed.")
+    static var openAppWhenRun = false
+
+    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> { .result(value: Engine.shared.takeStep()) }
 }
 
 struct ReupShortcuts: AppShortcutsProvider {

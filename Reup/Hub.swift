@@ -9,6 +9,8 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
     private typealias A = Activity<HubAttributes>
     private static var current: A? { A.activities.first { $0.activityState == .active || $0.activityState == .stale } }
 
+    private static func ends(_ c: [Card]) -> Date? { c.compactMap { ($0.exp ?? 0) > 0 ? $0.exp : nil }.min().map { Date(timeIntervalSince1970: $0 / 1000) } }
+
     /// Returns true when the card is really up.
     @discardableResult static func set(_ cards: [Card], _ look: Look, keep: Bool, alert: (String, String)? = nil) async -> Bool {
         let allowed = ActivityAuthorizationInfo().areActivitiesEnabled, was = current == nil ? "none" : "up"
@@ -19,7 +21,7 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
             return true
         }
         let s = HubAttributes.ContentState(cards: Array(cards.prefix(4)), look: look)
-        let c = ActivityContent(state: s, staleDate: nil, relevanceScore: cards.isEmpty ? 10 : 100)
+        let c = ActivityContent(state: s, staleDate: ends(cards), relevanceScore: cards.isEmpty ? 10 : 100)
         if current == nil {
             do { _ = try A.request(attributes: HubAttributes(started: Date()), content: c) } catch {
                 reupLog.error("start failed: \(String(describing: error), privacy: .public)")
@@ -38,18 +40,24 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
     }
 
     /// Called when Reup comes to the front: swaps an ageing card for a new one with the same content.
-    static func refresh(look: Look, on: Bool) async {
+    static func refresh(look: Look, on: Bool, keep: Bool) async {
         guard on else { await set([], look, keep: false); return }
-        let cards = current?.content.state.cards ?? []
+        let cards = (current ?? A.activities.first)?.content.state.cards.filter { ($0.exp ?? 0) == 0 || $0.exp! > Date().timeIntervalSince1970 * 1000 } ?? []
         if let a = current, Date().timeIntervalSince(a.attributes.started) < 1800 { return }
         for a in A.activities { await a.end(nil, dismissalPolicy: .immediate) }
-        await set(cards, look, keep: true)
+        await set(cards, look, keep: keep)
     }
 
-    static func remove(_ key: String) async {
+    /// With the waiting card hidden, a card that only holds opened offers can be told to vanish on time while Reup is asleep.
+    static func leave(keep: Bool) async {
+        guard !keep, let a = current, !a.content.state.cards.isEmpty, a.content.state.cards.allSatisfy({ ($0.exp ?? 0) > 0 }), let d = a.content.state.cards.compactMap(\.exp).max() else { return }
+        await a.end(a.content, dismissalPolicy: .after(Date(timeIntervalSince1970: d / 1000)))
+    }
+
+    static func remove(_ key: String, keep: Bool) async {
         guard let a = current else { return }
         var s = a.content.state
         s.cards.removeAll { $0.id == key }
-        if s.cards.isEmpty && Mailbox.account == nil { await a.end(nil, dismissalPolicy: .immediate) } else { await a.update(ActivityContent(state: s, staleDate: nil)) }
+        if s.cards.isEmpty && !keep { await a.end(nil, dismissalPolicy: .immediate) } else { await a.update(ActivityContent(state: s, staleDate: ends(s.cards))) }
     }
 }
