@@ -10,7 +10,7 @@
      "headline": "@claude offered $16 👀",
      "art": "chip",
      "count": 1,
-     "left": "Tap to answer it in Depop",
+     "left": "Tap to answer",
      "right": "",
      "pct": -1,
      "act": "done",
@@ -39,7 +39,7 @@
   },
   "alert": {
    "title": "@claude offered $16 👀",
-   "body": "Tap to answer it in Depop",
+   "body": "Tap to answer",
    "sound": "default"
   },
   "relevance-score": 100

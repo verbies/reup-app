@@ -196,7 +196,7 @@ function headline(S,E){const V=view(S,E),e=E[0],to=e.by?' to @'+e.by:'',m=em(S,e
  return (e.k=='offer'?(e.by?'@'+e.by:'Someone')+(e.amt?' offered '+cash(e.amt):' sent you an offer'):`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
 const isSale=e=>e.k=='sold'||e.k=='out',wants=(S,e,i)=>!S.on||(S.on[!i?'ext':isSale(e)?'sold':'offer']!==0);
 function card(S,E){const V=view(S,E),e=E[0],n=V.reduce((a,x)=>a+x.n,0),c={id:cid(e),kind:e.k=='offer'?'offer':'sale',headline:headline(S,E),art:V[0].art||'box',count:n,left:'',right:'',pct:-1,act:'done'};
- if(e.k=='offer'){if(!V[0].i)c.art='tag';c.left='Tap to answer it in Depop';return c}
+ if(e.k=='offer'){if(!V[0].i)c.art='tag';c.left='Tap to answer';return c}
  const sum=total(V),again=V.some(x=>x.i&&need(x.i)&&x.e.k=='sold'&&x.e.open);
  c.right=(n>1?n+' items, ':'')+cash(sum);if(again)c.act='repost';
  c.left=V.length>1?V.map(x=>x.name+(x.i?` (${x.i.qty} left)`:'')).join(', '):V[0].i?(V[0].i.qty?V[0].i.qty+' left'+(isLow(V[0].i)?', running low':'')+(again?'. Repost it':''):'That was the last one'):'Not on your list';return c}
@@ -249,8 +249,8 @@ function notice(stJSON,title,body,now){let S;try{S=JSON.parse(stJSON)}catch(e){}
  const c=r.card={id:'mdepop'+now,kind,headline:'',art:kind=='offer'?'tag':'box',count:1,left:'',right:'',pct:-1,act:'done',exp:0,ts:now},$=MONEY.exec(t);
  if(kind=='offer'){c.headline=$?`${who?'@'+who:'Someone'} offered ${cash(num($[1]))}`:who?`@${who} sent you an offer`:'You got a new offer';c.left='Getting the amount'}
  else if(kind=='sale'){const q=SALE.test(T)||/sold|bought|purchased/i.test(T)?T:B;c.headline=q.replace(/[!.]+$/,'').slice(0,110);c.left='Getting the item and price'}
- else if(kind=='msg'){c.headline=who?`New message from @${who}`:'New Depop message';c.left=(isMsg.test(B)?'':B.replace(who?new RegExp('^@?'+who.replace(/[.-]/g,'\\$&')+'\\s*:\\s*','i'):/^$/,'')).slice(0,160)||'Tap to read it in Depop'}
- else{c.headline=who?`@${who} left you feedback`:'You got new feedback';const st=/\b([1-5])[ -]?stars?\b/i.exec(t);c.right=st?st[1]+(st[1]=='1'?' star':' stars'):'';c.left=(isFb.test(B)&&B.length<60?'':B).slice(0,160)||'Tap to see it in Depop'}
+ else if(kind=='msg'){c.headline=who?`New message from @${who}`:'New Depop message';c.left=(isMsg.test(B)?'':B.replace(who?new RegExp('^@?'+who.replace(/[.-]/g,'\\$&')+'\\s*:\\s*','i'):/^$/,'')).slice(0,160)||'Tap to read it'}
+ else{c.headline=who?`@${who} left you feedback`:'You got new feedback';const st=/\b([1-5])[ -]?stars?\b/i.exec(t);c.right=st?st[1]+(st[1]=='1'?' star':' stars'):'';c.left=(isFb.test(B)&&B.length<60?'':B).slice(0,160)||'Tap to see it'}
  const m=em(S,{sale:'sold'}[kind]||kind);if(m)c.headline+=' '+m;
  return JSON.stringify(r)}
 const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?'offer '+cash(x.amt)+(x.price?' of '+cash(x.price):''):cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;

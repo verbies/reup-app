@@ -51,6 +51,7 @@ import UserNotifications
         #if DEBUG
         if let j = ProcessInfo.processInfo.environment["REUP_TEST_PUSH"] { Cards.trial(j) }
         if let j = ProcessInfo.processInfo.environment["REUP_TEST_NOTICE"] { Task {
+            await Cards.sync([], currentLook)
             try? await Task.sleep(for: .seconds(14))
             for one in j.components(separatedBy: "||") {
                 let p = one.components(separatedBy: "|"), w = MailWait()
