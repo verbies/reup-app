@@ -78,12 +78,9 @@ final class ReupUITests: XCTestCase {
         app.typeText("\n")
         sleep(2)
         press(app, "Home")
-        press(app, "Turn on online alerts")
+        press(app, "Set up instant alerts")
         sleep(2)
-        shot("3c-online-setup")
-        app.buttons["Cancel"].firstMatch.tap()
-        sleep(1)
-        press(app, "Settings")
+        shot("3c-instant-setup")
         sleep(1)
         shot("4-settings")
         let push = app.webViews.switches.matching(NSPredicate(format: "label BEGINSWITH 'Regular notification'")).firstMatch
@@ -138,5 +135,21 @@ final class ReupUITests: XCTestCase {
         shot("12-push-card")
         see(board, "card made from the checker's push message")
         XCTAssertTrue(board.buttons["Handled"].firstMatch.exists, "The push message didn't become a card")
+        // The Depop app's own notification: its words first, the email's details once that lands.
+        app.terminate()
+        app.launchEnvironment["REUP_TEST_PUSH"] = nil
+        app.launchEnvironment["REUP_TEST_NOTICE"] = "@claude just bought your hoodie"
+        app.launch()
+        sleep(5)
+        background(app, 14)
+        pullDown(board)
+        shot("13-depop-words")
+        see(board, "after the Depop notification, before the email")
+        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "@claude just bought your hoodie")).firstMatch.exists, "Depop's words didn't become a card")
+        deliver()
+        sleep(8)
+        shot("14-email-details")
+        see(board, "after the email")
+        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "to @claude for $30")).firstMatch.exists, "The email's details didn't replace Depop's words")
     }
 }

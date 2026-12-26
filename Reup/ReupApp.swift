@@ -66,6 +66,23 @@ struct CheckMailIntent: LiveActivityIntent {
     }
 }
 
+/// For a Shortcuts automation that runs when the Depop app shows a notification. iPhone runs it with Reup closed, locked or not,
+/// and lets it start a live card, so nothing has to stay awake and no push key is needed.
+struct DepopAlertIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Show Depop alert"
+    static var description = IntentDescription("Turns a notification from the Depop app into a Reup live notification. Use it in an automation that runs when Depop sends a notification.")
+
+    @Parameter(title: "Title") var heading: String?
+    @Parameter(title: "Body") var text: String?
+
+    static var parameterSummary: some ParameterSummary { Summary("Show Depop alert \(\.$heading) \(\.$text)") }
+
+    @MainActor func perform() async throws -> some IntentResult {
+        await Engine.shared.depopAlert(heading ?? "", text ?? "")
+        return .result()
+    }
+}
+
 /// For the "Reup is closed" automation: says which shortcut to run, without showing anything.
 struct NextStepIntent: AppIntent {
     static var title: LocalizedStringResource = "Get what to open"
@@ -77,6 +94,7 @@ struct NextStepIntent: AppIntent {
 
 struct ReupShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: DepopAlertIntent(), phrases: ["Show Depop alert with \(.applicationName)"], shortTitle: "Show Depop alert", systemImageName: "bell")
         AppShortcut(intent: CheckMailIntent(), phrases: ["Check Depop email with \(.applicationName)"], shortTitle: "Check Depop email", systemImageName: "envelope")
     }
 }

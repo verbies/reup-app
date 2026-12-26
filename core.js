@@ -131,6 +131,15 @@ function background(stJSON,pendJSON,mailsJSON,actsJSON){
   p.items.forEach((x,n)=>{const i=S.items.find(y=>y.id==x.id),e={uid:m.uid+(n?'.'+n:''),k:p.kind=='sale'?'sold':'offer',item:i?i.id:0,t:x.title,cat:sort(x.title),price:x.price,amt:x.amt,n:x.n,by:p.by,ts:m.now||r.ts,told:1};events.push(e);for(const o of apply(S,e)){S.ev.push(o);if(o.k!='low')E.push(o)}});
   if(E.some(e=>wants(S,e,S.items.find(x=>x.id==e.item))))notes.push(note(S,E))}
  return JSON.stringify({events,notes,cards:cards(S),log,push:S.on.push!==0,la:S.on.la!==0})}
+/* A notification from the Depop app itself, handed over by a Shortcuts automation. It can beat the email, so its own words stand in until the email is read. */
+function notice(stJSON,title,body,now){let S;try{S=JSON.parse(stJSON)}catch(e){}S=S||{};S.on=S.on||{};
+ const T=clean(String(title||'')).replace(/\n/g,' '),B=clean(String(body||'')).replace(/\n/g,' '),t=(T+' '+B).trim();
+ const noise=/\b(liked|likes|follow(s|ed|ing)?|saved|bagged|message|review|feedback|shipped|delivered|refund|price drop|up to|your offer|you bought|you purchased)\b|\d% ?off/i.test(t)&&!SALE.test(t)&&!OFFER.test(t);
+ const kind=noise?'':OFFER.test(t)||/\boffer/i.test(t)?'offer':SALE.test(t)||/\b(sold|sale|bought|purchased)\b/i.test(t)?'sale':'';
+ const r={kind,wait:!noise};if(!kind||S.on.la===0)return JSON.stringify(r);
+ const m=em(S,kind=='offer'?'offer':'sold'),h=(!B||/^depop$/i.test(B)?T:B).slice(0,110);
+ r.card={id:'mdepop'+(now||Date.now()),kind,headline:h+(m&&!h.includes(m)?' '+m:''),art:'box',count:1,left:!T||T==h||/^depop$/i.test(T)?'From the Depop app':T.slice(0,60),right:'',pct:-1,act:'done',exp:0};
+ return JSON.stringify(r)}
 const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?`offer ${cash(x.amt)} of ${cash(x.price)}`:cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;
-return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,gone,cid,apply,act,background}})();
+return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,gone,cid,apply,act,background,notice}})();
 if(typeof module!='undefined')module.exports=Reup;

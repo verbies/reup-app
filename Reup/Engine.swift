@@ -50,6 +50,7 @@ import UserNotifications
         applyIcon()
         #if DEBUG
         if let j = ProcessInfo.processInfo.environment["REUP_TEST_PUSH"] { Cards.trial(j) }
+        if let j = ProcessInfo.processInfo.environment["REUP_TEST_NOTICE"] { Task { try? await Task.sleep(for: .seconds(14)); await depopAlert("Depop", j) } }
         #endif
         Task {
             await askForNotifications(onlyIfNew: true)
@@ -142,7 +143,9 @@ import UserNotifications
     private var saved: [String: Any] { savedState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] } ?? [:] }
     private var liveOn: Bool { (saved["on"] as? [String: Any])?["la"] as? Int ?? 1 != 0 }
     /// Whether the quiet "Watching" card stays up between sales.
-    private var keepIdle: Bool { Mailbox.account != nil && (saved["on"] as? [String: Any])?["idle"] as? Int ?? 1 != 0 }
+    private var keepIdle: Bool { Mailbox.account != nil && (saved["on"] as? [String: Any])?["idle"] as? Int ?? 1 != 0 && !hasAutomation }
+    /// The Depop automation can start a live card by itself, so nothing needs to wait on the Lock Screen.
+    private var hasAutomation: Bool { store.double(forKey: "noticeAt") > 0 }
     private var currentLook: Look { saved["look"].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Look.self, from: $0) } ?? Look() }
 
     // MARK: page messages
@@ -221,7 +224,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "notice": store.double(forKey: "noticeAt"), "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -376,6 +379,8 @@ import UserNotifications
         // These already come by push.
         guard !Online.shared.on else { return }
         let alert = notes.last.map { ($0.title, $0.body) }
+        // The Depop app's own words are already up. Swap in the real details without a second sound.
+        if standIn, on, await Hub.set(cards, look, keep: keepIdle) { return }
         let shown = await Hub.set(on ? cards : [], look, keep: on && keepIdle, alert: on ? alert : nil)
         for n in notes where push || (on && !shown) {
             let c = cards.first { $0.id == n.id }
@@ -415,6 +420,42 @@ import UserNotifications
         }
     }
 
+    private var foundAt = Date.distantPast
+    private var standIn = false
+
+    private struct Notice: Decodable {
+        var kind: String
+        var wait: Bool
+        var card: Card?
+    }
+
+    /// The Depop app just showed a notification. Its email has the item and price but can lag, so show Depop's words now and the details when they land.
+    /// iPhone gives this about 30 seconds.
+    func depopAlert(_ title: String, _ body: String) async {
+        store.set(Date().timeIntervalSince1970 * 1000, forKey: "noticeAt")
+        let end = Date().addingTimeInterval(20)
+        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return }
+        js.evaluateScript(src)
+        guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("notice", withArguments: [savedState ?? "", title, body])?.toString(), let n: Notice = decode(out) else { return }
+        log.insert(["s": title.isEmpty && body.isEmpty ? "Depop notification (no text passed on)" : "\(title) \(body)", "r": n.kind.isEmpty ? "skip" : n.kind, "n": "Depop app notification"], at: 0)
+        reupLog.notice("depop alert kind=\(n.kind, privacy: .public) wait=\(n.wait)")
+        // The email can also win the race.
+        if Date().timeIntervalSince(foundAt) < 90 { return }
+        let start = foundAt
+        await checkMail()
+        guard foundAt == start, n.wait else { return }
+        if let c = n.card {
+            standIn = await Hub.add(c, currentLook)
+            if !standIn { post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" ? "msg" : "") }
+        }
+        defer { standIn = false }
+        while Mailbox.account != nil, foundAt == start, Date() < end {
+            try? await Task.sleep(for: .seconds(3))
+            await checkMail()
+        }
+        reupLog.notice("depop alert email=\(self.foundAt != start)")
+    }
+
     func failed(_ e: Error) { mailError = (e as? Mailbox.Problem)?.text ?? "Couldn't reach the mail server" }
 
     /// Works out what new emails mean and tells you about them.
@@ -435,6 +476,7 @@ import UserNotifications
         }
         let events = o["events"] as? [[String: Any]] ?? []
         pending += events
+        if !events.isEmpty { foundAt = Date() }
         log = Array(((o["log"] as? [[String: Any]] ?? []).reversed() + log).prefix(20))
         Mailbox.remember(r)
         if !events.isEmpty, let f: Found = decode(out) { await show(f.cards, currentLook, f.notes, push: f.push, on: f.la) }

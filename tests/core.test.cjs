@@ -40,4 +40,8 @@ const pr=JSON.parse(S());pr.on.price=1;r=run([html('You sold an item','<p>@claud
 r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>$45.50</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bundle of gloves and jeans to @claude for $60.50 🤑');
 {const T=JSON.parse(S()),t=Date.now();T.ev=[{uid:'5-1',k:'offer',item:4,price:12,amt:9,by:'x',open:1,ts:t-36e5}];ok(R.cards(T,t).length,1,'unopened offers stay');T.ev[0].op=t-299e3;ok(R.cards(T,t).length,1);ok(R.cards(T,t)[0].exp,T.ev[0].op+3e5);T.ev[0].op=t-301e3;ok(R.cards(T,t).length,0);T.on.offx=0;ok(R.cards(T,t).length,1);T.ev[0].k='sold';T.ev[0].item=0;T.on.offx=1;ok(R.cards(T,t).length,1,'sales stay')}
 {const T=JSON.parse(S());T.seen=['9-1'];ok(run([one],JSON.stringify(T)).events.length,0,'already seen')}
+{const n=(t,b)=>JSON.parse(R.notice(S(),t,b,1));
+let x=n('Depop','@claude sent you an offer of $16');ok(x.kind,'offer');ok(x.card.headline,'@claude sent you an offer of $16 👀');ok(x.card.left,'From the Depop app');
+x=n('You made a sale!','@claude bought White waffle long sleeve');ok(x.kind,'sale');ok(x.card.left,'You made a sale!');
+ok(n('Depop','claude liked your item').wait,false);ok(n('Depop','claude liked your item').card,undefined);ok(n('Big sale','Up to 50% off today').kind,'');ok(n('','').wait,true);ok(n('','').card,undefined)}
 console.log('core ok');

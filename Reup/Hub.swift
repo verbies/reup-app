@@ -55,6 +55,11 @@ let reupLog = Logger(subsystem: "com.reup.app", category: "live")
         await a.end(a.content, dismissalPolicy: .after(Date(timeIntervalSince1970: d / 1000)))
     }
 
+    /// Puts one card in front of whatever is already up.
+    static func add(_ c: Card, _ look: Look) async -> Bool {
+        await set([c] + (current?.content.state.cards ?? []), look, keep: false, alert: (c.headline, c.left))
+    }
+
     static func remove(_ key: String, keep: Bool) async {
         guard let a = current else { return }
         var s = a.content.state

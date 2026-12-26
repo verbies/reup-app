@@ -21,3 +21,6 @@ Mail access uses only `LOGIN`, `CAPABILITY`, `EXAMINE`, `UID SEARCH`, `UID FETCH
 ## Online checker
 `server/checker.js` runs on Cloudflare (one Durable Object). It keeps a read-only line open to the mailbox, reads Depop emails with the same `core.js`, and sends live cards through Apple push (APNs). Build: `tools/build_server.sh`. Test: `WRANGLER=... node tests/server.test.mjs`.
 The app pairs with it once; it stores the login only in that Cloudflare account, and turning online alerts off deletes it.
+
+## Instant alerts with Reup closed
+A Shortcuts automation (iOS 27, trigger: Notification from Depop) runs the Reup action "Show Depop alert". iPhone runs it with Reup closed and lets it start a live card, so it needs no push key and no server. The checker in `server/` is only for certificates whose owner has an APNs key.
