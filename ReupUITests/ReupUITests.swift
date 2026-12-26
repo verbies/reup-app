@@ -22,8 +22,10 @@ final class ReupUITests: XCTestCase {
 
     /// Prints what the Lock Screen or Home Screen shows, so the build log is proof on its own.
     private func see(_ board: XCUIApplication, _ when: String) {
-        let hits = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'claude' OR label CONTAINS[c] 'repost' OR label CONTAINS[c] 'Handled' OR label CONTAINS[c] 'Watching' OR label CONTAINS[c] 'left' OR label CONTAINS[c] 'sold' OR label CONTAINS[c] 'Live Activit' OR label CONTAINS[c] 'offer'"))
-        let all = hits.allElementsBoundByIndex.prefix(14).map { "[\($0.elementType.rawValue)] \($0.label.replacingOccurrences(of: "\n", with: " / "))" }
+        // One snapshot of the whole screen, so nothing can vanish halfway through reading it.
+        let want = ["claude", "repost", "Handled", "Watching", "Sold", "Offer", "Later", "Live Activit"]
+        let lines = board.debugDescription.components(separatedBy: "\n").filter { l in l.contains("label: '") && want.contains { l.contains($0) } }
+        let all = lines.prefix(14).map { l in String(l.trimmingCharacters(in: .whitespaces).split(separator: ",").first ?? "") + " " + String(l[l.range(of: "label: '")!.lowerBound...]).prefix(110) }
         print("SEE \(when): \(all.isEmpty ? "nothing" : all.joined(separator: " | "))")
     }
 
@@ -60,7 +62,7 @@ final class ReupUITests: XCTestCase {
         shot("6-home-screen")
         // Longer than the half minute iPhone gives ordinary apps before putting them to sleep.
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
-        sleep(50)
+        sleep(40)
         XCUIDevice.shared.press(.home)
         sleep(1)
         shot("6b-woken-idle")
