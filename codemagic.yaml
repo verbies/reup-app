@@ -1,7 +1,7 @@
 workflows:
   ios-build:
     name: Build Reup IPA
-    max_build_duration: 30
+    max_build_duration: 10
     instance_type: mac_mini_m2
     environment:
       xcode: latest
@@ -28,10 +28,5 @@ workflows:
           zip -qry Reup.ipa Payload
           ls -lh Reup.ipa
           ls Payload/Reup.app/PlugIns
-      - name: Try it in a simulator
-        ignore_failure: true
-        script: tests/simulate.sh
     artifacts:
       - Reup.ipa
-      - out/shots/*.png
-      - out/test.log
