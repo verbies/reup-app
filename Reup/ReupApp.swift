@@ -45,7 +45,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func application(_ app: UIApplication, didReceiveRemoteNotification i: [AnyHashable: Any]) async -> UIBackgroundFetchResult { .noData }
 
     func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        // Reup's own signal to the automation isn't meant for you.
+        if n.request.identifier.hasPrefix(Engine.pingID) { return await Engine.shared.pingBanner ? [.banner, .list] : [.list] }
+        return [.banner, .list, .sound]
     }
 
     func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {

@@ -240,7 +240,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "notice": store.double(forKey: "noticeAt"), "hist": store.array(forKey: "hist") ?? [], "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "pingWorks"), "notice": store.double(forKey: "noticeAt"), "hist": store.array(forKey: "hist") ?? [], "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -266,9 +266,11 @@ import UserNotifications
         var cut = URLComponents(string: "shortcuts://run-shortcut")!
         cut.queryItems = [URLQueryItem(name: "name", value: name)]
         if l["m"] as? String == "cut" {
-            // iPhone always shows the Shortcuts app when another app starts a shortcut. An automation doesn't:
-            // Reup notes what to open, steps aside, and the "Reup is closed" automation runs the shortcut unseen.
-            if test || store.bool(forKey: "autoWorks") { stepAside(k); return }
+            // iPhone always shows the Shortcuts app when another app starts a shortcut. An automation doesn't.
+            // Best: a quiet notification from Reup starts it while Reup stays on screen.
+            if test || store.bool(forKey: "pingWorks") { ping(k, test: test); return }
+            // Older setup: Reup notes what to open, steps aside, and the "Reup is closed" automation runs the shortcut.
+            if store.bool(forKey: "autoWorks") { stepAside(k); return }
             if !name.isEmpty, let c = cut.url { UIApplication.shared.open(c); return }
         }
         let home = k == "make" ? "https://www.depop.com/products/create/" : "https://www.depop.com/messages/"
@@ -280,6 +282,45 @@ import UserNotifications
             if await UIApplication.shared.open(u, options: [.universalLinksOnly: true]) { return }
             if await UIApplication.shared.open(URL(string: "depop://")!) { return }
             web?.tell(["t": "nolink"])
+        }
+    }
+
+    static let pingID = "reup.step."
+    private var pinging = false
+    /// Whether the quiet notification needs a banner before iPhone hands it to the automation. Found out by Test.
+    private(set) var pingBanner: Bool { get { store.bool(forKey: "pingBanner") } set { store.set(newValue, forKey: "pingBanner") } }
+
+    /// Starts your automation with a notification. It worked if another app takes over the screen.
+    private func ping(_ k: String, test: Bool) {
+        guard !pinging else { return }
+        pinging = true
+        Task {
+            defer { pinging = false }
+            for _ in 0..<20 where UIApplication.shared.applicationState != .active { try? await Task.sleep(for: .milliseconds(100)) }
+            guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized else {
+                web?.tell(["t": "say", "s": "Allow notifications for Reup first. The automation listens for one."])
+                return
+            }
+            // Test tries it silently, then with a banner in case iPhone ignores silent ones while Reup is open.
+            for banner in test ? [false, true] : [pingBanner] {
+                pingBanner = banner
+                let c = UNMutableNotificationContent(), id = Self.pingID + UUID().uuidString, t = Date()
+                c.title = k == "make" ? "Open sell page" : "Open my offers"
+                c.body = "Starts your shortcut"
+                c.interruptionLevel = banner ? .active : .passive
+                try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: c, trigger: nil))
+                var left = false
+                while !left, Date().timeIntervalSince(t) < 6 {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    left = UIApplication.shared.applicationState == .background
+                }
+                UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [id])
+                reupLog.notice("ping banner=\(banner) worked=\(left) after \(Date().timeIntervalSince(t), format: .fixed(precision: 1)) s")
+                store.set(left, forKey: "pingWorks")
+                if left { sendStatus(); return }
+            }
+            sendStatus()
+            web?.tell(["t": "say", "s": "The automation didn't run. Check the steps in Settings > Links."])
         }
     }
 
