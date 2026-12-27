@@ -59,4 +59,7 @@ q=run([sale(['Dickies dark gray double knee straight leg…','Size: 32"','$20.00
 ok(q.events.map(e=>e.price),[18,27]);ok(q.notes[0].title,'You just sold a bundle of Dickies dark gray and Vintage Carhartt to @kai 🤑');
 q=run([sale(['Grunge skull chain neckl…','Size: One size','$24.00'],'$22.50',['kai'])]);ok(q.events[0].item>0,true);ok(q.events[0].price,22.5);
 ok(run([html('@cmachoxsells has sent you a counter offer','<p>@cmachoxsells has sent you a counter offer</p><p>$21.00</p>')]).notes[0].title,'@cmachoxsells offered $21 👀')}
+{const P=(L,by,price)=>R.headline({items:[],em:{sold:'🤤'},on:{}},L.map(t=>({k:'sold',item:0,t,by,price,n:1,uid:'1-1'})));
+const T='Y2K relaxed Dickies dark gray double knee straight leg…',U='Vintage Carhartt Detroit jacket brown',W='Nike Air Force 1 low white size 10';
+for(const L of[[T],[T,U],[T,U,W],[T,U,W,'Adidas track pants']])for(const by of['kai','jacketlovermoneygang']){const h=P(L,by,127.99);if(process.env.SHOW)console.log(h.length,h);A.ok(h.length<=98,h)}}
 console.log('core ok');

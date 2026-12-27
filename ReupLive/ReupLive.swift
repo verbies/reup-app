@@ -178,7 +178,7 @@ struct LockCard: View {
             HStack(alignment: .center, spacing: 14) {
                 Tile(card: card, look: look, size: 46)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(card.headline).font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: look.ink)).lineLimit(2).minimumScaleFactor(0.85)
+                    Text(card.headline).font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: look.ink)).lineLimit(3).minimumScaleFactor(0.8)
                     Detail(card: card, more: more, look: look)
                 }
             }

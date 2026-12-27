@@ -115,7 +115,7 @@ function noun(title,art){const w=words(String(title).replace(/t-shirts?/gi,'tee'
  return f||ART[art]||''}
 const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
 // "a necklace", "a pair of gloves", "2 belts", "a bundle of gloves and jeans"
-function phrase(L){const m=new Map,max=L.length>1?22:36;L.forEach(x=>{const w=(!x.e||x.i)&&noun(x.title,x.art)||'?'+brief(x.title,max);m.set(w,(m.get(w)||0)+x.n)});
+function phrase(L,room=36){const m=new Map,max=L.length>1?Math.min(22,room):room;L.forEach(x=>{const w=(!x.e||x.i)&&noun(x.title,x.art)||'?'+brief(x.title,max);m.set(w,(m.get(w)||0)+x.n)});
  const say=(w,n,b)=>w[0]=='?'?(n>1?n+' of ':'')+w.slice(1):PAIR.includes(w)?(n>1?`${n} pairs of ${w}`:b?w:'a pair of '+w):n>1?n+' '+pl(w):an(w);
  if(m.size==1){const[[w,n]]=m;return say(w,n)}
  const p=[...m].sort((a,b)=>PAIR.includes(b[0])-PAIR.includes(a[0])).map(([w,n])=>say(w,n,1));return'a bundle of '+(p.length>3?p.slice(0,2).join(', ')+' and '+(p.length-2)+' more':p.slice(0,-1).join(', ')+' and '+p[p.length-1])}
@@ -124,7 +124,10 @@ const em=(S,k)=>{const x=S.em&&S.em[k];return x==null?{offer:'👀',msg:'💬',f
 const cap=s=>s[0].toUpperCase()+s.slice(1),view=(S,E)=>E.map(e=>{const i=S.items.find(x=>x.id==e.item);return{e,i,title:i?i.match&&noun(i.match)?i.match:i.name:e.t||'',name:drop(i?i.name:e.t||''),art:i?i.art:e.cat,n:e.n||1}});
 const total=V=>Math.round(V.reduce((a,x)=>a+(x.e.price||(x.i?x.i.price:0))*x.n,0)*100)/100;
 function headline(S,E){const V=view(S,E),e=E[0],to=e.by?' to @'+e.by:'',m=em(S,e.k=='offer'?'offer':'sold');
- return (e.k=='offer'?(e.by?'@'+e.by:'Someone')+(e.amt?' offered '+cash(e.amt):' sent you an offer'):`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
+ const cost=(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):'';
+ // The live card has three lines. The title gives way so the buyer and price always fit.
+ let what='',end=to+cost+(m?' '+m:'');if(e.k!='offer'){for(const n of[36,30,25,20,16,12,9]){what=phrase(V,n);if(14+what.length+end.length<=92)break}if(V.length>1&&14+what.length+end.length>98)what='a bundle of '+V.reduce((a,x)=>a+x.n,0)+' items'}
+ return (e.k=='offer'?(e.by?'@'+e.by:'Someone')+(e.amt?' offered '+cash(e.amt):' sent you an offer'):`You just sold ${what}${to}${cost}`)+(m?' '+m:'')}
 const isSale=e=>e.k=='sold'||e.k=='out',wants=(S,e,i)=>!S.on||(S.on[!i?'ext':isSale(e)?'sold':'offer']!==0);
 function card(S,E){const V=view(S,E),e=E[0],n=V.reduce((a,x)=>a+x.n,0),c={id:cid(e),kind:e.k=='offer'?'offer':'sale',headline:headline(S,E),art:V[0].art||'box',count:n,left:'',right:'',pct:-1,act:'done'};
  if(e.k=='offer'){if(!V[0].i)c.art='tag';c.left='Tap to answer';return c}
