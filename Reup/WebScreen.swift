@@ -97,6 +97,9 @@ final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate,
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let u = a.request.url else { return .cancel }
         if u.isFileURL { return a.targetFrame == nil ? .cancel : .allow }
+        // The frame that shows an email with its pictures. Its links open outside, and only when tapped.
+        if a.targetFrame?.isMainFrame == false, u.scheme == "about" { return .allow }
+        if a.navigationType == .linkActivated, u.scheme == "https" { await UIApplication.shared.open(u); return .cancel }
         Engine.shared.openOutside(u)
         return .cancel
     }
@@ -118,7 +121,7 @@ private final class Weak: NSObject, WKScriptMessageHandler {
 /// The page's files. Starts from the copy inside the app and picks up newer deploys of the site.
 enum Pages {
     static let site = URL(string: "https://verbies.github.io/reup-app/")!
-    static let nativeLevel = 3
+    static let nativeLevel = 4
     static let dir: URL = {
         let d = Engine.folder.appendingPathComponent("www", isDirectory: true)
         let stamp = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") + (Bundle.main.bundlePath)

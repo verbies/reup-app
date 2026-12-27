@@ -24,3 +24,5 @@ The app pairs with it once; it stores the login only in that Cloudflare account,
 
 ## Instant alerts with Reup closed
 A Shortcuts automation (iOS 27, trigger: Notification from Depop) runs the Reup action "Show Depop alert". iPhone runs it with Reup closed and lets it start a live card, so it needs no push key and no server. The checker in `server/` is only for certificates whose owner has an APNs key.
+
+While Reup is in the app switcher it checks the mailbox itself (location keeps it awake), and the automation only steps in when that is off, in Low Power Mode, or when Reup is swiped away.

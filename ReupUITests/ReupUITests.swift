@@ -51,9 +51,12 @@ final class ReupUITests: XCTestCase {
         let allow = board.buttons["Allow"]
         XCTAssertTrue(allow.waitForExistence(timeout: 40), "The app must ask to send notifications")
         allow.tap()
+        // Checking by itself is on from the start, and that needs the location question.
+        let loc = board.buttons["Allow While Using App"]
+        if loc.waitForExistence(timeout: 25) { shot("1-location"); loc.tap() } else { XCTFail("No location question") }
         XCTAssertTrue(app.webViews.staticTexts["Reup"].firstMatch.waitForExistence(timeout: 30))
         sleep(3)
-        call("instant-alerts-OFF,-Reup-in-background-for-40-seconds")
+        call("just-installed,-Reup-in-background-for-40-seconds")
         background(app, 40)
         deliver()
         sleep(8)
@@ -62,15 +65,18 @@ final class ReupUITests: XCTestCase {
         sleep(5)
         press(app, "Home")
         press(app, "Settings")
-        let wake = app.webViews.switches.matching(NSPredicate(format: "label BEGINSWITH 'Keep Reup awake'")).firstMatch
-        if wake.waitForExistence(timeout: 5) { wake.tap() } else { XCTFail("No awake switch") }
-        let loc = board.buttons["Allow While Using App"]
-        if loc.waitForExistence(timeout: 10) { shot("1-location"); loc.tap() } else { XCTFail("No location question") }
-        sleep(3)
+        sleep(2)
+        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'On. Works while'")).firstMatch.waitForExistence(timeout: 8), "Not checking by itself")
         shot("2-home")
         press(app, "Inbox")
         sleep(3)
         shot("3-inbox")
+        press(app, "Show emails with pictures")
+        press(app, "Depop")
+        sleep(3)
+        shot("3a-pictures")
+        press(app, "Close")
+        press(app, "Show emails with pictures")
         app.webViews.searchFields.firstMatch.tap()
         app.typeText("trending")
         sleep(3)
@@ -87,7 +93,7 @@ final class ReupUITests: XCTestCase {
         if push.waitForExistence(timeout: 5) { push.tap() } else { XCTFail("No regular notification switch") }
         press(app, "Look")
         press(app, "Ocean")
-        for a in [app, board] { let ok = a.alerts.buttons["OK"].firstMatch; if ok.waitForExistence(timeout: 4) { ok.tap() } }
+        for a in [app, board] { let ok = a.alerts.buttons["OK"].firstMatch; if ok.waitForExistence(timeout: 9) { ok.tap() } }
         sleep(1)
         shot("5-look")
         call("instant-alerts-ON,-Reup-in-background-for-60-seconds")
@@ -104,7 +110,7 @@ final class ReupUITests: XCTestCase {
         if yes.exists { yes.tap(); sleep(2) }
         let b = board.buttons["Mark reposted"].firstMatch
         XCTAssertTrue(b.waitForExistence(timeout: 5), "No live card for the sale")
-        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and jeans to @claude for $60")).firstMatch.exists, "Wrong wording")
+        XCTAssertTrue(board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "a bundle of gloves and Baggy carpenter jeans to @claude for $60")).firstMatch.exists, "Wrong wording")
         if b.exists {
             b.tap()
             sleep(4)
@@ -138,7 +144,7 @@ final class ReupUITests: XCTestCase {
         // The Depop app's own notification: its words first, the amount once its email lands, then a message.
         app.terminate()
         app.launchEnvironment["REUP_TEST_PUSH"] = nil
-        app.launchEnvironment["REUP_TEST_NOTICE"] = "@claude has sent you an offer 🔥|You have 24 hours to accept, counter or decline. Tap to see more.||kai|is this still available?"
+        app.launchEnvironment["REUP_TEST_NOTICE"] = "@claude has sent you an offer 🔥|You have 24 hours to accept, counter or decline. Tap to see more.||kai|is this still available?||~You made a sale!|Tap to see what sold"
         func has(_ t: String) -> Bool { board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t)).firstMatch.exists }
         app.launch()
         sleep(5)
@@ -161,5 +167,15 @@ final class ReupUITests: XCTestCase {
         see(board, "after closing the message")
         XCTAssertTrue(has("@claude offered $19"), "The amount didn't replace Depop's words")
         XCTAssertFalse(has("Team Depop"), "The sign-off is showing")
+        // Reup is awake here, so it should wait for the real sale instead of showing Depop's words.
+        sleep(12)
+        XCTAssertFalse(has("You made a sale"), "Depop's words showed although Reup is checking by itself")
+        deliver()
+        sleep(5)
+        shot("16-real-sale")
+        see(board, "after the sale email")
+        XCTAssertTrue(has("You just sold Dickies dark gray double knee"), "The sale card has the wrong title")
+        XCTAssertTrue(has("$16.27"), "The sale card has the wrong price")
+        XCTAssertFalse(has("drop-off"), "A button was read as the item")
     }
 }

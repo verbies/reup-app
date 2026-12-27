@@ -81,8 +81,11 @@ struct DepopAlertIntent: LiveActivityIntent, LongRunningIntent {
     @MainActor func perform() async throws -> some IntentResult {
         let e = Engine.shared, line = MailWait()
         defer { line.close() }
+        // Connects while the card is being made.
+        line.warm()
         let w = await e.depopAlert(heading ?? "", text ?? "")
         if await e.waitForMail(w, line, seconds: 15) { return .result() }
+        await e.reveal(w)
         let p = progress
         try? await performBackgroundTask {
             p.totalUnitCount = 300

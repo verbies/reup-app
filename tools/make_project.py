@@ -1,6 +1,6 @@
 # Writes Reup.xcodeproj. Run after adding a source file: python3 tools/make_project.py
 import hashlib,os
-V,B='5.2','7'
+V,B='5.3','8'
 o={}
 def uid(k): return hashlib.md5(k.encode()).hexdigest()[:24].upper()
 def q(v,ind=3):

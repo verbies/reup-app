@@ -124,13 +124,36 @@ function part(raw,d){
  const e=H('Content-Transfer-Encoding'),t=cs(/base64/i.test(e)?b64(body):/quoted/i.test(e)?qp(body):body,(/charset="?([^";\s]+)/i.exec(ct)||[])[1]);
  if(/html/i.test(ct))r.html+=t;else r.plain+=t+'\n';return r}
 function read(raw){const p=part(raw,0),from=mimeWord(p.H('From')),a=(/<([^>]+)>/.exec(from)||[,from])[1].trim().toLowerCase(),t=Date.parse(p.H('Date').replace(/\(.*?\)/g,''));
- const h=clean(html2(struck(p.html))),pl=clean(p.plain);return{from:a,name:clean(from.replace(/<[^>]*>/,'').replace(/"/g,''))||a,subject:clean(mimeWord(utf8(p.H('Subject')))),text:h.length>=pl.length||h.length>40?h:pl,ts:t||0,rc:Date.parse(((/;([^;]*)$/.exec(p.H('Received'))||[])[1]||'').replace(/\(.*?\)/g,''))||0}}
+ const h=clean(html2(struck(p.html))),pl=clean(p.plain);return{from:a,name:clean(from.replace(/<[^>]*>/,'').replace(/"/g,''))||a,subject:clean(mimeWord(utf8(p.H('Subject')))),text:h.length>=pl.length||h.length>40?h:pl,html:p.html,ts:t||0,rc:Date.parse(((/;([^;]*)$/.exec(p.H('Received'))||[])[1]||'').replace(/\(.*?\)/g,''))||0}}
 
 /* ---- what is this email? ---- */
 const MONEY=/(?:US|CA|AU)?[$£€]\s?(\d[\d,]*(?:\.\d{1,2})?)/,num=s=>+String(s).replace(/,/g,'');
 const NOTMINE=/(password|verif|log ?in|sign ?in|your (purchase|refund)|you(’|')?(ve)? (just )?bought|thanks for (your order|shopping)|review|feedback|paid out|payout|deliver|on (its|the) way|has shipped|remind|don(’|')?t forget|price drop|liked your|started following|your offer|you made an offer|accepted|declined|expired|withdrawn|cancel)/i;
-const OFFER=/\b(new offer|(made|sent)( you)? an offer|(received|got|have|ve got) an? (new )?offer|offer (received|on your|for your|from)|offered( you)? [$£€])/i;
+const OFFER=/\b(new offer|(made|sent)( you)? an? (new |counter[ -]?)?offer|(received|got|have|ve got) an? (new )?offer|offer (received|on your|for your|from)|offered( you)? [$£€])/i;
 const SALE=/(\byou(’|')?(ve| have)? (just |been )?(sold|made a sale)\b|\byour (item|listing|order)?[^.\n]{0,60}\b(has|have|just|was)? ?(been )?sold\b|\b(it(’|')s|item|order) sold\b|^sold\b|\bsold!|\bnew (sale|order)\b|\bmade a sale\b|\b(bought|purchased) your\b)/i;
+/* Depop's own sale email: "Sale details", then title / Size / price for each item, "Ship to", "Buyer info", "Payment details" and "What you'll receive". */
+function receipt(L,items){
+ const at=(re,from=0)=>{const n=L.findIndex((l,x)=>x>=from&&re.test(l));return n},cost=l=>{const m=MONEY.exec(l||'');return m?num(m[1]):0};
+ const a=at(/^(sale|order|item) details:?$/i);if(a<0)return null;
+ let b=at(/^(ship(ping)?( it)? (to|address)|deliver to|buyer info|payment details|what you(’|')?ll receive)\b/i,a+1);if(b<0)b=Math.min(L.length,a+40);
+ const rows=[];let cur=null;
+ for(const l of L.slice(a+1,b)){const p=cost(l),rest=norm(l.replace(new RegExp(MONEY.source,'g'),'')),q=/^(?:qty|quantity)\s*:?\s*(\d{1,2})$|^x\s?(\d{1,2})$/i.exec(l);
+  if(q){if(cur)cur.n=Math.max(1,+(q[1]||q[2]));continue}
+  if(p&&rest.length<3){if(cur)cur.price=cur.price?Math.min(cur.price,p):p;continue}
+  if(/^(size|colou?r|brand|condition|sku|bundle|\d+ items?)\b\s*(:|#|$|discount)/i.test(l)||/^(one size|x{0,3}[sml]|\d{1,2}(["”]|\.5)?|view (item|listing|order).*)$/i.test(l)||rest.length<2||cur&&!cur.price&&cur.title==l)continue;
+  rows.push(cur={title:l.slice(0,120),price:0,n:1})}
+ if(!rows.length)return null;
+ // The same title twice is two of that item.
+ const got=[];for(const x of rows){const y=got.find(y=>y.title==x.title&&y.price==x.price);y?y.n+=x.n:got.push(x)}
+ for(const x of got){const t=norm(x.title.replace(/\s*(…|\.\.\.)\s*$/,'')),cut=/(…|\.\.\.)\s*$/.test(x.title);
+  const i=items.filter(i=>{const k=norm(i.match||i.name);return k&&((' '+t+' ').includes(' '+k+' ')||cut&&t.split(' ').length>2&&k.startsWith(t))}).sort((p,q)=>norm(q.match||q.name).length-norm(p.match||p.name).length)[0];
+  x.id=i?i.id:0;if(i)x.title=i.name}
+ // What really lands in the balance, after Depop's fees. A bundle shares it out by each item's price.
+ const w=at(/^(what you(’|')?ll (receive|get|earn)|you(’|')?ll (receive|get|earn)|your earnings|you earned?)\b/i,a);let pay=0;if(w>=0)for(let x=w;x<Math.min(L.length,w+4)&&!pay;x++)pay=cost(L[x]);
+ if(pay){const sum=got.reduce((s,x)=>s+x.price*x.n,0),cnt=got.reduce((s,x)=>s+x.n,0);got.forEach(x=>x.price=Math.round((sum?pay*x.price/sum:pay/cnt)*100)/100);
+  const off=Math.round((pay-got.reduce((s,x)=>s+x.price*x.n,0))*100)/100,y=got.find(x=>x.n==1);if(off&&y)y.price=Math.round((y.price+off)*100)/100}
+ const u=at(/^buyer info/i,a);let by='';if(u>=0)for(const l of L.slice(u+1,u+5)){if(!/^@?[\w.-]{1,30}$/.test(l))break;by=l.replace(/^@/,'')}
+ return{kind:'sale',by,items:got.map(x=>({id:x.id,title:x.title,price:x.price,amt:0,n:x.n}))}}
 function parse(m,items){
  const s=m.subject,t=m.text,head=t.slice(0,600);
  if(!/(@|\.)depop\.com$/.test(m.from))return{kind:'skip',why:'Not from Depop'};
@@ -138,6 +161,7 @@ function parse(m,items){
  if(!kind)return{kind:'skip',why:'Not a sale or an offer'};
 
  const T=t.replace(/\[was [^\]]*\]/g,' '),L=T.split('\n').map(l=>l.trim()).filter(Boolean),all=' '+norm(s+' '+T)+' ',key=i=>norm(i.match||i.name);
+ const sold=kind=='sale'&&receipt(L,items||[]);if(sold)return sold;
  // Every price in the email, minus shipping, fees, totals, savings and "was" prices.
  const G=new RegExp(MONEY.source,'g'),BAD=/shipping|postage|\bfees?\b|total|\btax\b|\bsave|saving|discount|% ?off|earn|payout|balance|credit|\bwas\b|original|\brrp\b|you(’|')?ll (get|receive)|protection/i,lone=l=>MONEY.test(l)&&norm(l.replace(G,'')).length<3;
  const P=[];L.forEach((l,n)=>{const m=l.match(G);if(!m)return;const bad=BAD.test(l)||(lone(l)&&n>0&&!MONEY.test(L[n-1])&&BAD.test(L[n-1])&&L[n-1].length<40);m.forEach(x=>P.push({n,bad,v:num(MONEY.exec(x)[1])}))});
@@ -153,7 +177,7 @@ function parse(m,items){
  const st=s+'\n'+T,by=nm((/(?:^|[\s(])@([\w.-]{2,30})\b/.exec(st)||[])[1])||nm((/\b([\w.-]{3,30}) (?:has |just )?(?:made|sent|bought|purchased|offered)\b/i.exec(st)||[])[1])||nm((/\b(?:buyer|bought by|sold to|purchased by|offer from)\s*:?\s+([\w.-]{3,30})/i.exec(st)||[])[1]);
  const said=+(/\b(\d{1,2}) items?\b/i.exec(st)||[])[1]||0,many=said>1||/\bbundle\b/i.test(st);
  // Titles sitting above a price.
- const skip=/^(hi|hey|hello|congrat|you|total|subtotal|shipping|postage|fee|view|see|open|accept|decline|counter|price|item price|size|qty|quantity|order|buyer|the depop|depop|item|offer|sold|condition|brand|colou?r|discount|thanks|thank you|cheers|love|regards|team depop)\b|team depop|depop team/i,isT=l=>l&&words(l).length>1&&l.length<200&&!MONEY.test(l)&&!skip.test(l)&&!BAD.test(l)&&!/[.!?]$/.test(l)&&!SALE.test(l)&&!OFFER.test(l);
+ const skip=/^(hi|hey|hello|congrat|you|total|subtotal|shipping|postage|fee|view|see|open|accept|decline|counter|price|item price|size|qty|quantity|order|buyer|the depop|depop|item|offer|sold|condition|brand|colou?r|discount|thanks|thank you|cheers|love|regards|team depop|find a|download|scan|print|make sure|here(’|')?s|now it|ship to|sale details|payment|pack up|covered by|learn more|next steps|need inspiration)\b|team depop|depop team|drop-?off|shipping label/i,isT=l=>l&&words(l).length>1&&l.length<200&&!MONEY.test(l)&&!skip.test(l)&&!BAD.test(l)&&!/[.!?]$/.test(l)&&!SALE.test(l)&&!OFFER.test(l);
  const rows=[];for(const p of P)if(!p.bad&&lone(L[p.n])){let b=null;for(let x=p.n-1;x>=Math.max(0,p.n-5);x--){if(P.some(q=>q.n==x&&!q.bad))break;if(isT(L[x])&&(!b||L[x].length>b.length))b=L[x]}
   const o=b?rows.find(r=>r.title==b):rows[rows.length-1];if(o)o.price=Math.min(o.price,p.v);else if(b)rows.push({title:b,price:p.v,n:p.n})}
  const qtyAt=n=>{for(const l of L.slice(n+1,n+7)){const m=/^(?:qty|quantity)\s*:?\s*(\d{1,2})$/i.exec(l)||/^x\s?(\d{1,2})$/i.exec(l);if(m)return Math.max(1,+m[1])}return 1};
@@ -175,6 +199,10 @@ function parse(m,items){
  return{kind,by,items:out.sort((a,b)=>a.at-b.at).map(({at,...x})=>x)}}
 
 /* ---- words and cards ---- */
+// The start of a listing title, for things that aren't on the list. Never says Y2K or relaxed.
+const drop=t=>String(t).replace(/\brelaxed[ -]fit\b|\brelaxed\b|\by2k\b/gi,' ').replace(/\s+/g,' ').replace(/\(\s*\)/g,'').replace(/\s+([,.!])/g,'$1').replace(/^[\s,.\-–|/&+]+/,'').trim();
+const brief=(t,max)=>{const w=drop(bare(t).replace(/\s*(…|\.\.\.)\s*$/,'')).split(' ');let o='';for(const x of w){if(o&&(o+' '+x).length>max)break;o+=(o?' ':'')+x}
+ for(let p='';p!=o;){p=o;o=o.replace(/[\s,.\-–|/&+(]+$/,'').replace(/\s(and|with|w|for|in|of|the|a|an|by|on|to|x)$/i,'')}return o||'an item'};
 // noun -> [singular, plural]; pairs are things you call "jeans" or "gloves", not "a jean".
 const ONE='necklace choker pendant bracelet bangle cuff ring brooch pin keychain charm belt buckle chain wallet purse handbag bag tote backpack hat cap beanie scarf bandana tie watch shirt t-shirt tee top tank thermal polo hoodie sweater sweatshirt cardigan jersey flannel henley blouse corset jacket coat bomber puffer windbreaker parka blazer vest dress skirt poster patch lighter figure plush lanyard mask'.split(' '),PAIR='gloves mittens jeans pants trousers cargos shorts jorts sweatpants joggers leggings shoes sneakers boots trainers heels loafers sandals slides earrings socks sunglasses glasses warmers'.split(' ');
 const SAME={'t shirt':'t-shirt',tees:'tee',jean:'jeans',glove:'gloves',shoe:'shoes',boot:'boots',sneaker:'sneakers',earring:'earrings',pant:'pants',trouser:'trousers',cargo:'cargos',sock:'socks',jort:'jorts',zip:'hoodie'},ART={necklace:'necklace',bracelet:'bracelet',cuff:'cuff',chain:'chain',belt:'belt',gloves:'gloves',shirt:'shirt',pants:'pants',jacket:'jacket',shoes:'shoes',chip:'necklace'};
@@ -184,13 +212,13 @@ function noun(title,art){const w=words(String(title).replace(/t-shirts?/gi,'tee'
  return f||ART[art]||''}
 const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
 // "a necklace", "a pair of gloves", "2 belts", "a bundle of gloves and jeans"
-function phrase(L){const m=new Map;L.forEach(x=>{const w=noun(x.title,x.art)||'?'+x.title;m.set(w,(m.get(w)||0)+x.n)});
+function phrase(L){const m=new Map,max=L.length>1?22:36;L.forEach(x=>{const w=(!x.e||x.i)&&noun(x.title,x.art)||'?'+brief(x.title,max);m.set(w,(m.get(w)||0)+x.n)});
  const say=(w,n,b)=>w[0]=='?'?(n>1?n+' of ':'')+w.slice(1):PAIR.includes(w)?(n>1?`${n} pairs of ${w}`:b?w:'a pair of '+w):n>1?n+' '+pl(w):an(w);
  if(m.size==1){const[[w,n]]=m;return say(w,n)}
- const p=[...m].sort((a,b)=>PAIR.includes(b[0])-PAIR.includes(a[0])).map(([w,n])=>say(w,n,1));return'a bundle of '+p.slice(0,-1).join(', ')+' and '+p[p.length-1]}
+ const p=[...m].sort((a,b)=>PAIR.includes(b[0])-PAIR.includes(a[0])).map(([w,n])=>say(w,n,1));return'a bundle of '+(p.length>3?p.slice(0,2).join(', ')+' and '+(p.length-2)+' more':p.slice(0,-1).join(', ')+' and '+p[p.length-1])}
 const gid=e=>e.uid?String(e.uid).replace(/-low$|\..*$/,''):e.g||e.id,cid=e=>(e.uid?'m':'e')+gid(e);
 const em=(S,k)=>{const x=S.em&&S.em[k];return x==null?{offer:'👀',msg:'💬',fb:'⭐'}[k]||'🤑':x};
-const cap=s=>s[0].toUpperCase()+s.slice(1),view=(S,E)=>E.map(e=>{const i=S.items.find(x=>x.id==e.item);return{e,i,title:i?i.match&&noun(i.match)?i.match:i.name:e.t||'',name:i?i.name:e.t||'',art:i?i.art:e.cat,n:e.n||1}});
+const cap=s=>s[0].toUpperCase()+s.slice(1),view=(S,E)=>E.map(e=>{const i=S.items.find(x=>x.id==e.item);return{e,i,title:i?i.match&&noun(i.match)?i.match:i.name:e.t||'',name:drop(i?i.name:e.t||''),art:i?i.art:e.cat,n:e.n||1}});
 const total=V=>Math.round(V.reduce((a,x)=>a+(x.e.price||(x.i?x.i.price:0))*x.n,0)*100)/100;
 function headline(S,E){const V=view(S,E),e=E[0],to=e.by?' to @'+e.by:'',m=em(S,e.k=='offer'?'offer':'sold');
  return (e.k=='offer'?(e.by?'@'+e.by:'Someone')+(e.amt?' offered '+cash(e.amt):' sent you an offer'):`You just sold ${phrase(V)}${to}${(!S.on||S.on.price!==0)&&total(V)?' for '+cash(total(V)):''}`)+(m?' '+m:'')}
@@ -254,4 +282,4 @@ function notice(stJSON,title,body,now){let S;try{S=JSON.parse(stJSON)}catch(e){}
  const m=em(S,{sale:'sold'}[kind]||kind);if(m)c.headline+=' '+m;
  return JSON.stringify(r)}
 const describe=p=>p.items?p.items.map(x=>(x.n>1?x.n+' x ':'')+x.title.slice(0,70)+', '+(p.kind=='offer'?'offer '+cash(x.amt)+(x.price?' of '+cash(x.price):''):cash(x.price))).join('; ')+(p.by?', @'+p.by:''):p.why;
-return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,headline,note,card,cards,gone,cid,apply,act,background,notice}})();
+return{CAT,sort,words,norm,cash,need,isLow,read,parse,describe,noun,phrase,brief,headline,note,card,cards,gone,cid,apply,act,background,notice}})();

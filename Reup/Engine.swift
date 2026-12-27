@@ -54,9 +54,12 @@ import UserNotifications
             await Cards.sync([], currentLook)
             try? await Task.sleep(for: .seconds(14))
             for one in j.components(separatedBy: "||") {
-                let p = one.components(separatedBy: "|"), w = MailWait()
-                let n = await depopAlert(p[0], p.last ?? "")
+                let hold = one.hasPrefix("~"), p = one.replacingOccurrences(of: "~", with: "").components(separatedBy: "|"), w = MailWait()
+                if hold { try? await Task.sleep(for: .seconds(12)) }
+                w.warm()
+                let n = await depopAlert(p[0], p.last ?? "", mayHold: hold)
                 _ = await waitForMail(n, w, seconds: 45)
+                await reveal(n)
                 await gaveUp(n)
                 w.close()
             }
@@ -64,6 +67,7 @@ import UserNotifications
         #endif
         Task {
             await askForNotifications(onlyIfNew: true)
+            Awake.shared.askIfNew()
             Push.shared.begin()
             if !Online.shared.on { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle) }
             sendStatus()
@@ -110,13 +114,15 @@ import UserNotifications
         log = []
         sendStatus()
         Watcher.shared.restart()
+        Awake.shared.askIfNew()
+        Awake.shared.resume()
         if !Online.shared.on { Task { await Hub.refresh(look: currentLook, on: liveOn && Mailbox.account != nil, keep: keepIdle) } }
     }
 
     /// Online alerts were just switched on or off.
     func onlineChanged() async {
         if Online.shared.on {
-            Awake.shared.set(false)
+            Awake.shared.resume()
             await Hub.set([], currentLook, keep: false)
         } else {
             await Cards.sync([], currentLook)
@@ -218,7 +224,7 @@ import UserNotifications
         case "mailOff":
             if Online.shared.on { web?.tell(["t": "say", "s": "Turn off online alerts first"]); return }
             Mailbox.forget()
-            Awake.shared.set(false)
+            Awake.shared.resume()
             mailboxChanged()
         case "mailCheck": Task { await checkMail() }
         case "inbox": inbox(str("q"), b["before"] as? Int)
@@ -234,7 +240,7 @@ import UserNotifications
     private func decode<T: Decodable>(_ s: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(s.utf8)) }
 
     func sendStatus() {
-        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "notice": store.double(forKey: "noticeAt"), "mail": NSNull()]
+        var m: [String: Any] = ["t": "status", "notif": notif, "live": ActivityAuthorizationInfo().areActivitiesEnabled, "log": log, "instant": Awake.shared.state, "watching": Watcher.shared.connected, "online": Online.shared.status, "push": Push.shared.ready, "auto": store.bool(forKey: "autoWorks"), "notice": store.double(forKey: "noticeAt"), "hist": store.array(forKey: "hist") ?? [], "mail": NSNull()]
         if let a = Mailbox.account {
             m["mail"] = ["on": 1, "user": a.user, "last": store.double(forKey: "mailChecked"), "err": mailError ?? "", "busy": busy ? 1 : 0] as [String: Any]
         }
@@ -437,6 +443,17 @@ import UserNotifications
         }
     }
 
+    private var brain: (JSContext, Date)?
+    /// The page's reading rules, kept ready between uses.
+    private func core() -> JSContext? {
+        let u = Pages.dir.appendingPathComponent("core.js"), d = (try? FileManager.default.attributesOfItem(atPath: u.path))?[.modificationDate] as? Date ?? .distantPast
+        if let (c, t) = brain, t == d { c.exception = nil; return c }
+        guard let c = JSContext(), let src = try? String(contentsOf: u, encoding: .utf8) else { return nil }
+        c.evaluateScript(src)
+        brain = (c, d)
+        return c
+    }
+
     // MARK: Depop's own notifications
 
     /// A card made from a Depop notification. A sale or offer is swapped for the full version once its email is read.
@@ -447,6 +464,8 @@ import UserNotifications
         var at: Double
         var mail: Bool
         var done = false
+        /// Not shown yet, because Reup is awake and expects to have the real details in a moment.
+        var held = false
     }
     private var stands: [Stand] {
         get { store.string(forKey: "stands").flatMap { decode($0) } ?? [] }
@@ -473,15 +492,14 @@ import UserNotifications
         // Once you have opened Reup they leave after 5 minutes, like offers do.
         if front, clears { for i in l.indices where l[i].card.exp ?? 0 == 0 { l[i].card.exp = now + 300_000 } }
         stands = l
-        return (l.filter { !$0.done }.map(\.card) + cards).sorted { ($0.ts ?? 0) > ($1.ts ?? 0) }
+        return (l.filter { !$0.done && !$0.held }.map(\.card) + cards).sorted { ($0.ts ?? 0) > ($1.ts ?? 0) }
     }
 
     /// The Depop app just showed a notification. Its words go up at once; nothing waits for the mail server.
-    func depopAlert(_ title: String, _ body: String) async -> Waiting {
+    func depopAlert(_ title: String, _ body: String, mayHold: Bool = true) async -> Waiting {
         let t0 = Date()
         store.set(t0.timeIntervalSince1970 * 1000, forKey: "noticeAt")
-        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return Waiting(id: nil, mail: true, since: t0) }
-        js.evaluateScript(src)
+        guard let js = core() else { return Waiting(id: nil, mail: true, since: t0) }
         guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("notice", withArguments: [savedState ?? "", title, body])?.toString(), let n: Notice = decode(out) else { return Waiting(id: nil, mail: true, since: t0) }
         log = Array(([["s": title.isEmpty && body.isEmpty ? "Depop notification (no text passed on)" : "\(title) \(body)", "r": n.kind.isEmpty ? "skip" : n.kind, "n": "Notification from the Depop app"]] + log).prefix(20))
         reupLog.notice("depop alert kind=\(n.kind, privacy: .public) mail=\(n.mail)")
@@ -493,10 +511,29 @@ import UserNotifications
         }
         guard var c = n.card else { return Waiting(id: nil, mail: n.mail && Mailbox.account != nil, since: t0) }
         if n.mail, Mailbox.account == nil { c.left = "Tap to open Depop" }
-        stands.append(Stand(card: c, by: n.by, at: t0.timeIntervalSince1970 * 1000, mail: n.mail))
+        if !n.mail {
+            // Emails become events in the page. Messages and feedback don't, so remember them for the list of past notifications.
+            let h: [String: Any] = ["ts": t0.timeIntervalSince1970 * 1000, "kind": c.kind, "t": c.headline, "s": c.left.hasPrefix("Tap to") ? "" : c.left]
+            store.set(Array(([h] + (store.array(forKey: "hist") as? [[String: Any]] ?? [])).prefix(40)), forKey: "hist")
+            sendStatus()
+        }
+        let hold = mayHold && n.mail && Awake.shared.checking
+        stands.append(Stand(card: c, by: n.by, at: t0.timeIntervalSince1970 * 1000, mail: n.mail, held: hold))
+        if hold {
+            reupLog.notice("depop alert held, Reup is checking by itself")
+            return Waiting(id: c.id, mail: true, since: t0)
+        }
         if !(await Hub.add(c, currentLook)) { post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" || c.kind == "msg" ? "msg" : "") }
         reupLog.notice("depop alert shown after \(Date().timeIntervalSince(t0), format: .fixed(precision: 2)) s")
         return Waiting(id: c.id, mail: n.mail && Mailbox.account != nil, since: t0)
+    }
+
+    /// Reup was awake but the email still isn't in, so show Depop's words after all.
+    func reveal(_ w: Waiting) async {
+        guard let id = w.id, let i = stands.firstIndex(where: { $0.card.id == id && $0.held }) else { return }
+        stands[i].held = false
+        let c = stands[i].card
+        if !(await Hub.add(c, currentLook)) { post(Note(id: c.id, title: c.headline, body: c.left), c.kind == "offer" ? "msg" : "") }
     }
 
     private func open(_ w: Waiting) -> Bool { w.id.map { id in stands.contains { $0.card.id == id } } ?? w.mail }
@@ -510,7 +547,7 @@ import UserNotifications
             // A notification Reup didn't recognise gets one good look, no more.
             if gone >= seconds || w.id == nil && gone > 8 { return w.id == nil }
             tick?(gone)
-            await m.step(a, min(5, max(1, seconds - gone)))
+            await m.step(a, min(Date().timeIntervalSince(w.since) < 90 ? 2 : 5, max(1, seconds - gone)))
         }
         return true
     }
@@ -532,6 +569,8 @@ import UserNotifications
             if let i = stands.firstIndex(where: { $0.mail && $0.card.kind == kind && Self.same($0.by, by) }) {
                 if stands[i].done, kind == "offer" { done.insert("m" + mail) }
                 since = stands[i].at
+                // Nothing was shown for it yet, so this one still needs its sound.
+                if stands[i].held { all = false }
                 stands.remove(at: i)
             } else {
                 all = false
@@ -552,8 +591,7 @@ import UserNotifications
         guard !fresh.isEmpty else { if r.mails.isEmpty { Mailbox.remember(r) }; return 0 }
         let mails = fresh.map { ["uid": $0.uid, "raw": $0.raw, "old": $0.old, "now": now] as [String: Any] }
         func text(_ o: Any) -> String { (try? JSONSerialization.data(withJSONObject: o)).map { String(decoding: $0, as: UTF8.self) } ?? "[]" }
-        guard let js = JSContext(), let src = try? String(contentsOf: Pages.dir.appendingPathComponent("core.js"), encoding: .utf8) else { return 0 }
-        js.evaluateScript(src)
+        guard let js = core() else { return 0 }
         guard let out = js.objectForKeyedSubscript("Reup")?.invokeMethod("background", withArguments: [savedState ?? "", text(pending), text(mails), text(acts)])?.toString(),
               js.exception == nil, let o = try? JSONSerialization.jsonObject(with: Data(out.utf8)) as? [String: Any] else {
             mailError = "Couldn't read the emails"

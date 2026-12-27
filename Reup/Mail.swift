@@ -84,6 +84,10 @@ enum Mailbox {
         try await c.start()
     }
 
+    private static func ahead(_ known: Int) -> String { "UID \(known + 1):* FROM \"depop\"" }
+    /// What to look for straight after login, so the answer comes back in the same trip.
+    static var aheadNow: String? { d.string(forKey: "mailValidity") == nil ? nil : ahead(d.integer(forKey: "mailLast")) }
+
     static func fetch(_ a: Account) async throws -> Result {
         let c = IMAP(a)
         defer { c.close() }
@@ -93,7 +97,8 @@ enum Mailbox {
 
     static func fetch(_ c: IMAP, _ box: (validity: String, next: Int)) async throws -> Result {
         let known = d.string(forKey: "mailValidity") == box.validity ? d.integer(forKey: "mailLast") : -1
-        var ids = try await c.search(known < 0 ? "FROM \"depop\"" : "UID \(known + 1):* FROM \"depop\"").sorted()
+        var ids: [Int]
+        if known >= 0, let early = c.takeAhead() { ids = early.sorted() } else { ids = try await c.search(known < 0 ? "FROM \"depop\"" : ahead(known)).sorted() }
         // First connection: show the latest few in the log, but don't replay old sales.
         if known < 0 { ids = Array(ids.suffix(8)) } else { ids = Array(ids.filter { $0 > known }.prefix(25)) }
         var out: [Mail] = []
@@ -108,14 +113,27 @@ enum Mailbox {
     private var line: IMAP?
     private var box = (validity: "", next: 0)
     private var idle = true
+    private var opening: Task<(IMAP, (validity: String, next: Int)), Error>?
+
+    /// Starts connecting right away, while the card is still being made.
+    func warm() {
+        guard line == nil, opening == nil, let a = Mailbox.account else { return }
+        opening = Task {
+            let c = IMAP(a)
+            do { return (c, try await c.start(limit: 10, ahead: Mailbox.aheadNow)) } catch { c.close(); throw error }
+        }
+    }
 
     /// Looks for new mail, then waits up to this long for the server to say one arrived.
     func step(_ a: Mailbox.Account, _ seconds: Double) async {
         do {
             if line == nil {
-                let c = IMAP(a)
+                warm()
+                guard let o = opening else { return }
+                opening = nil
+                let (c, b) = try await o.value
                 line = c
-                box = try await c.start(limit: 10)
+                box = b
                 c.allow(600)
                 await Engine.shared.took(try await Mailbox.fetch(c, box))
                 idle = try await c.canIdle()
@@ -135,6 +153,7 @@ enum Mailbox {
     func close() {
         line?.close()
         line = nil
+        if let o = opening { opening = nil; Task { (try? await o.value)?.0.close() } }
     }
 }
 
@@ -149,7 +168,9 @@ final class IMAP: @unchecked Sendable {
 
     init(_ a: Mailbox.Account) {
         self.a = a
-        var p = NWParameters.tls
+        let tcp = NWProtocolTCP.Options()
+        tcp.noDelay = true
+        var p = NWParameters(tls: .init(), tcp: tcp)
         #if DEBUG
         if a.host == "127.0.0.1" { p = .tcp }
         #endif
@@ -162,18 +183,26 @@ final class IMAP: @unchecked Sendable {
         conn.cancel()
     }
 
-    @discardableResult func start(limit: Double = 25) async throws -> (validity: String, next: Int) {
+    @discardableResult func start(limit: Double = 25, ahead: String? = nil) async throws -> (validity: String, next: Int) {
         let c = conn
         guardTask = Task { try? await Task.sleep(nanoseconds: UInt64(limit * 1e9)); if !Task.isCancelled { c.cancel() } }
-        c.start(queue: .global(qos: .utility))
+        c.start(queue: .global(qos: .userInitiated))
         guard try await line().text.hasPrefix("* OK") else { throw Mailbox.Problem(text: "That server isn't a mailbox server") }
-        do { _ = try await run("LOGIN \(try quote(a.user)) \(try quote(a.pass))") } catch let e as Refused {
+        // Sent together instead of one by one. Each separate question costs a full trip to the server and back.
+        let login = try await send("LOGIN \(try quote(a.user)) \(try quote(a.pass))"), examine = try await send("EXAMINE INBOX")
+        var look: String?
+        if let ahead { look = try await send("UID SEARCH \(ahead)") }
+        do { _ = try await answer(login) } catch let e as Refused {
             throw Mailbox.Problem(text: e.text.uppercased().contains("UNAVAILABLE") ? "The mail server is busy" : "Email or password not accepted")
         }
-        let r = try await run("EXAMINE INBOX").map(\.text).joined(separator: "\n")
+        let r = try await answer(examine).map(\.text).joined(separator: "\n")
+        if let look { early = Self.ids(try await answer(look)); news = false }
         func num(_ k: String) -> String { r.range(of: "\(k) ").map { String(r[$0.upperBound...].prefix { $0.isNumber }) } ?? "" }
         return (num("UIDVALIDITY"), Int(num("UIDNEXT")) ?? 0)
     }
+
+    private var early: [Int]?
+    func takeAhead() -> [Int]? { defer { early = nil }; return early }
 
     /// Gives a slow command more time than the usual 25 seconds.
     func allow(_ seconds: Double) {
@@ -232,12 +261,21 @@ final class IMAP: @unchecked Sendable {
 
     func search(_ q: String) async throws -> [Int] {
         news = false
-        return try await run("UID SEARCH \(q)").filter { $0.text.uppercased().hasPrefix("* SEARCH") }.flatMap { $0.text.split(separator: " ").compactMap { Int($0) } }
+        return Self.ids(try await run("UID SEARCH \(q)"))
     }
 
+    private static func ids(_ l: [Line]) -> [Int] { l.filter { $0.text.uppercased().hasPrefix("* SEARCH") }.flatMap { $0.text.split(separator: " ").compactMap { Int($0) } } }
+
     func message(_ uid: Int) async throws -> String? {
-        let r = try await run("UID FETCH \(uid) (BODY.PEEK[]<0.400000>)")
-        return r.compactMap(\.literal).first.map { String(data: $0, encoding: .isoLatin1) ?? "" }
+        // The words come first and shipping labels after, so stop as soon as the words are complete.
+        var all = Data()
+        let step = 100_000
+        while all.count < 600_000 {
+            guard let d = try await run("UID FETCH \(uid) (BODY.PEEK[]<\(all.count).\(step)>)").compactMap(\.literal).first else { break }
+            all.append(d)
+            if d.count < step || all.range(of: Data("</html>".utf8)) != nil { break }
+        }
+        return all.isEmpty ? nil : String(data: all, encoding: .isoLatin1) ?? ""
     }
 
     private struct Refused: Error { var text: String }
@@ -248,12 +286,18 @@ final class IMAP: @unchecked Sendable {
         return "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
     }
 
-    private func run(_ cmd: String) async throws -> [Line] {
+    private func run(_ cmd: String) async throws -> [Line] { try await answer(try await send(cmd)) }
+
+    private func send(_ cmd: String) async throws -> String {
         n += 1
         let tag = "R\(n)"
         try await withCheckedThrowingContinuation { (k: CheckedContinuation<Void, Error>) in
             conn.send(content: Data("\(tag) \(cmd)\r\n".utf8), completion: .contentProcessed { e in if let e { k.resume(throwing: e) } else { k.resume() } })
         }
+        return tag
+    }
+
+    private func answer(_ tag: String) async throws -> [Line] {
         var out: [Line] = []
         while true {
             let l = try await line()

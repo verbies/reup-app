@@ -9,7 +9,7 @@ let r=run([html('=?UTF-8?B?'+Buffer.from('You’ve sold an item 🎉').toString(
 ok(r.notes[0].title,'You just sold a necklace to @claude 🤑');ok(r.events[0].item,1);A.match(r.notes[0].body,/\$18\. 5 left/);ok([r.cards[0].count,r.cards[0].act],[1,'repost']);
 // bundle: one listed, one not
 r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>Size: W32</p><p>$45.00</p><p>Shipping</p><p>$7.00</p><p>Total</p><p>$67.00</p>')]);
-ok(r.notes.length,1);ok(r.notes[0].title,'You just sold a bundle of gloves and jeans to @claude 🤑');ok(r.events.map(e=>e.price),[15,45]);ok([r.cards[0].count,r.cards[0].right],[2,'2 items, $60']);
+ok(r.notes.length,1);ok(r.notes[0].title,'You just sold a bundle of gloves and Baggy carpenter jeans to @claude 🤑');ok(r.events.map(e=>e.price),[15,45]);ok([r.cards[0].count,r.cards[0].right],[2,'2 items, $60']);
 // two of the same
 const b2=S=>{const s=JSON.parse(S);s.items[1].qty=5;s.em={sold:'🔥'};return JSON.stringify(s)};
 r=run([html('You sold an item','<p>@claude bought your item</p><p>Double row studded belt black emo</p><p>Qty: 2</p><p>$28.00</p>')],b2(S()));ok(r.notes[0].title,'You just sold 2 belts to @claude 🔥');A.match(r.notes[0].body,/3 left/);
@@ -37,7 +37,7 @@ A.equal(R.background('','','[{"uid":"1","raw":"junk"}]').includes('skip'),true);
 const off=JSON.parse(S());off.on.sold=0;off.on.push=0;r=run([one],JSON.stringify(off));ok([r.notes.length,r.cards.length,r.events.length,r.push],[0,0,1,false]);
 for(const [t,w] of [['Vintage Tee Shirt Band','a shirt'],['Star keychain','a keychain'],['Weird thing','Weird thing'],['Silver rings','a ring'],['Leather boots size 9','a pair of boots']])ok(R.phrase([{title:t,n:1}]),w);
 const pr=JSON.parse(S());pr.on.price=1;r=run([html('You sold an item','<p>@claude bought your item</p><p>7mm cuban bracelet stainless</p><p><s>$12.00</s> $10.09</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bracelet to @claude for $10.09 🤑');
-r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>$45.50</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bundle of gloves and jeans to @claude for $60.50 🤑');
+r=run([html('You sold 2 items','<p>Sold to @claude</p><p>Distressed fingerless gloves grey</p><p>$15.00</p><p>Baggy carpenter jeans 32x30</p><p>$45.50</p>')],JSON.stringify(pr));ok(r.cards[0].headline,'You just sold a bundle of gloves and Baggy carpenter jeans to @claude for $60.50 🤑');
 {const T=JSON.parse(S()),t=Date.now();T.ev=[{uid:'5-1',k:'offer',item:4,price:12,amt:9,by:'x',open:1,ts:t-36e5}];ok(R.cards(T,t).length,1,'unopened offers stay');T.ev[0].op=t-299e3;ok(R.cards(T,t).length,1);ok(R.cards(T,t)[0].exp,T.ev[0].op+3e5);T.ev[0].op=t-301e3;ok(R.cards(T,t).length,0);T.on.offx=0;ok(R.cards(T,t).length,1);T.ev[0].k='sold';T.ev[0].item=0;T.on.offx=1;ok(R.cards(T,t).length,1,'sales stay')}
 {const T=JSON.parse(S());T.seen=['9-1'];ok(run([one],JSON.stringify(T)).events.length,0,'already seen')}
 {const n=(t,b,o)=>JSON.parse(R.notice(JSON.stringify({...JSON.parse(S()),em:{sold:'💸',offer:'💰'},...o}),t,b,1));
@@ -51,4 +51,12 @@ ok(n('Leave feedback for @claude','How was your order?').card,undefined);ok(n('c
 ok(n('Big sale','Up to 50% off today').kind,'');ok(n('','').mail,true);ok(n('','').card,undefined);ok(n('claude','hi',{on:{msg:0}}).card,undefined);ok(n('@claude left you feedback','',{on:{fb:0}}).card,undefined)}
 {const m=html('You have a new offer','<p>Hi verb,</p><p>@claude has sent you an offer</p><p>$19.00</p><p>You have 24 hours to accept, counter or decline.</p><p>Thanks,</p><p>Team Depop</p>'),q=run([m]);
 ok(q.cards[0].headline.startsWith('@claude offered $19'),true);ok(/Team|Thanks| for /.test(q.cards[0].headline),false);ok(q.cards[0].pct,-1);ok(q.events[0].t,'Offer from @claude')}
+{const sale=(rows,pay,buyer)=>html('You’ve made a sale on Depop! Here’s your USPS label',['Here’s what happens next.','You’ve made a sale!','Now it’s time to ship – here’s your prepaid shipping label.','Make sure to drop it off before Wed, Jan 6. The faster you ship, the faster you get paid.','Find a drop-off location','Download shipping label','Sale details',...rows,'Ship to','Some Person','1 Main St Apt 2','Nashville','TN 37221','US','Buyer info',...buyer,'100M+ items have been given a second life by Depop users since we were founded.','Payment details','Item price','$17.00','Payment processing fee (?',')','–$0.73','Buyer paid for shipping','What you’ll receive',pay,'Your payments will be automatically transferred to your Depop balance.','Pack up your item(s)'].map(x=>'<p>'+x+'</p>').join(''));
+let q=run([sale(['Dickies dark gray double knee straight leg…','Size: 32"','$17.00'],'$16.02',['j','jacketlovermoneygang'])]);
+ok(q.events.map(e=>[e.t,e.price,e.by,e.n]),[['Dickies dark gray double knee straight leg…',16.02,'jacketlovermoneygang',1]]);ok(q.notes[0].title,'You just sold Dickies dark gray double knee to @jacketlovermoneygang 🤑');
+q=run([sale(['Y2K relaxed fit baggy Southpole jeans…','Size: 34"','$6.75'],'$6.02',['oldmantyler'])]);ok(q.notes[0].title,'You just sold baggy Southpole jeans to @oldmantyler 🤑');ok(/y2k|relaxed/i.test(JSON.stringify([q.notes,q.cards])),false);
+q=run([sale(['Dickies dark gray double knee straight leg…','Size: 32"','$20.00','Vintage Carhartt Detroit jacket brown…','Size: L','$30.00'],'$45.00',['kai'])]);
+ok(q.events.map(e=>e.price),[18,27]);ok(q.notes[0].title,'You just sold a bundle of Dickies dark gray and Vintage Carhartt to @kai 🤑');
+q=run([sale(['Grunge skull chain neckl…','Size: One size','$24.00'],'$22.50',['kai'])]);ok(q.events[0].item>0,true);ok(q.events[0].price,22.5);
+ok(run([html('@cmachoxsells has sent you a counter offer','<p>@cmachoxsells has sent you a counter offer</p><p>$21.00</p>')]).notes[0].title,'@cmachoxsells offered $21 👀')}
 console.log('core ok');

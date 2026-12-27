@@ -5,6 +5,7 @@ import Foundation
 @MainActor final class Watcher {
     static let shared = Watcher()
     private(set) var connected = false
+    var fresh: Bool { connected && Date().timeIntervalSince(heard) < 300 }
     private var task: Task<Void, Never>?
     private var line: IMAP?
     private var heard = Date.distantPast
@@ -73,19 +74,32 @@ import Foundation
     static let shared = Awake()
     private let m = CLLocationManager()
     private var session: CLBackgroundActivitySession?
-    private var wanted: Bool { get { UserDefaults.standard.bool(forKey: "instant") } set { UserDefaults.standard.set(newValue, forKey: "instant") } }
+    /// On unless you switch it off.
+    private var wanted: Bool { get { UserDefaults.standard.object(forKey: "autoCheck") as? Bool ?? true } set { UserDefaults.standard.set(newValue, forKey: "autoCheck") } }
 
     private override init() {
         super.init()
         m.delegate = self
+        NotificationCenter.default.addObserver(forName: .NSProcessInfoPowerStateDidChange, object: nil, queue: .main) { _ in
+            Task { @MainActor in
+                Awake.shared.resume()
+                Engine.shared.sendStatus()
+            }
+        }
     }
 
+    /// Reup is awake and has a working line to the mailbox, so it doesn't need Depop's notification.
+    var checking: Bool { state == "on" && session != nil && Watcher.shared.fresh }
+
+    /// Asks once for the location permission this needs.
+    func askIfNew() { if wanted, Mailbox.account != nil, !Online.shared.on, m.authorizationStatus == .notDetermined { m.requestWhenInUseAuthorization() } }
+
     var state: String {
-        if !wanted { return "off" }
+        if !wanted || Online.shared.on { return "off" }
         switch m.authorizationStatus {
-        case .authorizedAlways, .authorizedWhenInUse: return "on"
+        case .authorizedAlways, .authorizedWhenInUse: return ProcessInfo.processInfo.isLowPowerModeEnabled ? "low" : "on"
         case .denied, .restricted: return "denied"
-        default: return "off"
+        default: return "ask"
         }
     }
 
@@ -98,7 +112,7 @@ import Foundation
 
     /// Must run while Reup is on screen.
     func resume() {
-        guard state == "on" else {
+        guard state == "on", Mailbox.account != nil else {
             m.stopUpdatingLocation()
             session?.invalidate()
             session = nil
