@@ -285,7 +285,7 @@ import UserNotifications
         }
     }
 
-    static let pingID = "reup.step."
+    nonisolated static let pingID = "reup.step."
     private var pinging = false
     /// Whether the quiet notification needs a banner before iPhone hands it to the automation. Found out by Test.
     private(set) var pingBanner: Bool { get { store.bool(forKey: "pingBanner") } set { store.set(newValue, forKey: "pingBanner") } }
