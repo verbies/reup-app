@@ -15,7 +15,7 @@ class H(socketserver.StreamRequestHandler):
         except OSError:pass
     def go(s):
         # A web request talks first, a mail app waits for the greeting.
-        if select.select([s.connection],[],[],.25)[0]:
+        if select.select([s.connection],[],[],.7)[0]:
             q=s.rfile.readline().decode().split()[1]
             if q=='/deliver' and NEW:box[max(box)+1]=NEW.pop(0);log('--- EMAIL ARRIVED')
             elif q=='/sample':
