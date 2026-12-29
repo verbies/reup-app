@@ -230,6 +230,15 @@ import UserNotifications
         case "inbox": inbox(str("q"), b["before"] as? Int)
         case "mailOpen": if let u = b["uid"] as? Int { openMail(u) }
         case "copy": UIPasteboard.general.string = str("s")
+        case "keysRead":
+            // The clipboard only when you ask, because iPhone may show a paste question for it.
+            let clip = b["clip"] as? Bool ?? false
+            let k = clip ? KeySet.read(UIPasteboard.general.string) : KeyVault.read()
+            web?.tell(["t": "keys", "s": k?.only == "" ? k!.json : "", "clip": clip, "sync": k?.by == "keys" && !clip])
+        case "keysWrite":
+            if let k = KeySet.read(str("s")) { KeyVault.write(k) }
+            UIPasteboard.general.string = str("s")
+        case "keysSettings": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
         case "export": web?.saveFile(str("name"), str("s"))
         case "import": web?.pickFile()
         case "go": go(str("k"), test: b["test"] as? Bool ?? false)

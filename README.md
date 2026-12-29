@@ -26,3 +26,6 @@ The app pairs with it once; it stores the login only in that Cloudflare account,
 A Shortcuts automation (iOS 27, trigger: Notification from Depop) runs the Reup action "Show Depop alert". iPhone runs it with Reup closed and lets it start a live card, so it needs no push key and no server. The checker in `server/` is only for certificates whose owner has an APNs key.
 
 While Reup is in the app switcher it checks the mailbox itself (location keeps it awake), and the automation only steps in when that is off, in Low Power Mode, or when Reup is swiped away.
+
+## Keyboard
+`ReupKeys/` is a custom keyboard that keeps texts as bubbles and types them whole. It has its own storage. Where the signing allows a shared Keychain entry it stays in step with Reup, otherwise the clipboard or a file carries everything (`Shared/KeySet.swift`).

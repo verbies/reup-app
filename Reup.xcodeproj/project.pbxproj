@@ -41,6 +41,10 @@
 			isa = PBXBuildFile;
 			fileRef = 50F17B1AEE16B9B1A9FAA9CF;
 		};
+		3DF72712455A531776B14EDC = {
+			isa = PBXBuildFile;
+			fileRef = B5072DD2F928385425271952;
+		};
 		454A97D9287B8C39DB0988C3 = {
 			isa = PBXBuildFile;
 			fileRef = 8CFC80ABB03D20A30D3D6CF0;
@@ -57,9 +61,18 @@
 			isa = PBXBuildFile;
 			fileRef = 8DB0ECF580ED2D6E648BC4EF;
 		};
-		269605D45C104F12CBCDC8FB = {
+		0E4F13001DA14D3A1EEC495C = {
 			isa = PBXBuildFile;
 			fileRef = 347B68A98C6430AE26B6FC3A;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		E55007FE3739AB1C2E9D5E8B = {
+			isa = PBXBuildFile;
+			fileRef = 39C8D991FAA760F2EC1E889D;
 			settings = {
 				ATTRIBUTES = (
 					RemoveHeadersOnCopy,
@@ -78,6 +91,26 @@
 			isa = PBXBuildFile;
 			fileRef = 9AC18CE0FA2764B490BDD336;
 		};
+		E1E8DE2C610E75D1287DF519 = {
+			isa = PBXBuildFile;
+			fileRef = 653A1BF9C53D7CF508A4A266;
+		};
+		4D699FA17A9F7D9F76BFAAAD = {
+			isa = PBXBuildFile;
+			fileRef = 6B51DF533BBF77D9B0571F6C;
+		};
+		83B252CADA55DA3D66CDDBB4 = {
+			isa = PBXBuildFile;
+			fileRef = 027958C35A10A79BF6935062;
+		};
+		E121BD2A0F97E480FA359813 = {
+			isa = PBXBuildFile;
+			fileRef = 82A2B7C605778F1D1239D954;
+		};
+		0BAAFAD27188BD279DDD45ED = {
+			isa = PBXBuildFile;
+			fileRef = B5072DD2F928385425271952;
+		};
 		5123A900F6D049D4C29F9E06 = {
 			isa = PBXBuildFile;
 			fileRef = F8125DF582E4EBB1B6B212C3;
@@ -88,6 +121,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 55F2566BFC1781ED514BE0CE;
 			remoteInfo = ReupLive;
+		};
+		EF09E362E7C856785A11016F = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 890934F1CB39E8EB1F7D373D;
+			remoteInfo = ReupKeys;
 		};
 		8B1DD521BB677FB2A127919B = {
 			isa = PBXContainerItemProxy;
@@ -102,7 +142,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				269605D45C104F12CBCDC8FB,
+				0E4F13001DA14D3A1EEC495C,
+				E55007FE3739AB1C2E9D5E8B,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -177,6 +218,13 @@
 			name = ReupActivity.swift;
 			sourceTree = SOURCE_ROOT;
 		};
+		B5072DD2F928385425271952 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Shared/KeySet.swift;
+			name = KeySet.swift;
+			sourceTree = SOURCE_ROOT;
+		};
 		8CFC80ABB03D20A30D3D6CF0 = {
 			isa = PBXFileReference;
 			lastKnownFileType = folder.assetcatalog;
@@ -226,6 +274,41 @@
 			name = Assets.xcassets;
 			sourceTree = SOURCE_ROOT;
 		};
+		39C8D991FAA760F2EC1E889D = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = ReupKeys.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		653A1BF9C53D7CF508A4A266 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupKeys/Keyboard.swift;
+			name = Keyboard.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		6B51DF533BBF77D9B0571F6C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupKeys/Parts.swift;
+			name = Parts.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		027958C35A10A79BF6935062 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupKeys/Look.swift;
+			name = Look.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		82A2B7C605778F1D1239D954 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReupKeys/Themes.swift;
+			name = Themes.swift;
+			sourceTree = SOURCE_ROOT;
+		};
 		FDDD5A0055DFEB7D30B03AE9 = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
@@ -244,6 +327,13 @@
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
 			path = Reup/Info.plist;
+			name = Info.plist;
+			sourceTree = SOURCE_ROOT;
+		};
+		8F69D60B71074DEFAD2F1141 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = ReupKeys/Info.plist;
 			name = Info.plist;
 			sourceTree = SOURCE_ROOT;
 		};
@@ -268,6 +358,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		52C17C4483669A75B937ADDE = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		67D03E252EA7C0257DD22BBF = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -280,6 +377,7 @@
 			children = (
 				882E3C7CF1177CE27C6849D1,
 				347B68A98C6430AE26B6FC3A,
+				39C8D991FAA760F2EC1E889D,
 				FDDD5A0055DFEB7D30B03AE9,
 			);
 			name = Products;
@@ -298,10 +396,16 @@
 				9C96E8D6D85CE3C9F64DBE7D,
 				E0ED95DAB16193196A608F17,
 				127D7E7F3C9AB76F357F44B3,
+				8F69D60B71074DEFAD2F1141,
+				653A1BF9C53D7CF508A4A266,
+				027958C35A10A79BF6935062,
+				6B51DF533BBF77D9B0571F6C,
+				82A2B7C605778F1D1239D954,
 				9AC18CE0FA2764B490BDD336,
 				9511BF0C4F7F9DA4D93C2F7B,
 				38E96052797C66BF5AD7E38C,
 				F8125DF582E4EBB1B6B212C3,
+				B5072DD2F928385425271952,
 				50F17B1AEE16B9B1A9FAA9CF,
 				868E3C164EF30E689DB9D4BD,
 				8DB0ECF580ED2D6E648BC4EF,
@@ -323,6 +427,7 @@
 			);
 			dependencies = (
 				329733B3C166862D9FB1E66C,
+				F76C3487A88D26A063786A7A,
 			);
 			name = Reup;
 			productName = Reup;
@@ -344,6 +449,23 @@
 			name = ReupLive;
 			productName = ReupLive;
 			productReference = 347B68A98C6430AE26B6FC3A;
+			productType = "com.apple.product-type.app-extension";
+		};
+		890934F1CB39E8EB1F7D373D = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8AA0D44C14DD56458C1DE9A;
+			buildPhases = (
+				522EC4708CEBA133A5027BB2,
+				52C17C4483669A75B937ADDE,
+				B95423AFB1C3A5BC571F7632,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReupKeys;
+			productName = ReupKeys;
+			productReference = 39C8D991FAA760F2EC1E889D;
 			productType = "com.apple.product-type.app-extension";
 		};
 		1F285CC4634E91954D7E4C04 = {
@@ -385,6 +507,7 @@
 			targets = (
 				B1E570638989D524546861B3,
 				55F2566BFC1781ED514BE0CE,
+				890934F1CB39E8EB1F7D373D,
 				1F285CC4634E91954D7E4C04,
 			);
 		};
@@ -404,6 +527,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D0E2920739383D047079AAB,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B95423AFB1C3A5BC571F7632 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -427,6 +557,7 @@
 				F9CE542B1D3A7B68B7602AD4,
 				EB08F30B8BB7B955F61A1343,
 				27A0B055017914C0940BD1C9,
+				3DF72712455A531776B14EDC,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -436,6 +567,18 @@
 			files = (
 				C9390B67476C81664073AB26,
 				3E879B0D5C9E5488329F1E89,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		522EC4708CEBA133A5027BB2 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1E8DE2C610E75D1287DF519,
+				4D699FA17A9F7D9F76BFAAAD,
+				83B252CADA55DA3D66CDDBB4,
+				E121BD2A0F97E480FA359813,
+				0BAAFAD27188BD279DDD45ED,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -451,6 +594,11 @@
 			isa = PBXTargetDependency;
 			target = 55F2566BFC1781ED514BE0CE;
 			targetProxy = 49BB00707F699217486FCF09;
+		};
+		F76C3487A88D26A063786A7A = {
+			isa = PBXTargetDependency;
+			target = 890934F1CB39E8EB1F7D373D;
+			targetProxy = EF09E362E7C856785A11016F;
 		};
 		BD70829B9B977FDAA76B59B4 = {
 			isa = PBXTargetDependency;
@@ -529,6 +677,42 @@
 			};
 			name = Release;
 		};
+		C885E6E28D1A8AF19C57D7B4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = ReupKeys/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.keys;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		7830101AE160EA3A5824D0E1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = ReupKeys/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reup.app.keys;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = Release;
+		};
 		3252D0E4E217AD1FFDE03077 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -558,8 +742,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 9;
-				MARKETING_VERSION = 5.4;
+				CURRENT_PROJECT_VERSION = 10;
+				MARKETING_VERSION = 5.5;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -578,8 +762,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 9;
-				MARKETING_VERSION = 5.4;
+				CURRENT_PROJECT_VERSION = 10;
+				MARKETING_VERSION = 5.5;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -605,6 +789,15 @@
 			buildConfigurations = (
 				DF61E1690FB94990B2C7D6F4,
 				10BFD4A06FD326854E69C13B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E8AA0D44C14DD56458C1DE9A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C885E6E28D1A8AF19C57D7B4,
+				7830101AE160EA3A5824D0E1,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
